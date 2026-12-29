@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="SealCupboard" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-42, -31, 42, -31, 42, 0, -42, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-47, -4, -42, -24.8, 42, -27.9, 47, -3, 39, 3, -41, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-41, -17.67, 41, -17.67, 41, 0, -41, 0)
+
+[node name="Doors" type="Sprite2D" parent="."]
+position = Vector2(-40, -70)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8695652173913043, 1.1666666666666667)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(625, 584, 92, 54)
+region_filter_clip_enabled = true
+
+[node name="Skirt" type="Sprite2D" parent="."]
+position = Vector2(-41, -9)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3346938775510204, 0.38095238095238093)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="."]
+position = Vector2(-43, -76)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7413793103448276, 0.7)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(612, 569, 116, 10)
+region_filter_clip_enabled = true
+
+[node name="Flowers" type="Polygon2D" parent="."]
+position = Vector2(15, -75)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-8.484, -1.971, -12.12, -15.111, -10.302, -20.367, -4.848, -21.024, -24.846, -40.734, -17.574, -40.077, -11.514, -36.792, -10.302, -47.304, -3.03, -47.304, 5.454, -37.449, 13.938, -42.705, 23.028, -40.077, 23.634, -32.193, 19.392, -24.966, 6.06, -21.681, 10.908, -16.425, 12.12, -4.599, 6.06, 0)
+uv = PackedVector2Array(678, 568, 672, 548, 675, 540, 684, 539, 651, 509, 663, 510, 673, 515, 675, 499, 687, 499, 701, 514, 715, 506, 730, 510, 731, 522, 724, 533, 702, 538, 710, 546, 712, 564, 702, 571)
+
+[node name="Jamb" type="Sprite2D" parent="."]
+position = Vector2(-41, -70)
+texture_filter = 1
+centered = false
+scale = Vector2(0.375, 1.3478260869565217)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(695, 587, 16, 46)
+region_filter_clip_enabled = true
+
+[node name="LeftRail" type="Sprite2D" parent="."]
+position = Vector2(-43, -76)
+texture_filter = 1
+centered = false
+scale = Vector2(1.4285714285714286, 0.6153846153846154)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(704, 568, 21, 13)
+region_filter_clip_enabled = true

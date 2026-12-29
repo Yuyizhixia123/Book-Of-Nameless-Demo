@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/graybook_library_interior.png" id="oak"]
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_counter.png" id="top"]
+
+[node name="LibraryEastBay" type="Node2D"]
+texture_filter = 2
+
+[node name="Case" type="Node2D" parent="."]
+metadata/_edit_group_ = true
+
+[node name="Baseboard" type="Sprite2D" parent="Case"]
+position = Vector2(196.5, 400.5)
+texture = ExtResource("oak")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(48, 1041, 221, 49)
+region_filter_clip_enabled = true
+
+[node name="UpperBindings" type="Sprite2D" parent="Case"]
+position = Vector2(214, 151.565)
+scale = Vector2(1, 1.03)
+texture = ExtResource("oak")
+region_enabled = true
+region_rect = Rect2(1417, 209, 168, 71)
+region_filter_clip_enabled = true
+
+[node name="Volumes" type="Sprite2D" parent="Case"]
+position = Vector2(214, 225.5)
+texture = ExtResource("oak")
+region_enabled = true
+region_rect = Rect2(55, 999, 168, 75)
+region_filter_clip_enabled = true
+
+[node name="Dispatches" type="Sprite2D" parent="Case"]
+position = Vector2(241, 298.5)
+texture = ExtResource("oak")
+region_enabled = true
+region_rect = Rect2(103, 927, 118, 73)
+region_filter_clip_enabled = true
+
+[node name="Bindings" type="Sprite2D" parent="Case"]
+position = Vector2(214.5, 373)
+texture = ExtResource("oak")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(55, 1000, 169, 76)
+region_filter_clip_enabled = true
+
+[node name="Skirt" type="Sprite2D" parent="Case"]
+position = Vector2(214.475, 414.47)
+scale = Vector2(1.325, 1.54)
+texture = ExtResource("oak")
+region_enabled = true
+region_rect = Rect2(94, 1071, 126, 11)
+region_filter_clip_enabled = true
+
+[node name="Post" type="Sprite2D" parent="Case"]
+position = Vector2(302.5, 400)
+modulate = Color(0.82, 0.82, 0.86, 1)
+texture = ExtResource("oak")
+region_enabled = true
+region_rect = Rect2(2208, 852, 9, 46)
+region_filter_clip_enabled = true
+
+[node name="Floor" type="Polygon2D" parent="Case"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(58, 423, 83, 423, 306, 423, 306, 464, 83, 464, 58, 464)
+uv = PackedVector2Array(1709, 1088, 1734, 1088, 1957, 1088, 1957, 1129, 1734, 1129, 1709, 1129)
+vertex_colors = PackedColorArray(1, 1, 1, 0, 0.9, 0.9, 0.93, 1, 0.89, 0.89, 0.915, 1, 0.91, 0.91, 0.93, 1, 0.965, 0.965, 0.98, 1, 1, 1, 1, 0)
+
+[node name="SkirtingShade" type="Polygon2D" parent="Case"]
+polygon = PackedVector2Array(54, 422, 128, 422, 306, 422, 306, 463, 126, 463, 54, 463)
+vertex_colors = PackedColorArray(0.02, 0.007, 0.005, 0, 0.02, 0.007, 0.005, 0.24, 0.015, 0.005, 0.003, 0.44, 0.013, 0.005, 0.004, 0.11, 0.01, 0.004, 0.003, 0.04, 0.01, 0.004, 0.003, 0)
+
+[node name="Countertop" type="Sprite2D" parent="Case"]
+position = Vector2(181, 492.64)
+scale = Vector2(1, 1.04)
+modulate = Color(0.94, 0.93, 0.95, 1)
+texture = ExtResource("top")
+region_enabled = true
+region_rect = Rect2(468, 1074, 250, 57)
+region_filter_clip_enabled = true
+
+[node name="Ladder" type="Node2D" parent="."]
+position = Vector2(15, 0)
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Polygon2D" parent="Ladder"]
+color = Color(0.018, 0.009, 0.006, 0.12)
+polygon = PackedVector2Array(201, 382, 245, 150, 257, 154, 248, 205, 267, 224, 274, 184, 284, 191, 250, 444, 224, 446, 193, 429)
+
+[node name="Step1" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(239, 171, 268, 187, 268, 196, 239, 179)
+uv = PackedVector2Array(2149, 836, 2178, 852, 2178, 861, 2149, 844)
+
+[node name="Step2" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(234, 206, 261, 221, 261, 230, 234, 214)
+uv = PackedVector2Array(2144, 871, 2171, 886, 2171, 895, 2144, 879)
+
+[node name="Step3" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(229, 239, 257, 256, 257, 265, 229, 247)
+uv = PackedVector2Array(2139, 904, 2167, 921, 2167, 930, 2139, 912)
+
+[node name="Step4" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(223, 274, 252, 291, 252, 300, 223, 282)
+uv = PackedVector2Array(2133, 939, 2162, 956, 2162, 965, 2133, 947)
+
+[node name="Step5" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(219, 311, 247, 327, 247, 336, 219, 319)
+uv = PackedVector2Array(2129, 976, 2157, 992, 2157, 1001, 2129, 984)
+
+[node name="Step6" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(214, 345, 241, 362, 241, 371, 214, 353)
+uv = PackedVector2Array(2124, 1010, 2151, 1027, 2151, 1036, 2124, 1018)
+
+[node name="Step7" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(209, 379, 237, 395, 237, 404, 209, 387)
+uv = PackedVector2Array(2119, 1044, 2147, 1060, 2147, 1069, 2119, 1052)
+
+[node name="Step8" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(204, 414, 232, 430, 232, 439, 204, 422)
+uv = PackedVector2Array(2125, 975, 2154, 991, 2154, 1000, 2125, 984)
+
+[node name="LongFoot" type="Polygon2D" parent="Ladder"]
+color = Color(0.02, 0.012, 0.008, 0.19)
+polygon = PackedVector2Array(186, 430, 194, 427, 214, 427, 226, 449, 246, 451, 242, 456, 219, 455, 188, 438)
+
+[node name="WestFoot" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(200, 376, 211, 376, 204, 429, 199, 433, 192, 429)
+uv = PackedVector2Array(2118, 983, 2130, 983, 2123, 1035, 2117, 1038, 2111, 1035)
+
+[node name="EastFoot" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(238, 377, 252, 376, 239, 450, 234, 453, 225, 449)
+uv = PackedVector2Array(2157, 980, 2172, 980, 2159, 1054, 2153, 1057, 2144, 1054)
+
+[node name="WestRail" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(235, 149, 239, 143, 245, 144, 248, 149, 227, 284, 209, 391, 199, 391, 198, 384, 212, 277)
+uv = PackedVector2Array(2145, 814, 2149, 808, 2155, 809, 2158, 814, 2137, 949, 2119, 1056, 2109, 1056, 2108, 1049, 2122, 942)
+
+[node name="WestBand" type="Polygon2D" parent="Ladder"]
+modulate = Color(0.86, 0.85, 0.84, 1)
+texture = ExtResource("oak")
+polygon = PackedVector2Array(198, 383, 211, 384, 210, 391, 197, 390)
+uv = PackedVector2Array(2090, 1062, 2103, 1062, 2103, 1070, 2090, 1070)
+
+[node name="EastRail" type="Polygon2D" parent="Ladder"]
+texture = ExtResource("oak")
+polygon = PackedVector2Array(268, 168, 275, 164, 281, 168, 270, 242, 250, 393, 237, 392, 254, 241)
+uv = PackedVector2Array(2178, 833, 2185, 829, 2191, 833, 2180, 907, 2160, 1058, 2147, 1057, 2164, 906)
+
+[node name="EastBand" type="Polygon2D" parent="Ladder"]
+modulate = Color(0.86, 0.85, 0.84, 1)
+texture = ExtResource("oak")
+polygon = PackedVector2Array(236, 400, 250, 401, 249, 408, 235, 407)
+uv = PackedVector2Array(2090, 1062, 2103, 1062, 2103, 1070, 2090, 1070)

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/abandoned_manor_01.png" id="manor"]
+[ext_resource type="Texture2D" path="res://assets/town/greybook_library.png" id="library"]
+
+[node name="RegistryPlaque" type="Node2D"]
+metadata/_edit_group_ = true
+
+[node name="Cast" type="Polygon2D" parent="."]
+color = Color(0.086, 0.055, 0.027, 1)
+polygon = PackedVector2Array(-29, -38, 27, -38, 29, 38, 23, 48, -22, 48, -30, 40)
+self_modulate = Color(1, 1, 1, 0.63)
+
+[node name="Backing" type="Polygon2D" parent="."]
+color = Color(0.114, 0.09, 0.071, 1)
+polygon = PackedVector2Array(-28, -43, 28, -43, 28, 36, 17, 45, -17, 45, -28, 36)
+
+[node name="Oak" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-25, -40, 25, -40, 25, 35, 16, 42, -16, 42, -25, 35)
+uv = PackedVector2Array(791, 1118, 868, 1118, 868, 1166, 854, 1174, 805, 1174, 791, 1165)
+self_modulate = Color(0.84, 0.87, 0.86, 1)
+
+[node name="Edge" type="Polygon2D" parent="."]
+color = Color(0.62, 0.502, 0.294, 1)
+polygon = PackedVector2Array(-24, -40, 24, -40, 24, -37, -24, -37)
+
+[node name="Crest" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(-22, -26, 22, -26, 22, 17, -22, 17)
+uv = PackedVector2Array(1155, 134, 1296, 134, 1296, 267, 1155, 267)
+self_modulate = Color(1.18, 1.12, 0.98, 1)
+
+[node name="Mark" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(-16, 21, 16, 21, 16, 34, -16, 34)
+uv = PackedVector2Array(1201, 163, 1250, 163, 1250, 202, 1201, 202)
+self_modulate = Color(0.97, 0.91, 0.74, 1)
+
+[node name="Pin" type="Polygon2D" parent="."]
+color = Color(0.745, 0.635, 0.412, 1)
+polygon = PackedVector2Array(-2, -36, 2, -36, 2, -31, -2, -31)

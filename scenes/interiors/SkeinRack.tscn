@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="SkeinRack" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-59, -27, 59, -27, 59, 0, -59, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.16)
+polygon = PackedVector2Array(-64, -4, -59, -21.6, 59, -24.3, 64, -3, 56, 3, -58, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.16)
+polygon = PackedVector2Array(-58, -15.39, 58, -15.39, 58, 0, -58, 0)
+
+[node name="FootCast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(88, -10, 81, 0, 62, 8, 32, 14, -2, 16, -36, 14, -66, 8, -85, 0, -92, -10, -85, -20, -66, -28, -36, -34, -2, -35, 32, -34, 62, -28, 81, -20, -2, -10)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.45)
+z_index = -6
+
+[node name="FootLeft" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-31, -1, -33, 2, -38, 5, -45, 6, -54, 7, -63, 6, -70, 5, -75, 2, -77, -1, -75, -4, -70, -7, -63, -8, -54, -9, -45, -8, -38, -7, -33, -4, -54, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="FootRight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, -1, 75, 2, 70, 5, 63, 6, 54, 7, 45, 6, 38, 5, 33, 2, 31, -1, 33, -4, 38, -7, 45, -8, 54, -9, 63, -8, 70, -7, 75, -4, 54, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="West" type="Sprite2D" parent="."]
+position = Vector2(-58, -90)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.34328358208955223)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="East" type="Sprite2D" parent="."]
+position = Vector2(51, -90)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.34328358208955223)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Tie" type="Sprite2D" parent="."]
+position = Vector2(-57, -15)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4530612244897959, 0.38095238095238093)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Wool" type="Polygon2D" parent="."]
+position = Vector2(0, -86)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-56.35, 3.172, -46.69, 1.586, -43.47, 6.344, -30.59, 5.551, -27.37, -0.793, -15.295, 0.793, -14.49, 5.551, -4.83, 4.758, 0, 0, 6.44, 0.793, 8.855, 4.758, 15.295, 4.758, 22.54, 0, 28.175, 3.172, 37.03, 5.551, 45.885, 0, 52.325, 0.793, 52.325, 27.755, 54.74, 43.615, 49.91, 58.682, 36.225, 60.268, 34.615, 49.166, 28.98, 65.026, 12.88, 66.612, 5.635, 53.131, 1.61, 58.682, -9.66, 56.303, -13.685, 53.131, -20.93, 61.061, -30.59, 60.268, -35.42, 55.51, -41.055, 61.854, -51.52, 61.061, -57.96, 49.959, -49.105, 16.653, -56.35, 14.274)
+uv = PackedVector2Array(1326, 533, 1338, 531, 1342, 537, 1358, 536, 1362, 528, 1377, 530, 1378, 536, 1390, 535, 1396, 529, 1404, 530, 1407, 535, 1415, 535, 1424, 529, 1431, 533, 1442, 536, 1453, 529, 1461, 530, 1461, 564, 1464, 584, 1458, 603, 1441, 605, 1439, 591, 1432, 611, 1412, 613, 1403, 596, 1398, 603, 1384, 600, 1379, 596, 1370, 606, 1358, 605, 1352, 599, 1345, 607, 1332, 606, 1324, 592, 1335, 550, 1326, 547)

@@ -1,0 +1,1976 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scripts/interiors/floorboards.gdshader" id="FloorGrain"]
+[ext_resource type="Shader" path="res://scripts/interiors/room_light.gdshader" id="RoomLight"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ArchiveSteps.tscn" id="entry_steps"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/StoneGrille.tscn" id="StoneGrille"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/SlipCatalogue.tscn" id="SlipCatalogue"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/DocketShelf.tscn" id="Dockets"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ReferenceShelf.tscn" id="ReferenceShelf"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/IndexLectern.tscn" id="IndexLectern"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/BootStool.tscn" id="BootStool"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ChartCabinet.tscn" id="ChartCabinet"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ComparisonTable.tscn" id="ComparisonTable"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="look"]
+[ext_resource type="Script" path="res://scripts/interiors/doorway.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/interiors/room.gd" id="preview"]
+[ext_resource type="Script" path="res://scripts/outdoor_props.gd" id="cover"]
+
+[ext_resource type="Script" path="res://scripts/scene_transition_area.gd" id="exit"]
+
+[sub_resource type="ShaderMaterial" id="Timber"]
+shader = ExtResource("FloorGrain")
+shader_parameter/seed = 137.0
+shader_parameter/grain_fade = 0.36
+shader_parameter/variation = 0.035
+shader_parameter/board_width = 13.0
+
+[sub_resource type="Gradient" id="Gradient"]
+offsets = PackedFloat32Array(0, 0.52, 1)
+colors = PackedColorArray(1, 0.64, 0.19, 0.7, 1, 0.45, 0.08, 0.23, 1, 0.4, 0.07, 0)
+
+[sub_resource type="GradientTexture2D" id="Pool"]
+gradient = SubResource("Gradient")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="Warm"]
+shader = ExtResource("RoomLight")
+shader_parameter/bays = PackedVector4Array(32, 188, 834, 1256, 802, 112, 970, 1328, 938, 60, 1426, 1494, 1394, 112, 1558, 1290, 1526, 158, 2328, 1134, 1084, 1442, 1280, 1638)
+
+[sub_resource type="CircleShape2D" id="AttachedReach"]
+radius = 21.0
+
+[sub_resource type="Gradient" id="Mote"]
+offsets = PackedFloat32Array(0, 0.39, 1)
+colors = PackedColorArray(0.96, 0.85, 0.65, 0, 1, 0.95, 0.8, 0.52, 1, 0.92, 0.73, 0)
+
+[node name="MemoryArchive" type="Node2D" groups=["wood_floor"]]
+script = ExtResource("preview")
+metadata/layout_revision = 3
+
+[node name="Night" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-5000, -5000, 7500, -5000, 7500, 6500, -5000, 6500)
+color = Color(0.014, 0.012, 0.019, 1)
+z_index = -30
+
+[node name="Floor" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+z_index = -25
+
+[node name="Architecture" type="Node2D" parent="."]
+modulate = Color(0.71, 0.86, 1, 1)
+scale = Vector2(2, 2)
+z_index = -20
+
+[node name="Trim" type="Node2D" parent="."]
+modulate = Color(0.63, 0.82, 1, 1)
+scale = Vector2(2, 2)
+z_index = -15
+
+[node name="Lanterns" type="Node2D" parent="."]
+modulate = Color(0.72, 0.87, 1, 1)
+scale = Vector2(2, 2)
+z_index = -5
+
+[node name="YSortObjects" type="Node2D" parent="."]
+y_sort_enabled = true
+scale = Vector2(2, 2)
+
+[node name="ActorCover" type="Node2D" parent="."]
+script = ExtResource("cover")
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Doorways" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Staging" type="Node2D" parent="."]
+
+[node name="Boards" type="Polygon2D" parent="Floor"]
+material = SubResource("Timber")
+modulate = Color(0.503, 0.632, 0.739, 1)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(24, 151, 409, 151, 409, 113, 477, 113, 477, 87, 705, 87, 705, 113, 771, 113, 771, 136, 1156, 136, 1156, 557, 771, 557, 771, 635, 705, 635, 705, 737, 648, 737, 648, 736, 534, 736, 534, 737, 477, 737, 477, 654, 409, 654, 409, 618, 24, 618)
+uv = PackedVector2Array(24, 151, 409, 151, 409, 113, 477, 113, 477, 87, 705, 87, 705, 113, 771, 113, 771, 136, 1156, 136, 1156, 557, 771, 557, 771, 635, 705, 635, 705, 737, 648, 737, 648, 736, 534, 736, 534, 737, 477, 737, 477, 654, 409, 654, 409, 618, 24, 618)
+
+[node name="North4" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(24, -200, 409, -200, 409, 210, 24, 210)
+
+[node name="South5" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(24, 612, 409, 612, 409, 1600, 24, 1600)
+
+[node name="SkirtingShadow6" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(24, 566, 409, 566, 409, 613, 24, 613)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt7" type="Sprite2D" parent="Trim"]
+position = Vector2(24, 609)
+texture_filter = 1
+centered = false
+scale = Vector2(1.125, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 128, 26)
+region_filter_clip_enabled = true
+
+[node name="Skirt8" type="Sprite2D" parent="Trim"]
+position = Vector2(168, 609)
+texture_filter = 1
+centered = false
+scale = Vector2(1.125, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 128, 26)
+region_filter_clip_enabled = true
+
+[node name="Skirt9" type="Sprite2D" parent="Trim"]
+position = Vector2(312, 609)
+texture_filter = 1
+centered = false
+scale = Vector2(1.127906976744186, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 86, 26)
+region_filter_clip_enabled = true
+
+[node name="Upright10" type="Sprite2D" parent="Trim"]
+position = Vector2(13, 101)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="Upright11" type="Sprite2D" parent="Trim"]
+position = Vector2(13, 267)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="Upright12" type="Sprite2D" parent="Trim"]
+position = Vector2(13, 433)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="Upright13" type="Sprite2D" parent="Trim"]
+position = Vector2(13, 599)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 19)
+region_filter_clip_enabled = true
+
+[node name="Joint14" type="Sprite2D" parent="Trim"]
+position = Vector2(10, 93)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint15" type="Sprite2D" parent="Trim"]
+position = Vector2(10, 600)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade16" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(15, 101, -15, 101, -15, 618, 15, 618)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade17" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(33, 101, 63, 101, 63, 618, 33, 618)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post18" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(13, 101, 35, 101, 35, 620, 13, 620)
+
+[node name="LeftBank" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(-80, -200, 24, -200, 24, 1600, -80, 1600)
+
+[node name="North24" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(409, -200, 477, -200, 477, 172, 409, 172)
+
+[node name="South25" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(409, 648, 477, 648, 477, 1600, 409, 1600)
+
+[node name="SkirtingShadow26" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(409, 602, 477, 602, 477, 649, 409, 649)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt27" type="Sprite2D" parent="Trim"]
+position = Vector2(409, 645)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1333333333333333, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 60, 26)
+region_filter_clip_enabled = true
+
+[node name="Upright28" type="Sprite2D" parent="Trim"]
+position = Vector2(398, 612)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 42)
+region_filter_clip_enabled = true
+
+[node name="Joint29" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 604)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint30" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 636)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade31" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(400, 612, 370, 612, 370, 654, 400, 654)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade32" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(418, 612, 448, 612, 448, 654, 418, 654)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post33" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(398, 612, 420, 612, 420, 656, 398, 656)
+
+[node name="Upright34" type="Sprite2D" parent="Trim"]
+position = Vector2(398, 63)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 41)
+region_filter_clip_enabled = true
+
+[node name="Joint35" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 55)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint36" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 86)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade37" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(400, 63, 370, 63, 370, 104, 400, 104)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade38" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(418, 63, 448, 63, 448, 104, 418, 104)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post39" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(398, 63, 420, 63, 420, 106, 398, 106)
+
+[node name="North52" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(477, -200, 534, -200, 534, 164, 477, 164)
+
+[node name="South53" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(477, 731, 510, 731, 510, 1600, 477, 1600)
+
+[node name="SkirtingShadow54" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(477, 685, 534, 685, 534, 732, 477, 732)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt55" type="Sprite2D" parent="Trim"]
+position = Vector2(477, 728)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1176470588235294, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 51, 26)
+region_filter_clip_enabled = true
+
+[node name="North62" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(648, -200, 705, -200, 705, 164, 648, 164)
+
+[node name="South63" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(672, 731, 705, 731, 705, 1600, 672, 1600)
+
+[node name="SkirtingShadow64" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(648, 685, 705, 685, 705, 732, 648, 732)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt65" type="Sprite2D" parent="Trim"]
+position = Vector2(648, 728)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1176470588235294, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 51, 26)
+region_filter_clip_enabled = true
+
+[node name="DoorBack" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(534, -200, 648, -200, 648, 164, 534, 164)
+
+[node name="ArchiveSteps" parent="YSortObjects" instance=ExtResource("entry_steps")]
+position = Vector2(591, 779)
+
+[node name="JambL" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(510, 731, 527, 731, 534, 742, 534, 1600, 510, 1600)
+
+[node name="JambR" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(648, 742, 655, 731, 672, 731, 672, 1600, 648, 1600)
+
+[node name="Threshold" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(529, 823, 653, 823, 653, 895, 529, 895)
+
+[node name="Return" type="Area2D" parent="Transitions"]
+position = Vector2(1182, 1558)
+script = ExtResource("exit")
+target_scene_path = "res://scenes/GrayBookLibraryInterior.tscn"
+target_spawn_point = &"FromMemoryArchive"
+
+[node name="Step" type="CollisionPolygon2D" parent="Transitions/Return"]
+polygon = PackedVector2Array(-123, -19, 123, -19, 123, 19, -123, 19)
+
+[node name="Upright72" type="Sprite2D" parent="Trim"]
+position = Vector2(466, 648)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 89)
+region_filter_clip_enabled = true
+
+[node name="Joint73" type="Sprite2D" parent="Trim"]
+position = Vector2(463, 640)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint74" type="Sprite2D" parent="Trim"]
+position = Vector2(463, 719)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade75" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(468, 648, 438, 648, 438, 737, 468, 737)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade76" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(486, 648, 516, 648, 516, 737, 486, 737)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post77" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(466, 648, 488, 648, 488, 739, 466, 739)
+
+[node name="Upright78" type="Sprite2D" parent="Trim"]
+position = Vector2(466, 37)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 29)
+region_filter_clip_enabled = true
+
+[node name="Joint79" type="Sprite2D" parent="Trim"]
+position = Vector2(463, 29)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint80" type="Sprite2D" parent="Trim"]
+position = Vector2(463, 48)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade81" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(468, 37, 438, 37, 438, 66, 468, 66)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade82" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(486, 37, 516, 37, 516, 66, 486, 66)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post83" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(466, 37, 488, 37, 488, 68, 466, 68)
+
+[node name="North89" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(705, -200, 771, -200, 771, 172, 705, 172)
+
+[node name="South90" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(705, 629, 771, 629, 771, 1600, 705, 1600)
+
+[node name="SkirtingShadow91" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(705, 583, 771, 583, 771, 630, 705, 630)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt92" type="Sprite2D" parent="Trim"]
+position = Vector2(705, 626)
+texture_filter = 1
+centered = false
+scale = Vector2(1.11864406779661, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 59, 26)
+region_filter_clip_enabled = true
+
+[node name="Upright93" type="Sprite2D" parent="Trim"]
+position = Vector2(694, 629)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 108)
+region_filter_clip_enabled = true
+
+[node name="Joint94" type="Sprite2D" parent="Trim"]
+position = Vector2(691, 621)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint95" type="Sprite2D" parent="Trim"]
+position = Vector2(691, 719)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade96" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(696, 629, 666, 629, 666, 737, 696, 737)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade97" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(714, 629, 744, 629, 744, 737, 714, 737)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post98" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(694, 629, 716, 629, 716, 739, 694, 739)
+
+[node name="Upright99" type="Sprite2D" parent="Trim"]
+position = Vector2(694, 37)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 29)
+region_filter_clip_enabled = true
+
+[node name="Joint100" type="Sprite2D" parent="Trim"]
+position = Vector2(691, 29)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint101" type="Sprite2D" parent="Trim"]
+position = Vector2(691, 48)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade102" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(696, 37, 666, 37, 666, 66, 696, 66)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade103" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(714, 37, 744, 37, 744, 66, 714, 66)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post104" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(694, 37, 716, 37, 716, 68, 694, 68)
+
+[node name="North111" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(771, -200, 1156, -200, 1156, 195, 771, 195)
+
+[node name="South112" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(771, 551, 1156, 551, 1156, 1600, 771, 1600)
+
+[node name="SkirtingShadow113" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(771, 505, 1156, 505, 1156, 552, 771, 552)
+vertex_colors = PackedColorArray(0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0, 0.059, 0.02, 0.014, 0.43, 0.059, 0.02, 0.014, 0.43)
+
+[node name="Skirt114" type="Sprite2D" parent="Trim"]
+position = Vector2(771, 548)
+texture_filter = 1
+centered = false
+scale = Vector2(1.125, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 128, 26)
+region_filter_clip_enabled = true
+
+[node name="Skirt115" type="Sprite2D" parent="Trim"]
+position = Vector2(915, 548)
+texture_filter = 1
+centered = false
+scale = Vector2(1.125, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 128, 26)
+region_filter_clip_enabled = true
+
+[node name="Skirt116" type="Sprite2D" parent="Trim"]
+position = Vector2(1059, 548)
+texture_filter = 1
+centered = false
+scale = Vector2(1.127906976744186, 0.9615384615384616)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(218, 700, 86, 26)
+region_filter_clip_enabled = true
+
+[node name="Upright117" type="Sprite2D" parent="Trim"]
+position = Vector2(1145, 86)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="Upright118" type="Sprite2D" parent="Trim"]
+position = Vector2(1145, 252)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="Upright119" type="Sprite2D" parent="Trim"]
+position = Vector2(1145, 418)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 139)
+region_filter_clip_enabled = true
+
+[node name="Joint120" type="Sprite2D" parent="Trim"]
+position = Vector2(1142, 78)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint121" type="Sprite2D" parent="Trim"]
+position = Vector2(1142, 539)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade122" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(1147, 86, 1117, 86, 1117, 557, 1147, 557)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade123" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(1165, 86, 1195, 86, 1195, 557, 1165, 557)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post124" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(1145, 86, 1167, 86, 1167, 559, 1145, 559)
+
+[node name="RightBank" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(1156, -200, 1306, -200, 1306, 1600, 1156, 1600)
+
+[node name="Upright125" type="Sprite2D" parent="Trim"]
+position = Vector2(760, 551)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 84)
+region_filter_clip_enabled = true
+
+[node name="Joint126" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 543)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint127" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 617)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade128" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(762, 551, 732, 551, 732, 635, 762, 635)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade129" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(780, 551, 810, 551, 810, 635, 780, 635)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post130" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(760, 551, 782, 551, 782, 637, 760, 637)
+
+[node name="Upright131" type="Sprite2D" parent="Trim"]
+position = Vector2(760, 63)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 26)
+region_filter_clip_enabled = true
+
+[node name="Joint132" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 55)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint133" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 71)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade134" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(762, 63, 732, 63, 732, 89, 762, 89)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade135" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(780, 63, 810, 63, 810, 89, 780, 89)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post136" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(760, 63, 782, 63, 782, 91, 760, 91)
+
+[node name="Catalogues" type="Node2D" parent="Architecture"]
+position = Vector2(24, 86)
+metadata/_edit_group_ = true
+modulate = Color(1,1,1,1)
+
+[node name="Facing0" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(0, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base0" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(0, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Facing1" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(77, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Base1" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(77, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Facing2" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(154, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base2" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(154, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Facing3" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(231, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Base3" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(231, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Facing4" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(308, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base4" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(308, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece0" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4037854889589905, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece1" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(128, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4069400630914827, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Stud1" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(121, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5555555555555556, 0.391304347826087)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 27, 322)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece2" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(257, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4037854889589905, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Stud2" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(250, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5555555555555556, 0.391304347826087)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 27, 322)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5384615384615384, 0.3944099378881988)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 26, 322)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="Architecture/Catalogues"]
+position = Vector2(371, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3111111111111111, 0.3895705521472393)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(1137, 23, 45, 326)
+region_filter_clip_enabled = true
+
+[node name="CorniceShade" type="Polygon2D" parent="Architecture/Catalogues"]
+polygon = PackedVector2Array(0, 15, 385, 15, 385, 45, 0, 45)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="WallShade" type="Polygon2D" parent="Architecture/Catalogues"]
+polygon = PackedVector2Array(0, 126, 385, 126, 385, 167, 0, 167)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="PortalWest" type="Node2D" parent="Architecture"]
+position = Vector2(409, 48)
+metadata/_edit_group_ = true
+modulate = Color(1,1,1,1)
+
+[node name="Coursing0x0" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 13)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7157894736842105, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x1" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7157894736842105, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x2" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7157894736842105, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x3" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7157894736842105, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Foot0" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 120)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7816091954022989, 0.5833333333333334)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(333, 616, 87, 12)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece0" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.21451104100946372, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5384615384615384, 0.3944099378881988)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 26, 322)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="Architecture/PortalWest"]
+position = Vector2(54, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3111111111111111, 0.3895705521472393)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(1137, 23, 45, 326)
+region_filter_clip_enabled = true
+
+[node name="CorniceShade" type="Polygon2D" parent="Architecture/PortalWest"]
+polygon = PackedVector2Array(0, 15, 68, 15, 68, 45, 0, 45)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="WallShade" type="Polygon2D" parent="Architecture/PortalWest"]
+polygon = PackedVector2Array(0, 126, 68, 126, 68, 167, 0, 167)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="North" type="Node2D" parent="Architecture"]
+position = Vector2(477, 22)
+metadata/_edit_group_ = true
+modulate = Color(1,1,1,1)
+
+[node name="Coursing0x0" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 13)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x2" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x3" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Foot0" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 120)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8735632183908046, 0.5833333333333334)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(333, 616, 87, 12)
+region_filter_clip_enabled = true
+
+[node name="Coursing1x0" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(76, 13)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Coursing1x1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(76, 41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Coursing1x2" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(76, 69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Coursing1x3" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(76, 97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Foot1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(76, 120)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8735632183908046, 0.5833333333333334)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(333, 616, 87, 12)
+region_filter_clip_enabled = true
+
+[node name="Coursing2x0" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(152, 13)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing2x1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(152, 41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing2x2" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(152, 69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing2x3" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(152, 97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Foot2" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(152, 120)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8735632183908046, 0.5833333333333334)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(333, 616, 87, 12)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece0" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35962145110410093, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(114, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35962145110410093, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Stud1" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(107, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5555555555555556, 0.391304347826087)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 27, 322)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5384615384615384, 0.3944099378881988)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 26, 322)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="Architecture/North"]
+position = Vector2(214, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3111111111111111, 0.3895705521472393)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(1137, 23, 45, 326)
+region_filter_clip_enabled = true
+
+[node name="CorniceShade" type="Polygon2D" parent="Architecture/North"]
+polygon = PackedVector2Array(0, 15, 228, 15, 228, 45, 0, 45)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="WallShade" type="Polygon2D" parent="Architecture/North"]
+polygon = PackedVector2Array(0, 126, 228, 126, 228, 167, 0, 167)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="PortalEast" type="Node2D" parent="Architecture"]
+position = Vector2(705, 48)
+metadata/_edit_group_ = true
+modulate = Color(1,1,1,1)
+
+[node name="Coursing0x0" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 13)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6947368421052632, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x1" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6947368421052632, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x2" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6947368421052632, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(399, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Coursing0x3" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6947368421052632, 1.2083333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(339, 607, 95, 24)
+region_filter_clip_enabled = true
+
+[node name="Foot0" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 120)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7586206896551724, 0.5833333333333334)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(333, 616, 87, 12)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece0" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2082018927444795, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5384615384615384, 0.3944099378881988)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 26, 322)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="Architecture/PortalEast"]
+position = Vector2(52, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3111111111111111, 0.3895705521472393)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(1137, 23, 45, 326)
+region_filter_clip_enabled = true
+
+[node name="CorniceShade" type="Polygon2D" parent="Architecture/PortalEast"]
+polygon = PackedVector2Array(0, 15, 66, 15, 66, 45, 0, 45)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="WallShade" type="Polygon2D" parent="Architecture/PortalEast"]
+polygon = PackedVector2Array(0, 126, 66, 126, 66, 167, 0, 167)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="Matching" type="Node2D" parent="Architecture"]
+position = Vector2(771, 71)
+metadata/_edit_group_ = true
+modulate = Color(1,1,1,1)
+
+[node name="Facing0" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(0, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base0" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(0, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Facing1" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(77, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Base1" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(77, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Facing2" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(154, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base2" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(154, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Facing3" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(231, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Base3" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(231, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Facing4" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(308, 14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8279569892473119, 1.54)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1216, 201, 93, 50)
+region_filter_clip_enabled = true
+
+[node name="Base4" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(308, 89)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1323529411764706, 0.6551724137931034)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(1149, 122, 68, 58)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece0" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4037854889589905, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece1" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(128, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4069400630914827, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Stud1" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(121, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5555555555555556, 0.391304347826087)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 27, 322)
+region_filter_clip_enabled = true
+
+[node name="Crosspiece2" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(257, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4037854889589905, 0.4857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 24, 317, 35)
+region_filter_clip_enabled = true
+
+[node name="Stud2" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(250, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5555555555555556, 0.391304347826087)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 27, 322)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(0, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5384615384615384, 0.3944099378881988)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(704, 24, 26, 322)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="Architecture/Matching"]
+position = Vector2(371, 0)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3111111111111111, 0.3895705521472393)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(1137, 23, 45, 326)
+region_filter_clip_enabled = true
+
+[node name="CorniceShade" type="Polygon2D" parent="Architecture/Matching"]
+polygon = PackedVector2Array(0, 15, 385, 15, 385, 45, 0, 45)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0.55, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="WallShade" type="Polygon2D" parent="Architecture/Matching"]
+polygon = PackedVector2Array(0, 126, 385, 126, 385, 167, 0, 167)
+vertex_colors = PackedColorArray(0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0.53, 0.086, 0.024, 0.025, 0, 0.086, 0.024, 0.025, 0)
+
+[node name="PierW137" type="Sprite2D" parent="Trim"]
+position = Vector2(398, 99)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="PierW138" type="Sprite2D" parent="Trim"]
+position = Vector2(398, 265)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 17)
+region_filter_clip_enabled = true
+
+[node name="Joint139" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 91)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint140" type="Sprite2D" parent="Trim"]
+position = Vector2(395, 264)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade141" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(400, 99, 370, 99, 370, 282, 400, 282)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade142" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(418, 99, 448, 99, 448, 282, 418, 282)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post143" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(398, 99, 420, 99, 420, 284, 398, 284)
+
+[node name="BracketPierW" type="Polygon2D" parent="Trim"]
+modulate = Color(1.32, 1.13, 1, 1)
+position = Vector2(398, 260)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(9, 1, 14, 1, 15, 7, 21, 12, 20, 24, 16, 30, 7, 30, 2, 25, 2, 12, 8, 6)
+uv = PackedVector2Array(472, 917, 478, 917, 479, 924, 487, 931, 485, 945, 480, 952, 469, 952, 464, 946, 463, 931, 471, 923)
+
+[node name="GlowPierW" type="Sprite2D" parent="Lanterns"]
+position = Vector2(409, 274)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.81, 0.81)
+
+[node name="PierE144" type="Sprite2D" parent="Trim"]
+position = Vector2(760, 84)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 166)
+region_filter_clip_enabled = true
+
+[node name="PierE145" type="Sprite2D" parent="Trim"]
+position = Vector2(760, 250)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8461538461538461, 1)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(614, 146, 26, 15)
+region_filter_clip_enabled = true
+
+[node name="Joint146" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 76)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint147" type="Sprite2D" parent="Trim"]
+position = Vector2(757, 247)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8235294117647058, 0.8333333333333334)
+texture = ExtResource("hall")
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="EdgeShade148" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(762, 84, 732, 84, 732, 265, 762, 265)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="ReturnShade149" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(780, 84, 810, 84, 810, 265, 780, 265)
+vertex_colors = PackedColorArray(0.035, 0.011, 0.002, 0.37, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0, 0.035, 0.011, 0.002, 0.37)
+
+[node name="Post150" type="CollisionPolygon2D" parent="Bounds"]
+polygon = PackedVector2Array(760, 84, 782, 84, 782, 267, 760, 267)
+
+[node name="BracketPierE" type="Polygon2D" parent="Trim"]
+modulate = Color(1.32, 1.13, 1, 1)
+position = Vector2(760, 243)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(9, 1, 14, 1, 15, 7, 21, 12, 20, 24, 16, 30, 7, 30, 2, 25, 2, 12, 8, 6)
+uv = PackedVector2Array(472, 917, 478, 917, 479, 924, 487, 931, 485, 945, 480, 952, 469, 952, 464, 946, 463, 931, 471, 923)
+
+[node name="GlowPierE" type="Sprite2D" parent="Lanterns"]
+position = Vector2(771, 257)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.81, 0.81)
+
+[node name="BracketInnerL" type="Polygon2D" parent="Trim"]
+modulate = Color(1.32, 1.13, 1, 1)
+position = Vector2(466, 632)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(9, 1, 14, 1, 15, 7, 21, 12, 20, 24, 16, 30, 7, 30, 2, 25, 2, 12, 8, 6)
+uv = PackedVector2Array(472, 917, 478, 917, 479, 924, 487, 931, 485, 945, 480, 952, 469, 952, 464, 946, 463, 931, 471, 923)
+
+[node name="GlowInnerL" type="Sprite2D" parent="Lanterns"]
+position = Vector2(477, 646)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.81, 0.81)
+
+[node name="BracketInnerR" type="Polygon2D" parent="Trim"]
+modulate = Color(1.32, 1.13, 1, 1)
+position = Vector2(694, 613)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(9, 1, 14, 1, 15, 7, 21, 12, 20, 24, 16, 30, 7, 30, 2, 25, 2, 12, 8, 6)
+uv = PackedVector2Array(472, 917, 478, 917, 479, 924, 487, 931, 485, 945, 480, 952, 469, 952, 464, 946, 463, 931, 471, 923)
+
+[node name="GlowInnerR" type="Sprite2D" parent="Lanterns"]
+position = Vector2(705, 627)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.81, 0.81)
+
+[node name="Gate" parent="YSortObjects" instance=ExtResource("StoneGrille")]
+modulate = Color(0.95, 0.94, 0.94, 1)
+position = Vector2(591, 206)
+
+[node name="Grille" type="Area2D" parent="YSortObjects/Gate"]
+position = Vector2(0, -3)
+collision_mask = 0
+script = ExtResource("look")
+interaction_id = &"room_MemoryArchive_Grille"
+interaction_action = &"inspect"
+prompt_text = "F  查看封锁书库"
+metadata/prompt_bottom_y = 8.0
+highlight_enabled = false
+story_event_on_dialogue_finished = false
+dialogue_lines = PackedStringArray("调查：两扇铁栅扣在一起。门槛上只有两道扇形的擦痕，离门缝还有好远就断了。")
+
+[node name="Reach" type="CollisionShape2D" parent="YSortObjects/Gate/Grille"]
+shape = SubResource("AttachedReach")
+
+[node name="GateLight0" type="Sprite2D" parent="Lanterns"]
+position = Vector2(503, 96)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.96, 0.96)
+
+[node name="FollowGateLight0" type="RemoteTransform2D" parent="YSortObjects/Gate"]
+position = Vector2(-88, -110)
+remote_path = NodePath("../../../Lanterns/GateLight0")
+update_rotation = false
+update_scale = false
+
+[node name="GateLight2" type="Sprite2D" parent="Lanterns"]
+position = Vector2(679, 96)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.96, 0.96)
+
+[node name="FollowGateLight2" type="RemoteTransform2D" parent="YSortObjects/Gate"]
+position = Vector2(88, -110)
+remote_path = NodePath("../../../Lanterns/GateLight2")
+update_rotation = false
+update_scale = false
+
+[node name="FromSealedStacks" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1182, 584)
+
+[node name="Cabinet" parent="YSortObjects" instance=ExtResource("SlipCatalogue")]
+modulate = Color(0.81, 0.91, 0.99, 1)
+position = Vector2(170, 246)
+
+[node name="Cards" type="Area2D" parent="YSortObjects/Cabinet"]
+position = Vector2(-3, -2)
+collision_mask = 0
+script = ExtResource("look")
+interaction_id = &"room_MemoryArchive_Cards"
+interaction_action = &"inspect"
+prompt_text = "F  拉开卡匣"
+metadata/prompt_bottom_y = 4.0
+highlight_enabled = false
+story_event_on_dialogue_finished = false
+dialogue_lines = PackedStringArray("调查：抽屉只能拉出半截。卡片依次画着杯口、杯把和杯底，最末一张只描了瓷片的断面。")
+
+[node name="Reach" type="CollisionShape2D" parent="YSortObjects/Cabinet/Cards"]
+shape = SubResource("AttachedReach")
+
+[node name="Volumes" parent="YSortObjects" instance=ExtResource("ReferenceShelf")]
+modulate = Color(0.76, 0.89, 0.98, 1)
+position = Vector2(318, 244)
+
+[node name="SconceW" type="Polygon2D" parent="Architecture"]
+modulate = Color(1.21, 1.1, 1, 1)
+position = Vector2(57, 161)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-7.5, 9.75, -9, -1.5, -4.5, -9.75, -6, -12, -3.75, -15, -2.25, -21.75, 1.5, -23.25, 4.5, -15.75, 6.75, -13.5, 6, -9, 8.25, -3, 7.5, 8.25, 4.5, 12.75, 2.25, 18, -3, 18)
+uv = PackedVector2Array(259, 87, 257, 72, 263, 61, 261, 58, 264, 54, 266, 45, 271, 43, 275, 53, 278, 56, 277, 62, 280, 70, 279, 85, 275, 91, 272, 98, 265, 98)
+
+[node name="SconceW" type="Sprite2D" parent="Lanterns"]
+position = Vector2(57, 161)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.8624999999999999, 0.8624999999999999)
+
+[node name="SconceWPool" type="Polygon2D" parent="Architecture"]
+material = SubResource("Warm")
+polygon = PackedVector2Array(157, 161, 149, 200, 128, 233, 95, 255, 57, 263, 19, 255, -14, 233, -35, 200, -43, 161, -35, 122, -14, 89, 19, 67, 57, 59, 95, 67, 128, 89, 149, 122, 57, 161)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0.213)
+
+[node name="CatalogueTable" parent="YSortObjects" instance=ExtResource("IndexLectern")]
+modulate = Color(0.85, 0.93, 1, 1)
+position = Vector2(250, 449)
+
+[node name="Desk" type="Area2D" parent="YSortObjects/CatalogueTable"]
+position = Vector2(-5, -8)
+collision_mask = 0
+script = ExtResource("look")
+metadata/prompt_bottom_y = 37.0
+interaction_id = &"room_MemoryArchive_Desk"
+interaction_action = &"inspect"
+prompt_text = "F  看索引册"
+highlight_enabled = false
+story_event_on_dialogue_finished = false
+dialogue_lines = PackedStringArray("调查：书页右边裁出一排小缺口。摸着缺口翻过去，纸上印着一只手套，下面密密排着格号。")
+
+[node name="Reach" type="CollisionShape2D" parent="YSortObjects/CatalogueTable/Desk"]
+shape = SubResource("AttachedReach")
+
+[node name="CatalogueTableLight" type="Sprite2D" parent="Lanterns"]
+position = Vector2(186, 384)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(1.11, 1.11)
+
+[node name="Floor" parent="YSortObjects/CatalogueTable/Lamp" index="0"]
+material = SubResource("Warm")
+
+[node name="FollowCatalogueTableLight" type="RemoteTransform2D" parent="YSortObjects/CatalogueTable/Lamp"]
+position = Vector2(0, -40)
+remote_path = NodePath("../../../../Lanterns/CatalogueTableLight")
+update_rotation = false
+update_scale = false
+
+[node name="Seat" parent="YSortObjects" instance=ExtResource("BootStool")]
+modulate = Color(0.78, 0.9, 0.98, 1)
+position = Vector2(312, 477)
+
+[node name="SideCase" parent="YSortObjects" instance=ExtResource("Dockets")]
+modulate = Color(0.76, 0.89, 0.98, 1)
+position = Vector2(849, 228)
+
+[node name="RecordCase" parent="YSortObjects" instance=ExtResource("ChartCabinet")]
+position = Vector2(968, 223)
+modulate = Color(0.78, 0.86, 0.95, 1)
+
+[node name="SconceE" type="Polygon2D" parent="Architecture"]
+modulate = Color(1.21, 1.1, 1, 1)
+position = Vector2(1109, 124)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-7.3, 9.49, -8.76, -1.46, -4.38, -9.49, -5.84, -11.68, -3.65, -14.6, -2.19, -21.17, 1.46, -22.63, 4.38, -15.33, 6.57, -13.14, 5.84, -8.76, 8.03, -2.92, 7.3, 8.03, 4.38, 12.41, 2.19, 17.52, -2.92, 17.52)
+uv = PackedVector2Array(259, 87, 257, 72, 263, 61, 261, 58, 264, 54, 266, 45, 271, 43, 275, 53, 278, 56, 277, 62, 280, 70, 279, 85, 275, 91, 272, 98, 265, 98)
+
+[node name="SconceE" type="Sprite2D" parent="Lanterns"]
+position = Vector2(1109, 124)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(0.8394999999999999, 0.8394999999999999)
+
+[node name="SconceEPool" type="Polygon2D" parent="Architecture"]
+material = SubResource("Warm")
+polygon = PackedVector2Array(1209, 124, 1201, 163, 1180, 196, 1147, 218, 1109, 226, 1071, 218, 1038, 196, 1017, 163, 1009, 124, 1017, 85, 1038, 52, 1071, 30, 1109, 22, 1147, 30, 1180, 52, 1201, 85, 1109, 124)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0, 0.64, 0.29, 0.09, 0.213)
+
+[node name="Verification" parent="YSortObjects" instance=ExtResource("ComparisonTable")]
+modulate = Color(0.85, 0.93, 1, 1)
+position = Vector2(958, 393)
+
+[node name="Compare" type="Area2D" parent="YSortObjects/Verification"]
+position = Vector2(4, -10)
+collision_mask = 0
+script = ExtResource("look")
+metadata/prompt_bottom_y = 39.0
+interaction_id = &"room_MemoryArchive_Compare"
+interaction_action = &"inspect"
+prompt_text = "F  看核对桌"
+highlight_enabled = false
+story_event_on_dialogue_finished = false
+dialogue_lines = PackedStringArray("调查：桌沿嵌着两枚细铜钉。把两张纸的破口对齐，钉子正好压住两边的纸角。")
+
+[node name="Reach" type="CollisionShape2D" parent="YSortObjects/Verification/Compare"]
+shape = SubResource("AttachedReach")
+
+[node name="VerificationLight" type="Sprite2D" parent="Lanterns"]
+position = Vector2(1024, 328)
+material = SubResource("Warm")
+texture = SubResource("Pool")
+self_modulate = Color(1, 1, 1, 0.19)
+scale = Vector2(1.09, 1.09)
+
+[node name="Floor" parent="YSortObjects/Verification/Lamp" index="0"]
+material = SubResource("Warm")
+
+[node name="FollowVerificationLight" type="RemoteTransform2D" parent="YSortObjects/Verification/Lamp"]
+position = Vector2(0, -40)
+remote_path = NodePath("../../../../Lanterns/VerificationLight")
+update_rotation = false
+update_scale = false
+
+[node name="Archivist" type="Marker2D" parent="Staging"]
+position = Vector2(1886, 616)
+
+[node name="InspectReceipt" type="Marker2D" parent="Staging"]
+position = Vector2(1890, 890)
+
+[node name="Stool" parent="YSortObjects" instance=ExtResource("BootStool")]
+modulate = Color(0.78, 0.9, 0.98, 1)
+position = Vector2(889, 421)
+
+[node name="LeftDust" type="CPUParticles2D" parent="Architecture"]
+position = Vector2(383, 318)
+amount = 19
+lifetime = 5.0
+preprocess = 4.0
+randomness = 0.66
+emission_shape = 3
+emission_rect_extents = Vector2(32, 36)
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(2, 2)
+initial_velocity_min = 0.6
+initial_velocity_max = 7.5
+scale_amount_min = 0.8
+scale_amount_max = 1.6
+color_ramp = SubResource("Mote")
+
+[node name="RightDust" type="CPUParticles2D" parent="Architecture"]
+position = Vector2(799, 344)
+amount = 19
+lifetime = 5.0
+preprocess = 4.0
+randomness = 0.66
+emission_shape = 3
+emission_rect_extents = Vector2(32, 36)
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(2, 2)
+initial_velocity_min = 0.6
+initial_velocity_max = 7.5
+scale_amount_min = 0.8
+scale_amount_max = 1.6
+color_ramp = SubResource("Mote")
+
+[node name="ArchedShadow" type="Polygon2D" parent="Architecture"]
+polygon = PackedVector2Array(766, 248, 753, 300, 715, 344, 659, 374, 592, 384, 525, 374, 469, 344, 431, 300, 418, 248, 431, 196, 469, 152, 525, 122, 592, 112, 659, 122, 715, 152, 753, 196, 592, 248)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0, 0.03, 0.016, 0.02, 0.48)
+
+[node name="Entrance" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1182, 1284)
+
+[node name="Player" parent="YSortObjects" instance=ExtResource("player")]
+position = Vector2(591, 642)
+scale = Vector2(1.1, 1.1)
+speed = 320.0
+
+[node name="Camera2D" parent="YSortObjects/Player" index="2"]
+position = Vector2(0, -24)
+zoom = Vector2(0.86, 0.86)
+limit_left = -48
+limit_top = -44
+limit_right = 2408
+limit_bottom = 1746
+position_smoothing_enabled = false
+
+[node name="Overview" type="Camera2D" parent="."]
+enabled = false
+position = Vector2(1180, 851)
+
+[connection signal="interacted" from="YSortObjects/Cabinet/Cards" to="YSortObjects/Cabinet" method="open_drawer"]
+
+[editable path="YSortObjects/CatalogueTable"]
+[editable path="YSortObjects/CatalogueTable/Lamp"]
+
+[editable path="YSortObjects/Verification"]
+[editable path="YSortObjects/Verification/Lamp"]

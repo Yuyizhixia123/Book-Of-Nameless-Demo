@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="MendingRail" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-32, -28, 32, -28, 32, 0, -32, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-37, -4, -32, -22.4, 32, -25.2, 37, -3, 29, 3, -31, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-31, -15.96, 31, -15.96, 31, 0, -31, 0)
+
+[node name="Cloth" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-30.52, -62.727, -25.288, -68.208, -17.44, -63.945, 26.16, -64.554, 32.264, -59.682, 32.264, 0, 27.032, 1.218, 26.16, -9.135, -22.672, -8.526, -24.416, 0.609, -30.52, 0.609)
+uv = PackedVector2Array(1390, 628, 1396, 619, 1405, 626, 1455, 625, 1462, 633, 1462, 731, 1456, 733, 1455, 716, 1399, 717, 1397, 732, 1390, 732)

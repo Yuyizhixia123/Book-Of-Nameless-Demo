@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/graybook_library_interior.png" id="grey"]
+
+[node name="LibraryChair" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-52, -64, 52, -64, 52, 0, -52, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.16)
+polygon = PackedVector2Array(-57, -4, -52, -51.2, 52, -57.6, 57, -3, 49, 3, -51, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.16)
+polygon = PackedVector2Array(-51, -36.48, 51, -36.48, 51, 0, -51, 0)
+
+[node name="FootCast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(75, -23, 69, -2, 52, 16, 27, 28, -2, 32, -31, 28, -56, 16, -73, -2, -79, -23, -73, -44, -56, -62, -31, -74, -2, -78, 27, -74, 52, -62, 69, -44, -2, -23)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.45)
+z_index = -6
+
+[node name="FootLeft" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-18, -1, -20, 2, -25, 5, -32, 6, -41, 7, -50, 6, -57, 5, -62, 2, -64, -1, -62, -4, -57, -7, -50, -8, -41, -9, -32, -8, -25, -7, -20, -4, -41, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="FootRight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(64, -1, 62, 2, 57, 5, 50, 6, 41, 7, 32, 6, 25, 5, 20, 2, 18, -1, 20, -4, 25, -7, 32, -8, 41, -9, 50, -8, 57, -7, 62, -4, 41, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="Rear0" type="Sprite2D" parent="."]
+position = Vector2(-47, -107)
+texture_filter = 2
+centered = false
+scale = Vector2(0.6206896551724138, 0.6847826086956522)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(436, 1148, 29, 92)
+region_filter_clip_enabled = true
+
+[node name="Leg0" type="Sprite2D" parent="."]
+position = Vector2(-54, -77)
+texture_filter = 2
+centered = false
+scale = Vector2(0.6896551724137931, 0.8369565217391305)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(436, 1148, 29, 92)
+region_filter_clip_enabled = true
+
+[node name="Rear2" type="Sprite2D" parent="."]
+position = Vector2(29, -107)
+texture_filter = 2
+centered = false
+scale = Vector2(0.6206896551724138, 0.6847826086956522)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(436, 1148, 29, 92)
+region_filter_clip_enabled = true
+
+[node name="Leg2" type="Sprite2D" parent="."]
+position = Vector2(34, -77)
+texture_filter = 2
+centered = false
+scale = Vector2(0.6896551724137931, 0.8369565217391305)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(436, 1148, 29, 92)
+region_filter_clip_enabled = true
+
+[node name="SeatRear" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(-52, -125, 52, -125, 54, -112, -54, -112)
+uv = PackedVector2Array(431, 1071, 695, 1071, 695, 1081, 431, 1081)
+
+[node name="SeatFace" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(-52, -125, -57, -99, -58, -90, -58, -81, -50, -78, -42, -78, -42, -95, -41, -125)
+uv = PackedVector2Array(315, 992, 315, 1064, 315, 1109, 321, 1122, 329, 1128, 331, 1128, 331, 1106, 331, 992)
+
+[node name="SeatEdge" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(52, -125, 57, -99, 58, -90, 58, -81, 50, -78, 42, -78, 42, -95, 41, -125)
+uv = PackedVector2Array(315, 992, 315, 1064, 315, 1109, 321, 1122, 329, 1128, 331, 1128, 331, 1106, 331, 992)
+
+[node name="SeatCentre" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(-46, -122, 46, -122, 47, -82, -47, -82)
+uv = PackedVector2Array(588, 1073, 812, 1073, 812, 1130, 588, 1130)
+
+[node name="SeatRim" type="Sprite2D" parent="."]
+position = Vector2(-48, -87)
+texture_filter = 2
+centered = false
+scale = Vector2(0.3735408560311284, 1.2727272727272727)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(463, 1128, 257, 22)
+region_filter_clip_enabled = true
+
+[node name="SeatTrim0" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(-58, -101, -45, -101, -38, -88, -38, -59, -43, -59, -58, -72)
+uv = PackedVector2Array(312, 1110, 333, 1110, 343, 1123, 343, 1150, 336, 1150, 313, 1136)
+
+[node name="SeatTrim2" type="Polygon2D" parent="."]
+texture_filter = 2
+texture = ExtResource("grey")
+polygon = PackedVector2Array(58, -101, 45, -101, 38, -88, 38, -59, 43, -59, 58, -72)
+uv = PackedVector2Array(312, 1110, 333, 1110, 343, 1123, 343, 1150, 336, 1150, 313, 1136)
+
+[node name="RearRail" type="Sprite2D" parent="."]
+position = Vector2(29, -171)
+texture_filter = 2
+centered = false
+scale = Vector2(0.8181818181818182, 0.54421768707483)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(978, 448, 22, 147)
+region_filter_clip_enabled = true
+
+[node name="Slat" type="Sprite2D" parent="."]
+position = Vector2(46, -165)
+texture_filter = 2
+centered = false
+scale = Vector2(1, 0.9294117647058824)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(993, 479, 14, 85)
+region_filter_clip_enabled = true
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(40, -179)
+texture_filter = 2
+centered = false
+scale = Vector2(0.7297297297297297, 0.6882352941176471)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(972, 449, 37, 170)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="."]
+position = Vector2(25, -184)
+texture_filter = 2
+centered = false
+scale = Vector2(1.0238095238095237, 0.6842105263157895)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(920, 1410, 42, 38)
+region_filter_clip_enabled = true
+
+[node name="Hinge" type="Sprite2D" parent="."]
+position = Vector2(39, -87)
+texture_filter = 2
+centered = false
+scale = Vector2(0.8787878787878788, 0.7037037037037037)
+texture = ExtResource("grey")
+region_enabled = true
+region_rect = Rect2(975, 446, 33, 27)
+region_filter_clip_enabled = true

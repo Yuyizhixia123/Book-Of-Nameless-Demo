@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="MapFiles" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-35, -30.03, 35, -30.03, 35, 0, -35, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-40, -4, -35, -24.024, 35, -27.027, 40, -3, 32, 3, -34, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-34, -17.117, 34, -17.117, 34, 0, -34, 0)
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(-35, -36)
+texture_filter = 1
+centered = false
+scale = Vector2(0.56, 0.4044943820224719)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(568, 348, 125, 89)
+region_filter_clip_enabled = true
+
+[node name="Top" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-32, -52, 32, -52, 38, -36, -38, -36)
+uv = PackedVector2Array(278, 570, 371, 570, 371, 605, 278, 605)
+
+[node name="Rim" type="Sprite2D" parent="."]
+position = Vector2(-38, -36)
+texture_filter = 1
+centered = false
+scale = Vector2(0.36893203883495146, 0.36363636363636365)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(349, 339, 206, 11)
+region_filter_clip_enabled = true
+
+[node name="Contact" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(36, -42, 33, -39, 25, -37, 12, -36, -3, -35, -18, -36, -31, -37, -39, -39, -42, -42, -39, -45, -31, -47, -18, -48, -3, -49, 12, -48, 25, -47, 33, -45, -3, -42)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0, 0.041, 0.011, 0.005, 0.75)
+
+[node name="Charts" type="Polygon2D" parent="."]
+position = Vector2(-12, -40)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-12.32, -6.144, -10.12, -10.368, -7.48, -14.208, -4.84, -14.976, -1.32, -21.12, 1.32, -21.888, 4.4, -21.12, 7.48, -17.664, 5.28, -10.752, 8.8, -8.832, 11.88, -6.144, 12.32, -3.072, 10.12, -0.768, 4.84, 0, 0.88, -1.536, -0.88, -3.072, -2.64, -1.152, -7.04, -0.384, -11.44, -1.92)
+uv = PackedVector2Array(109, 244, 114, 233, 120, 223, 126, 221, 134, 205, 140, 203, 147, 205, 154, 214, 149, 232, 157, 237, 164, 244, 165, 252, 160, 258, 148, 260, 139, 256, 135, 252, 131, 257, 121, 259, 111, 255)
+
+[node name="Dividers" type="Polygon2D" parent="."]
+position = Vector2(19, -39)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-11.7, -8.64, -11.1, -14.08, -9.6, -16.64, 8.7, -16.32, 11.4, -13.12, 12.3, -1.6, 10.2, 0, -10.5, -0.64)
+uv = PackedVector2Array(219, 149, 221, 132, 226, 124, 287, 125, 296, 135, 299, 171, 292, 176, 223, 174)

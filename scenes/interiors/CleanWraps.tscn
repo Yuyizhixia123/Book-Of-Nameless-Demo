@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="CleanWraps" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-62, -28, 62, -28, 62, 0, -62, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-67, -4, -62, -22.4, 62, -25.2, 67, -3, 59, 3, -61, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-61, -15.96, 61, -15.96, 61, 0, -61, 0)
+
+[node name="Inside" type="Sprite2D" parent="."]
+position = Vector2(-59, -46)
+texture_filter = 1
+centered = false
+scale = Vector2(1.5945945945945945, 1.0476190476190477)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(521, 758, 74, 42)
+region_filter_clip_enabled = true
+modulate = Color(0.53,0.51,0.58,1)
+
+[node name="Stave0" type="Sprite2D" parent="."]
+position = Vector2(-61, -42)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.15671641791044777)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Stave1" type="Sprite2D" parent="."]
+position = Vector2(4, -42)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.15671641791044777)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Stave2" type="Sprite2D" parent="."]
+position = Vector2(56, -42)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.15671641791044777)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(-62, -8)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5061224489795918, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Shelf" type="Sprite2D" parent="."]
+position = Vector2(-55, -25)
+texture_filter = 1
+centered = false
+scale = Vector2(0.24081632653061225, 0.23809523809523808)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Wrap0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-51, -17, -16, -17, -14, -13, -16, -9, -49, -9, -52, -11)
+uv = PackedVector2Array(727, 247, 760, 247, 764, 253, 761, 270, 728, 270, 726, 263)
+
+[node name="Hem0" type="Sprite2D" parent="."]
+position = Vector2(-50, -11)
+texture_filter = 1
+centered = false
+scale = Vector2(0.918918918918919, 0.3333333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(727, 269, 37, 6)
+region_filter_clip_enabled = true
+modulate = Color(0.83,0.76,0.7,1)
+
+[node name="Wrap1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-49, -23, -11, -23, -9, -19, -11, -15, -47, -15, -50, -17)
+uv = PackedVector2Array(727, 248, 760, 248, 764, 253, 761, 270, 728, 270, 726, 263)
+
+[node name="Hem1" type="Sprite2D" parent="."]
+position = Vector2(-48, -17)
+texture_filter = 1
+centered = false
+scale = Vector2(1, 0.3333333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(727, 269, 37, 6)
+region_filter_clip_enabled = true
+modulate = Color(0.83,0.76,0.7,1)
+
+[node name="Wrap2" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-45, -33, -17, -33, -15, -29, -17, -25, -43, -25, -46, -27)
+uv = PackedVector2Array(727, 249, 760, 249, 764, 253, 761, 270, 728, 270, 726, 263)
+
+[node name="Hem2" type="Sprite2D" parent="."]
+position = Vector2(-44, -27)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7297297297297297, 0.3333333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(727, 269, 37, 6)
+region_filter_clip_enabled = true
+modulate = Color(0.83,0.76,0.7,1)
+
+[node name="Wrap3" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-46, -38, -16, -38, -14, -34, -16, -30, -44, -30, -47, -32)
+uv = PackedVector2Array(727, 250, 760, 250, 764, 253, 761, 270, 728, 270, 726, 263)
+
+[node name="Hem3" type="Sprite2D" parent="."]
+position = Vector2(-45, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7837837837837838, 0.3333333333333333)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(727, 269, 37, 6)
+region_filter_clip_enabled = true
+modulate = Color(0.83,0.76,0.7,1)
+
+[node name="Fresh" type="Sprite2D" parent="."]
+position = Vector2(15, -35)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4418604651162791, 0.45614035087719296)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(120, 198, 86, 57)
+region_filter_clip_enabled = true
+modulate = Color(0.97,0.92,0.8,1)
+
+[node name="Surface" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-58, -61, 58, -61, 65, -42, -65, -42)
+uv = PackedVector2Array(256, 552, 365, 552, 365, 578, 256, 578)
+
+[node name="Rail" type="Sprite2D" parent="."]
+position = Vector2(-65, -44)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5306122448979592, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="LinenTop" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-14, -60, 17, -60, 15, -43, -16, -43)
+uv = PackedVector2Array(867, 619, 894, 619, 894, 661, 867, 661)
+
+[node name="LinenHem" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-16, -43, 15, -43, 14, -13, -18, -13)
+uv = PackedVector2Array(866, 649, 899, 649, 899, 715, 866, 715)

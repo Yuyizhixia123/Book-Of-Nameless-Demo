@@ -1,0 +1,262 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="SortingCase" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-99, -39, 99, -39, 99, 0, -99, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-104, -4, -99, -31.2, 99, -35.1, 104, -3, 96, 3, -98, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-98, -22.23, 98, -22.23, 98, 0, -98, 0)
+
+[node name="Mail" type="Sprite2D" parent="."]
+position = Vector2(-98, -113)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7101449275362319, 0.7024793388429752)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(318, 538, 276, 121)
+region_filter_clip_enabled = true
+
+[node name="Patch" type="Sprite2D" parent="."]
+position = Vector2(70, -51)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 0.7241379310344828)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(558, 599, 30, 29)
+region_filter_clip_enabled = true
+
+[node name="Drawers" type="Sprite2D" parent="."]
+position = Vector2(-98, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7058823529411765, 0.42857142857142855)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(321, 657, 136, 77)
+region_filter_clip_enabled = true
+
+[node name="Press" type="Sprite2D" parent="."]
+position = Vector2(1, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7058823529411765, 0.42857142857142855)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(321, 657, 136, 77)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Middle" type="Sprite2D" parent="."]
+position = Vector2(-3, -34)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.13059701492537312)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Corner0" type="Sprite2D" parent="."]
+position = Vector2(-96, -122)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.4626865671641791)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Corner1" type="Sprite2D" parent="."]
+position = Vector2(94, -122)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.4626865671641791)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Beam" type="Sprite2D" parent="."]
+position = Vector2(-102, -119)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8326530612244898, 0.42857142857142855)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Crown0" type="Sprite2D" parent="."]
+position = Vector2(-96, -136)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1607142857142858, 0.5789473684210527)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(510, 759, 56, 38)
+region_filter_clip_enabled = true
+
+[node name="Crown1" type="Sprite2D" parent="."]
+position = Vector2(-32, -136)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1607142857142858, 0.5789473684210527)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(510, 762, 56, 38)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Crown2" type="Sprite2D" parent="."]
+position = Vector2(32, -136)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1607142857142858, 0.5789473684210527)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(510, 765, 56, 38)
+region_filter_clip_enabled = true
+
+[node name="Lip" type="Sprite2D" parent="."]
+position = Vector2(-101, -140)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8244897959183674, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Miter0" type="Sprite2D" parent="."]
+position = Vector2(-97, -135)
+texture_filter = 1
+centered = false
+scale = Vector2(0.18518518518518517, 0.07462686567164178)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Miter1" type="Sprite2D" parent="."]
+position = Vector2(-33, -135)
+texture_filter = 1
+centered = false
+scale = Vector2(0.18518518518518517, 0.07462686567164178)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Miter2" type="Sprite2D" parent="."]
+position = Vector2(31, -135)
+texture_filter = 1
+centered = false
+scale = Vector2(0.18518518518518517, 0.07462686567164178)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Miter3" type="Sprite2D" parent="."]
+position = Vector2(93, -135)
+texture_filter = 1
+centered = false
+scale = Vector2(0.18518518518518517, 0.07462686567164178)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Bow0Lip" type="Line2D" parent="."]
+points = PackedVector2Array(-63, -122, -64, -120, -65, -119, -67, -119, -68, -120, -69, -122, -68, -124, -67, -125, -65, -125, -64, -124, -63, -122)
+width = 1.6
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Bow0" type="Line2D" parent="."]
+points = PackedVector2Array(-63, -123, -64, -121, -65, -120, -67, -120, -68, -121, -69, -123, -68, -125, -67, -126, -65, -126, -64, -125, -63, -123)
+width = 1.9000000000000001
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="Blade0Lip" type="Line2D" parent="."]
+points = PackedVector2Array(-66, -124, -56, -131)
+width = 1.4
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Blade0" type="Line2D" parent="."]
+points = PackedVector2Array(-66, -125, -56, -132)
+width = 1.7
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="Bow1Lip" type="Line2D" parent="."]
+points = PackedVector2Array(-55, -122, -56, -120, -57, -119, -59, -119, -60, -120, -61, -122, -60, -124, -59, -125, -57, -125, -56, -124, -55, -122)
+width = 1.6
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Bow1" type="Line2D" parent="."]
+points = PackedVector2Array(-55, -123, -56, -121, -57, -120, -59, -120, -60, -121, -61, -123, -60, -125, -59, -126, -57, -126, -56, -125, -55, -123)
+width = 1.9000000000000001
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="Blade1Lip" type="Line2D" parent="."]
+points = PackedVector2Array(-58, -124, -68, -131)
+width = 1.4
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Blade1" type="Line2D" parent="."]
+points = PackedVector2Array(-58, -125, -68, -132)
+width = 1.7
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="MixLip" type="Line2D" parent="."]
+points = PackedVector2Array(-8, -127, 8, -127, 6, -122, 3, -120, 5, -119, -4, -119, -3, -120, -6, -122, -8, -127)
+width = 1.15
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Mix" type="Line2D" parent="."]
+points = PackedVector2Array(-8, -128, 8, -128, 6, -123, 3, -121, 5, -120, -4, -120, -3, -121, -6, -123, -8, -128)
+width = 1.45
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="PestleLip" type="Line2D" parent="."]
+points = PackedVector2Array(1, -126, 7, -131)
+width = 1.65
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Pestle" type="Line2D" parent="."]
+points = PackedVector2Array(1, -127, 7, -132)
+width = 1.95
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="IronLip" type="Line2D" parent="."]
+points = PackedVector2Array(51, -129, 58, -129, 60, -130, 72, -130, 71, -126, 66, -124, 66, -123, 71, -120, 71, -119, 54, -119, 54, -120, 59, -123, 59, -125, 54, -127, 51, -129)
+width = 1.35
+default_color = Color(0.737, 0.537, 0.337, 1)
+
+[node name="Iron" type="Line2D" parent="."]
+points = PackedVector2Array(51, -130, 58, -130, 60, -131, 72, -131, 71, -127, 66, -125, 66, -124, 71, -121, 71, -120, 54, -120, 54, -121, 59, -124, 59, -126, 54, -128, 51, -130)
+width = 1.6500000000000001
+default_color = Color(0.216, 0.106, 0.067, 1)
+
+[node name="WornEdge" type="Line2D" parent="."]
+points = PackedVector2Array(47, -111, 54, -109, 71, -109, 79, -111)
+width = 1.7
+default_color = Color(0.596, 0.369, 0.212, 1)
+
+[node name="Rub" type="Line2D" parent="."]
+points = PackedVector2Array(57, -109, 62, -109, 72, -110)
+width = 1
+default_color = Color(0.761, 0.561, 0.349, 1)

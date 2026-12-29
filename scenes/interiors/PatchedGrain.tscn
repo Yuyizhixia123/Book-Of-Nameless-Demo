@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="PatchedGrain" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-49, -30, 48, -30, 48, 0, -49, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-54, -4, -49, -24, 48, -27, 53, -3, 45, 3, -48, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-48, -17.1, 47, -17.1, 47, 0, -48, 0)
+
+[node name="Oats" type="Polygon2D" parent="."]
+position = Vector2(17, -5)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-17.75, -50.75, -15.62, -58, 1.42, -61.625, 18.46, -58, 20.59, -46.4, 23.43, -10.875, 16.33, 0, -19.17, -0.725, -23.43, -7.975)
+uv = PackedVector2Array(1397, 217, 1400, 207, 1424, 202, 1448, 207, 1451, 223, 1455, 272, 1445, 287, 1395, 286, 1389, 276)
+
+[node name="Rice" type="Polygon2D" parent="."]
+position = Vector2(-25, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-20.16, -44.04, -16.56, -50.646, -1.44, -54.316, 14.4, -51.38, 23.76, -44.774, 24.48, -26.424, 27.36, -4.404, 23.04, 0.734, -24.48, -3.67, -21.6, -19.084)
+uv = PackedVector2Array(1332, 228, 1337, 219, 1358, 214, 1380, 218, 1393, 227, 1394, 252, 1398, 282, 1392, 289, 1326, 283, 1330, 262)
+
+[node name="Hessian" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-43, -24, -24, -26, -19, -12, -42, -10)
+uv = PackedVector2Array(889, 210, 918, 210, 918, 233, 889, 233)
+
+[node name="Pillow" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-41, -24, -27, -25, -24, -12, -40, -11)
+uv = PackedVector2Array(1547, 599, 1607, 599, 1607, 618, 1547, 618)
+
+[node name="Flower" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-39, -22, -32, -23, -30, -15, -38, -14)
+uv = PackedVector2Array(945, 678, 974, 678, 974, 704, 945, 704)
+modulate = Color(0.73,0.84,1,1)
+
+[node name="Flap" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-31, -24, -24, -25, -21, -15, -29, -14)
+uv = PackedVector2Array(1459, 246, 1483, 246, 1483, 266, 1459, 266)
+
+[node name="Stitch0" type="Line2D" parent="."]
+points = PackedVector2Array(-41, -24, -41, -22)
+width = 0.89
+default_color = Color(0.502, 0.345, 0.204, 1)
+
+[node name="Stitch1" type="Line2D" parent="."]
+points = PackedVector2Array(-35, -24, -35, -22)
+width = 0.89
+default_color = Color(0.502, 0.345, 0.204, 1)
+
+[node name="Stitch2" type="Line2D" parent="."]
+points = PackedVector2Array(-29, -24, -29, -22)
+width = 0.89
+default_color = Color(0.502, 0.345, 0.204, 1)

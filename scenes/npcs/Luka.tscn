@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/npcs/luka/luka_sprite_frames.tres" id="1_luka_sprite_frames"]
+[ext_resource type="Script" path="res://scripts/npc_patrol.gd" id="2_npc_patrol"]
+[ext_resource type="Script" path="res://scripts/story/luka_bell.gd" id="3_interactable"]
+
+[ext_resource type="Script" path="res://scripts/story/luka_hem.gd" id="4_wait"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_luka_body"]
+size = Vector2(20, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_luka_interaction"]
+radius = 42.0
+
+[node name="Luka" type="CharacterBody2D"]
+script = ExtResource("2_npc_patrol")
+use_random_wander = true
+wander_radius = 120.0
+speed = 78.0
+attentive = true
+min_walk_distance = 24.0
+max_walk_distance = 80.0
+min_idle_time = 1.8
+max_idle_time = 4.2
+min_walk_time = 0.35
+max_walk_time = 1.1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.85, 1.85)
+offset = Vector2(0, -23)
+sprite_frames = ExtResource("1_luka_sprite_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_luka_body")
+
+[node name="Interactable" type="Area2D" parent="."]
+collision_mask = 0
+script = ExtResource("3_interactable")
+interaction_id = &"luka"
+metadata/prompt_bottom_y = 8.0
+interaction_action = &"talk"
+highlight_color = Color(0.949, 0.8, 0.514, 0.71)
+highlight_outline_size = 1.0
+dialogue_speaker = "？？？"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_luka_interaction")
+
+[node name="Waiting" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_wait")

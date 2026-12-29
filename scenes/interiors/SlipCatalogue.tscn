@@ -1,0 +1,365 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+[ext_resource type="Script" path="res://scripts/interiors/card_file.gd" id="show"]
+
+[node name="SlipCatalogue" type="StaticBody2D"]
+script = ExtResource("show")
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-71, -37, 71, -37, 71, 0, -71, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-76, -4, -71, -29.6, 71, -33.3, 76, -3, 68, 3, -70, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-70, -21.09, 70, -21.09, 70, 0, -70, 0)
+
+[node name="Backing" type="Sprite2D" parent="."]
+position = Vector2(-67, -112)
+texture_filter = 1
+centered = false
+scale = Vector2(7.882352941176471, 4.16)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(532, 355, 17, 25)
+region_filter_clip_enabled = true
+modulate = Color(0.53,0.44,0.38,1)
+
+[node name="Filing0x0" type="Sprite2D" parent="."]
+position = Vector2(-66, -111)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1410, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing0x1" type="Sprite2D" parent="."]
+position = Vector2(-66, -85)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1440, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing0x2" type="Sprite2D" parent="."]
+position = Vector2(-66, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1471, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing0x3" type="Sprite2D" parent="."]
+position = Vector2(-66, -33)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1428571428571428, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1515, 154, 28, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing1x0" type="Sprite2D" parent="."]
+position = Vector2(-33, -111)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1440, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing1x2" type="Sprite2D" parent="."]
+position = Vector2(-33, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1428571428571428, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1515, 154, 28, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing1x3" type="Sprite2D" parent="."]
+position = Vector2(-33, -33)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1410, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing2x0" type="Sprite2D" parent="."]
+position = Vector2(0, -111)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1471, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing2x1" type="Sprite2D" parent="."]
+position = Vector2(0, -85)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1428571428571428, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1515, 154, 28, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing2x2" type="Sprite2D" parent="."]
+position = Vector2(0, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1410, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing2x3" type="Sprite2D" parent="."]
+position = Vector2(0, -33)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1440, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing3x0" type="Sprite2D" parent="."]
+position = Vector2(33, -111)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1428571428571428, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1515, 154, 28, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing3x1" type="Sprite2D" parent="."]
+position = Vector2(33, -85)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1410, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing3x2" type="Sprite2D" parent="."]
+position = Vector2(33, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1440, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Filing3x3" type="Sprite2D" parent="."]
+position = Vector2(33, -33)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1471, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(0.92,0.90,0.89,1)
+
+[node name="Bottom" type="Sprite2D" parent="."]
+position = Vector2(-72, -9)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5877551020408164, 0.38095238095238093)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Crown" type="Sprite2D" parent="."]
+position = Vector2(-75, -119)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6122448979591837, 0.42857142857142855)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="PostL" type="Sprite2D" parent="."]
+position = Vector2(-74, -114)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.4291044776119403)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="PostR" type="Sprite2D" parent="."]
+position = Vector2(66, -114)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.4291044776119403)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="SlipBox" type="Sprite2D" parent="."]
+position = Vector2(-61, -141)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7291666666666666, 0.6571428571428571)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(322, 502, 48, 35)
+region_filter_clip_enabled = true
+
+[node name="CardsBox" type="Polygon2D" parent="."]
+position = Vector2(16, -119)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-24.024, -2.168, -25.872, -11.924, -19.096, -15.176, -17.248, -22.222, 14.168, -20.054, 16.016, -10.84, 20.328, -7.588, 17.864, -0.542)
+uv = PackedVector2Array(610, 887, 607, 869, 618, 863, 621, 850, 672, 854, 675, 871, 682, 877, 678, 890)
+
+[node name="CardShelf" type="Node2D" parent="."]
+position = Vector2(-17, -60)
+
+[node name="CardsInTray" type="Node2D" parent="CardShelf"]
+position = Vector2(0, 0)
+modulate = Color(1,1,1,0)
+
+[node name="Tray" type="Polygon2D" parent="CardShelf/CardsInTray"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-15, -50, 15, -50, 17, -21, -17, -21)
+uv = PackedVector2Array(195, 503, 331, 503, 331, 571, 195, 571)
+
+[node name="Card0" type="Polygon2D" parent="CardShelf/CardsInTray"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-12, -48, 12, -48, 13, -39, -13, -39)
+uv = PackedVector2Array(504, 297, 560, 297, 560, 328, 504, 328)
+
+[node name="Rib0" type="Line2D" parent="CardShelf/CardsInTray"]
+points = PackedVector2Array(-11, -48, 10, -48)
+width = 1
+default_color = Color(0.616, 0.463, 0.306, 1)
+
+[node name="Tab0" type="Sprite2D" parent="CardShelf/CardsInTray"]
+position = Vector2(-11, -50)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35294117647058826, 0.375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(519, 288, 17, 8)
+region_filter_clip_enabled = true
+
+[node name="Card1" type="Polygon2D" parent="CardShelf/CardsInTray"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-13, -43, 11, -43, 12, -34, -14, -34)
+uv = PackedVector2Array(504, 297, 560, 297, 560, 328, 504, 328)
+
+[node name="Rib1" type="Line2D" parent="CardShelf/CardsInTray"]
+points = PackedVector2Array(-12, -43, 9, -43)
+width = 1
+default_color = Color(0.616, 0.463, 0.306, 1)
+
+[node name="Tab1" type="Sprite2D" parent="CardShelf/CardsInTray"]
+position = Vector2(-5, -45)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35294117647058826, 0.375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(519, 288, 17, 8)
+region_filter_clip_enabled = true
+
+[node name="Card2" type="Polygon2D" parent="CardShelf/CardsInTray"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-12, -38, 12, -38, 13, -29, -13, -29)
+uv = PackedVector2Array(504, 297, 560, 297, 560, 328, 504, 328)
+
+[node name="Rib2" type="Line2D" parent="CardShelf/CardsInTray"]
+points = PackedVector2Array(-11, -38, 10, -38)
+width = 1
+default_color = Color(0.616, 0.463, 0.306, 1)
+
+[node name="Tab2" type="Sprite2D" parent="CardShelf/CardsInTray"]
+position = Vector2(1, -40)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35294117647058826, 0.375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(519, 288, 17, 8)
+region_filter_clip_enabled = true
+
+[node name="Card3" type="Polygon2D" parent="CardShelf/CardsInTray"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-13, -33, 11, -33, 12, -24, -14, -24)
+uv = PackedVector2Array(504, 297, 560, 297, 560, 328, 504, 328)
+
+[node name="Rib3" type="Line2D" parent="CardShelf/CardsInTray"]
+points = PackedVector2Array(-12, -33, 9, -33)
+width = 1
+default_color = Color(0.616, 0.463, 0.306, 1)
+
+[node name="Tab3" type="Sprite2D" parent="CardShelf/CardsInTray"]
+position = Vector2(7, -35)
+texture_filter = 1
+centered = false
+scale = Vector2(0.35294117647058826, 0.375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(519, 288, 17, 8)
+region_filter_clip_enabled = true
+
+[node name="Front" type="Sprite2D" parent="CardShelf"]
+position = Vector2(-16, -25)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0666666666666667, 0.9259259259259259)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1440, 154, 30, 27)
+region_filter_clip_enabled = true
+modulate = Color(1,0.96,0.91,1)

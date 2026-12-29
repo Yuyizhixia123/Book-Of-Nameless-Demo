@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="BalanceCounter" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-103, -44, 103, -44, 103, 0, -103, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-108, -4, -103, -35.2, 103, -39.6, 108, -3, 100, 3, -102, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-102, -25.08, 102, -25.08, 102, 0, -102, 0)
+
+[node name="Apron" type="Sprite2D" parent="."]
+position = Vector2(-102, -36)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6754966887417219, 0.4931506849315068)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1023, 191, 302, 73)
+region_filter_clip_enabled = true
+
+[node name="Surface" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-94, -54, 95, -54, 102, -36, -103, -36)
+uv = PackedVector2Array(1034, 171, 1325, 171, 1325, 191, 1021, 191)
+
+[node name="Flame" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-59.577, -54, -57.629, -56.95, -60.876, -60.49, -60.876, -66.39, -58.278, -69.93, -55.031, -79.37, -55.68, -81.14, -49.186, -81.14, -50.485, -78.78, -48.536, -69.93, -44.639, -65.8, -43.99, -58.72, -46.588, -56.36, -45.938, -54)
+uv = PackedVector2Array(1087, 171, 1090, 166, 1085, 160, 1085, 150, 1089, 144, 1094, 128, 1093, 125, 1103, 125, 1101, 129, 1104, 144, 1110, 151, 1111, 163, 1107, 167, 1108, 171)
+
+[node name="Lockbox" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-31.542, -53.1, -31.649, -59.9, -25.804, -64.03, -16.062, -64.03, -0.474, -63.44, 3.423, -62.26, 2.947, -53.1)
+uv = PackedVector2Array(1130, 172, 1130, 161, 1139, 154, 1154, 154, 1178, 155, 1184, 157, 1183, 172)
+
+[node name="Fulcrum" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(60.577, -54, 60.577, -70.52, 59.278, -72.29, 59.928, -75.24, 61.876, -76.42, 61.227, -82.32, 62.526, -84.09, 65.124, -83.5, 66.423, -79.37, 65.124, -76.42, 67.072, -74.06, 66.423, -70.52, 65.124, -69.93, 65.773, -54)
+uv = PackedVector2Array(1272, 171, 1272, 143, 1270, 140, 1271, 135, 1274, 133, 1273, 123, 1275, 120, 1279, 121, 1281, 128, 1279, 133, 1282, 137, 1281, 143, 1279, 144, 1280, 171)
+
+[node name="Arm" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(43.041, -73.47, 46.289, -75.24, 52.784, -74.65, 56.031, -75.83, 62.526, -77.01, 68.371, -77.01, 76.165, -74.65, 82.01, -74.65, 82.01, -72.29, 76.814, -72.29, 67.722, -73.47, 62.526, -71.7, 56.031, -73.47, 50.835, -72.29, 44.34, -72.29)
+uv = PackedVector2Array(1245, 138, 1250, 135, 1260, 136, 1265, 134, 1275, 132, 1284, 132, 1296, 136, 1305, 136, 1305, 140, 1297, 140, 1283, 138, 1275, 141, 1265, 138, 1257, 140, 1247, 140)
+
+[node name="Rope1250x0" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 36, -55)
+width = 1.55
+default_color = Color(0.267, 0.141, 0.09, 1)
+
+[node name="Edge1250x0" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 36, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Rope1250x1" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 46, -55)
+width = 1.55
+default_color = Color(0.404, 0.259, 0.133, 1)
+
+[node name="Edge1250x1" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 46, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Rope1250x2" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 56, -55)
+width = 1.55
+default_color = Color(0.267, 0.141, 0.09, 1)
+
+[node name="Edge1250x2" type="Line2D" parent="."]
+points = PackedVector2Array(46, -73, 56, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Pan1250" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(36.546, -54, 37.196, -56.95, 40.443, -58.13, 52.134, -58.13, 56.031, -56.95, 56.031, -54)
+uv = PackedVector2Array(1235, 171, 1236, 166, 1241, 164, 1259, 164, 1265, 166, 1265, 171)
+
+[node name="Rope1300x0" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 69, -55)
+width = 1.55
+default_color = Color(0.267, 0.141, 0.09, 1)
+
+[node name="Edge1300x0" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 69, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Rope1300x1" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 79, -55)
+width = 1.55
+default_color = Color(0.404, 0.259, 0.133, 1)
+
+[node name="Edge1300x1" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 79, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Rope1300x2" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 89, -55)
+width = 1.55
+default_color = Color(0.267, 0.141, 0.09, 1)
+
+[node name="Edge1300x2" type="Line2D" parent="."]
+points = PackedVector2Array(79, -73, 89, -55)
+width = 0.76
+default_color = Color(0.745, 0.51, 0.271, 1)
+
+[node name="Pan1300" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(69.021, -54, 69.67, -56.95, 72.918, -58.13, 84.608, -58.13, 88.505, -56.95, 88.505, -54)
+uv = PackedVector2Array(1285, 171, 1286, 166, 1291, 164, 1309, 164, 1315, 166, 1315, 171)
+
+[node name="Oilpaper" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(42, -56, 46, -59, 52, -58, 50, -55)
+uv = PackedVector2Array(503, 298, 541, 298, 541, 327, 503, 327)

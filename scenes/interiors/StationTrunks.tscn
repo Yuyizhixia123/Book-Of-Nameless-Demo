@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="StationTrunks" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-41, -32, 41, -32, 41, 0, -41, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-46, -4, -41, -25.6, 41, -28.8, 46, -3, 38, 3, -40, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-40, -18.24, 40, -18.24, 40, 0, -40, 0)
+
+[node name="Luggage" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-41.86, -1.905, -41.86, -34.925, -37.996, -46.355, -29.624, -49.53, 32.844, -49.53, 38.64, -46.355, 41.86, -37.465, 41.86, -2.54, 37.996, 0.635, -37.996, 0.635)
+uv = PackedVector2Array(628, 224, 628, 172, 634, 154, 647, 149, 744, 149, 753, 154, 758, 168, 758, 223, 752, 228, 634, 228)

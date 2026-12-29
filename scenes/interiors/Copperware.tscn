@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="Copperware" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-55, -37, 55, -37, 55, 0, -55, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-60, -4, -55, -29.6, 55, -33.3, 60, -3, 52, 3, -54, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-54, -21.09, 54, -21.09, 54, 0, -54, 0)
+
+[node name="Stand" type="Sprite2D" parent="."]
+position = Vector2(-55, -35)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1224489795918366, 0.5)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1030, 192, 98, 70)
+region_filter_clip_enabled = true
+
+[node name="Plank" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-52, -51, 51, -51, 56, -33, -57, -33)
+uv = PackedVector2Array(1350, 173, 1427, 173, 1427, 191, 1350, 191)
+
+[node name="Edge" type="Sprite2D" parent="."]
+position = Vector2(-56, -34)
+texture_filter = 1
+centered = false
+scale = Vector2(1.1789473684210525, 0.6666666666666666)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1028, 190, 95, 9)
+region_filter_clip_enabled = true
+
+[node name="Jug" type="Polygon2D" parent="."]
+position = Vector2(-29, -38)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-13.2, -4.25, -13.2, -22.1, -16.72, -27.2, -13.2, -29.75, -9.68, -30.6, -5.28, -34, 7.04, -33.15, 10.56, -29.75, 17.6, -28.05, 20.24, -21.25, 14.96, -13.6, 11.44, -11.9, 11.44, -2.55, -7.92, 0)
+uv = PackedVector2Array(928, 76, 928, 55, 924, 49, 928, 46, 932, 45, 937, 41, 951, 42, 955, 46, 963, 48, 966, 56, 960, 65, 956, 67, 956, 78, 934, 81)
+
+[node name="Vessel" type="Polygon2D" parent="."]
+position = Vector2(1, -40)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-10.65, -4.38, -9.94, -19.71, -11.36, -26.28, -4.26, -29.93, 4.97, -29.93, 9.23, -25.55, 15.62, -24.09, 13.49, -18.25, 11.36, -12.41, 9.94, -2.92, 3.55, 0, -5.68, -0.73)
+uv = PackedVector2Array(968, 76, 969, 55, 967, 46, 977, 41, 990, 41, 996, 47, 1005, 49, 1002, 57, 999, 65, 997, 78, 988, 82, 975, 81)
+
+[node name="Pots" type="Sprite2D" parent="."]
+position = Vector2(18, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7368421052631579, 0.875)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1015, 50, 38, 24)
+region_filter_clip_enabled = true

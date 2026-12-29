@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="CedarChest" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-37, -23, 37, -23, 37, 0, -37, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-42, -4, -37, -18.4, 37, -20.7, 42, -3, 34, 3, -36, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-36, -13.11, 36, -13.11, 36, 0, -36, 0)
+
+[node name="Trunk" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-38.556, -41.04, -36.108, -42.75, 30.6, -43.32, 35.496, -41.61, 39.168, -33.06, 39.168, -0.57, -37.332, -0.57, -37.332, -23.94, -39.168, -26.79)
+uv = PackedVector2Array(630, 154, 634, 151, 743, 150, 751, 153, 757, 168, 757, 225, 632, 225, 632, 184, 629, 179)

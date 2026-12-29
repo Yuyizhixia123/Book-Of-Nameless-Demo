@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+[ext_resource type="Texture2D" path="res://assets/town/greybook_library.png" id="library"]
+
+[node name="LibraryBooks" type="Sprite2D"]
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/reveal_strength = 0.81
+metadata/reveal_radius = 21.0
+texture_filter = 1
+position = Vector2(0, -72)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("goods")
+region_enabled = true
+region_rect = Rect2(462, 838, 222, 108)
+region_filter_clip_enabled = true
+self_modulate = Color(0.62, 0.72, 0.76, 1)
+
+[node name="WestContact" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-72.333, 118.333, -75.333, 123.333, -84.333, 128.333, -97.333, 131.333, -113.333, 132.333, -129.333, 131.333, -142.333, 128.333, -151.333, 123.333, -154.333, 118.333, -151.333, 113.333, -142.333, 108.333, -129.333, 105.333, -113.333, 104.333, -97.333, 105.333, -84.333, 108.333, -75.333, 113.333, -113.333, 118.333)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0.58)
+z_index = -16
+z_as_relative = false
+
+[node name="WestFoot" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(-136.667, 101.667, -90, 101.667, -90, 120, -136.667, 120)
+uv = PackedVector2Array(564, 550, 706, 550, 706, 575, 564, 575)
+use_parent_material = true
+self_modulate = Color(0.83, 0.88, 0.84, 1)
+
+[node name="WestLeg" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-126.667, -63.333, -100, -63.333, -100, 108.333, -126.667, 108.333)
+uv = PackedVector2Array(443, 798, 463, 798, 463, 934, 443, 934)
+use_parent_material = true
+self_modulate = Color(0.74, 0.8, 0.85, 1)
+
+[node name="WestBrace" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-130, 50, -96.667, 50, -96.667, 76.667, -130, 76.667)
+uv = PackedVector2Array(107, 919, 144, 919, 144, 949, 107, 949)
+use_parent_material = true
+self_modulate = Color(0.63, 0.68, 0.76, 1)
+
+[node name="EastContact" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(154.333, 118.333, 151.333, 123.333, 142.333, 128.333, 129.333, 131.333, 113.333, 132.333, 97.333, 131.333, 84.333, 128.333, 75.333, 123.333, 72.333, 118.333, 75.333, 113.333, 84.333, 108.333, 97.333, 105.333, 113.333, 104.333, 129.333, 105.333, 142.333, 108.333, 151.333, 113.333, 113.333, 118.333)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0, 0.022, 0.016, 0.016, 0.58)
+z_index = -16
+z_as_relative = false
+
+[node name="EastFoot" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(90, 101.667, 136.667, 101.667, 136.667, 120, 90, 120)
+uv = PackedVector2Array(564, 550, 706, 550, 706, 575, 564, 575)
+use_parent_material = true
+self_modulate = Color(0.83, 0.88, 0.84, 1)
+
+[node name="EastLeg" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(100, -63.333, 126.667, -63.333, 126.667, 108.333, 100, 108.333)
+uv = PackedVector2Array(684, 798, 704, 798, 704, 934, 684, 934)
+use_parent_material = true
+self_modulate = Color(0.74, 0.8, 0.85, 1)
+
+[node name="EastBrace" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(96.667, 50, 130, 50, 130, 76.667, 96.667, 76.667)
+uv = PackedVector2Array(107, 919, 144, 919, 144, 949, 107, 949)
+use_parent_material = true
+self_modulate = Color(0.63, 0.68, 0.76, 1)
+
+[node name="BottomRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-128.333, 51.667, 128.333, 51.667, 128.333, 71.667, -128.333, 71.667)
+uv = PackedVector2Array(485, 945, 652, 945, 652, 962, 485, 962)
+use_parent_material = true
+self_modulate = Color(0.68, 0.76, 0.8, 1)
+
+[node name="LeftUpright" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-130, -68.333, -108.333, -68.333, -108.333, 56.667, -130, 56.667)
+uv = PackedVector2Array(443, 796, 463, 796, 463, 875, 443, 875)
+use_parent_material = true
+self_modulate = Color(0.74, 0.8, 0.85, 1)
+
+[node name="RightUpright" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(108.333, -68.333, 130, -68.333, 130, 56.667, 108.333, 56.667)
+uv = PackedVector2Array(684, 796, 704, 796, 704, 875, 684, 875)
+use_parent_material = true
+self_modulate = Color(0.74, 0.8, 0.85, 1)
+
+[node name="Glass" type="Polygon2D" parent="."]
+color = Color(0.345, 0.455, 0.502, 1)
+polygon = PackedVector2Array(-108.333, -55, 108.333, -55, 108.333, 51.667, -108.333, 51.667)
+use_parent_material = true
+self_modulate = Color(1, 1, 1, 0.115)
+
+[node name="Glint" type="Polygon2D" parent="."]
+color = Color(0.694, 0.737, 0.761, 1)
+polygon = PackedVector2Array(-81.667, -51.667, -51.667, -51.667, -95, 3.333, -108.333, 3.333, -108.333, -18.333)
+use_parent_material = true
+self_modulate = Color(1, 1, 1, 0.1)
+
+[node name="EastGlint" type="Polygon2D" parent="."]
+color = Color(0.596, 0.694, 0.741, 1)
+polygon = PackedVector2Array(60, -51.667, 71.667, -51.667, 30, 0, 18.333, 0)
+use_parent_material = true
+self_modulate = Color(1, 1, 1, 0.075)
+
+[node name="Mullion" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-6.667, -56.667, 6.667, -56.667, 6.667, 51.667, -6.667, 51.667)
+uv = PackedVector2Array(445, 835, 463, 835, 463, 924, 445, 924)
+use_parent_material = true
+self_modulate = Color(0.63, 0.72, 0.76, 1)
+
+[node name="UnderEave" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-135, -70, 135, -70, 135, -48.333, -135, -48.333)
+uv = PackedVector2Array(484, 826, 681, 826, 681, 840, 484, 840)
+use_parent_material = true
+self_modulate = Color(0.58, 0.66, 0.75, 1)
+
+[node name="LedgeShade" type="Polygon2D" parent="."]
+color = Color(0.082, 0.082, 0.114, 1)
+polygon = PackedVector2Array(-130, -56.667, 130, -56.667, 130, -43.333, 110, -36.667, -128.333, -33.333)
+use_parent_material = true
+self_modulate = Color(1, 1, 1, 0.32)
+
+[node name="Ridge" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(-140, -135, 140, -135, 150, -100, -150, -100)
+uv = PackedVector2Array(408, 210, 792, 210, 792, 281, 408, 281)
+use_parent_material = true
+
+[node name="Eaves" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("library")
+polygon = PackedVector2Array(-150, -101.667, 150, -101.667, 158.333, -60, -158.333, -60)
+uv = PackedVector2Array(407, 412, 791, 412, 791, 482, 407, 482)
+use_parent_material = true

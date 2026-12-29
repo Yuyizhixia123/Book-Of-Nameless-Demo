@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+
+[node name="WindowHerbs" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-15, -14, 15, -14, 15, 0, -15, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-20, -4, -15, -11.2, 15, -12.6, 20, -3, 12, 3, -14, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-14, -7.98, 14, -7.98, 14, 0, -14, 0)
+
+[node name="Planter" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-15.732, -36.764, -11.628, -41.006, -14.364, -45.248, -9.576, -46.662, -10.944, -51.611, -4.788, -49.49, -2.052, -54.439, 2.736, -51.611, 8.892, -54.439, 6.84, -48.076, 12.312, -45.248, 9.576, -41.006, 12.312, -36.764, 16.416, -30.401, 16.416, -18.382, 11.628, -17.675, 10.944, 0, 7.524, 0, 6.84, -13.433, -12.996, -13.433, -12.312, 0, -15.732, 0, -15.732, -19.089, -18.468, -19.796)
+uv = PackedVector2Array(1241, 223, 1247, 217, 1243, 211, 1250, 209, 1248, 202, 1257, 205, 1261, 198, 1268, 202, 1277, 198, 1274, 207, 1282, 211, 1278, 217, 1282, 223, 1288, 232, 1288, 249, 1281, 250, 1280, 275, 1275, 275, 1274, 256, 1245, 256, 1246, 275, 1241, 275, 1241, 248, 1237, 247)

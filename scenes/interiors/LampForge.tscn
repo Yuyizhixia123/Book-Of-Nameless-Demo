@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Shader" path="res://scripts/interiors/hearth.gdshader" id="fire"]
+[ext_resource type="Script" path="res://scripts/interiors/forge_ring.gd" id="ring"]
+
+[sub_resource type="CanvasItemMaterial" id="Warm"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Forge"]
+shader = ExtResource("fire")
+
+[sub_resource type="Gradient" id="Ember"]
+offsets = PackedFloat32Array(0, 0.41, 1)
+colors = PackedColorArray(1, 0.81, 0.25, 1, 1, 0.4, 0.06, 0.85, 0.93, 0.24, 0.12, 0)
+
+[node name="LampForge" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-79, -62, 87, -62, 87, 0, -79, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.16)
+polygon = PackedVector2Array(-84, -4, -79, -49.6, 87, -55.8, 92, -3, 84, 3, -78, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.27)
+polygon = PackedVector2Array(-78, -35.34, 86, -35.34, 86, 0, -78, 0)
+
+[node name="ShadeAtBase" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(117, -12, 108, 7, 83, 23, 45, 33, 0, 37, -45, 33, -83, 23, -108, 7, -117, -12, -108, -31, -83, -47, -45, -57, 0, -61, 45, -57, 83, -47, 108, -31, 0, -12)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0.62)
+z_index = -6
+
+[node name="StoneBase" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-63, -27, 41, -27, 41, -1, -63, -1)
+uv = PackedVector2Array(171, 705, 306, 689, 305, 722, 171, 742)
+
+[node name="Piers0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-79, -27, -62, -27, -62, -1, -79, -1)
+uv = PackedVector2Array(264, 695, 304, 688, 304, 722, 264, 727)
+
+[node name="Piers120" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(41, -27, 65, -27, 65, -1, 41, -1)
+uv = PackedVector2Array(264, 695, 304, 688, 304, 722, 264, 727)
+
+[node name="Piers144" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(65, -27, 89, -27, 89, -1, 65, -1)
+uv = PackedVector2Array(264, 695, 304, 688, 304, 722, 264, 727)
+
+[node name="Heat" type="Polygon2D" parent="."]
+material = SubResource("Forge")
+position = Vector2(-12, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-67.32, -118.422, -37.4, -146.2, -37.4, -171.785, 19.04, -171.785, 19.04, -146.931, 56.44, -119.884, 56.44, -100.878, 62.56, -92.106, 61.88, -51.17, 49.64, -47.515, 40.12, -44.591, -19.72, -40.205, -44.2, -41.667, -68, -48.977, -70.72, -81.141)
+uv = PackedVector2Array(97, 574, 141, 536, 141, 501, 224, 501, 224, 535, 279, 572, 279, 598, 288, 610, 287, 666, 269, 671, 255, 675, 167, 681, 131, 679, 96, 669, 92, 625)
+
+[node name="HearthFace" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-81, -38, 49, -38, 49, -24, -81, -24)
+uv = PackedVector2Array(171, 687, 299, 675, 299, 688, 171, 705)
+
+[node name="BenchFace" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(48, -38, 89, -38, 89, -24, 48, -24)
+uv = PackedVector2Array(256, 682, 300, 675, 300, 688, 256, 696)
+
+[node name="Sill" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-81, -51, 48, -51, 49, -37, -82, -37)
+uv = PackedVector2Array(347, 611, 443, 611, 443, 629, 347, 629)
+modulate = Color(1.23,1.03,0.94,1)
+
+[node name="Pan" type="Polygon2D" parent="."]
+material = SubResource("Warm")
+polygon = PackedVector2Array(-81, -51, 5, -51, 5, -37, -81, -37)
+vertex_colors = PackedColorArray(0.91, 0.35, 0.05, 0.17, 0.91, 0.35, 0.05, 0.66, 0.91, 0.35, 0.05, 0.11, 0.91, 0.35, 0.05, 0.04)
+
+[node name="CoalBed" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-39, -59, 0, -59, 26, -59, 27, -51, -8, -45, -38, -47)
+uv = PackedVector2Array(156, 661, 225, 656, 254, 654, 258, 666, 200, 674, 159, 676)
+
+[node name="SillSide" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(3, -51, 83, -51, 91, -37, -1, -37)
+uv = PackedVector2Array(553, 788, 638, 788, 638, 833, 553, 833)
+
+[node name="Rim" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-1, -38, 91, -38, 89, -27, -1, -27)
+uv = PackedVector2Array(367, 612, 464, 612, 464, 625, 367, 625)
+
+[node name="Steel" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-1, -38, 89, -38, 89, -27, -1, -27)
+vertex_colors = PackedColorArray(0.19, 0.13, 0.135, 0.53, 0.19, 0.13, 0.135, 0.72, 0.19, 0.13, 0.135, 0.24, 0.19, 0.13, 0.135, 0.3)
+
+[node name="Reflected" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3, -47, 83, -47, 83, -24, -3, -24)
+vertex_colors = PackedColorArray(0.99, 0.4, 0.063, 0.27, 0.99, 0.4, 0.063, 0, 0.99, 0.4, 0.063, 0.02, 0.99, 0.4, 0.063, 0.16)
+
+[node name="LargeBandCast" type="Line2D" parent="."]
+points = PackedVector2Array(24, -40, 23, -38, 20, -36, 15, -35, 11, -35, 6, -36, 3, -38, 2, -40, 3, -42, 6, -44, 11, -45, 15, -45, 20, -44, 23, -42, 24, -40)
+width = 3.9
+default_color = Color(0.114, 0.071, 0.098, 1)
+
+[node name="LargeBandInner" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(23.5, -41, 23.142, -42.359, 22.093, -43.625, 20.425, -44.712, 18.25, -45.547, 15.718, -46.071, 13, -46.25, 10.282, -46.071, 7.75, -45.547, 5.575, -44.712, 3.907, -43.625, 2.858, -42.359, 2.5, -41, 5.808, -41, 6.053, -41.815, 6.771, -42.575, 7.914, -43.227, 9.404, -43.728, 11.138, -44.043, 13, -44.15, 14.862, -44.043, 16.596, -43.728, 18.086, -43.227, 19.229, -42.575, 19.947, -41.815, 20.193, -41)
+uv = PackedVector2Array(672, 742, 676, 742, 680, 742, 684, 742, 688, 742, 692, 742, 696, 742, 700, 742, 704, 742, 708, 742, 712, 742, 716, 742, 720, 742, 720, 753, 716, 753, 712, 753, 708, 753, 704, 753, 700, 753, 696, 753, 692, 753, 688, 753, 684, 753, 680, 753, 676, 753, 672, 753)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="LargeBandFront" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(23.5, -41, 23.142, -39.641, 22.093, -38.375, 20.425, -37.288, 18.25, -36.453, 15.718, -35.929, 13, -35.75, 10.282, -35.929, 7.75, -36.453, 5.575, -37.288, 3.907, -38.375, 2.858, -39.641, 2.5, -41, 5.808, -41, 6.053, -40.185, 6.771, -39.425, 7.914, -38.773, 9.404, -38.272, 11.138, -37.957, 13, -37.85, 14.862, -37.957, 16.596, -38.272, 18.086, -38.773, 19.229, -39.425, 19.947, -40.185, 20.193, -41)
+uv = PackedVector2Array(672, 751, 676, 751, 680, 751, 684, 751, 688, 751, 692, 751, 696, 751, 700, 751, 704, 751, 708, 751, 712, 751, 716, 751, 720, 751, 720, 743, 716, 743, 712, 743, 708, 743, 704, 743, 700, 743, 696, 743, 692, 743, 688, 743, 684, 743, 680, 743, 676, 743, 672, 743)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="LargeBandGlint" type="Line2D" parent="."]
+points = PackedVector2Array(3.55, -43.1, 6.7, -45.2, 9.85, -46.25)
+width = 1.15
+default_color = Color(0.863, 0.635, 0.408, 1)
+
+[node name="MediumBandCast" type="Line2D" parent="."]
+points = PackedVector2Array(49, -40, 48, -38, 45, -37, 41, -36, 37, -36, 33, -37, 30, -38, 29, -40, 30, -42, 33, -43, 37, -44, 41, -44, 45, -43, 48, -42, 49, -40)
+width = 3.9
+default_color = Color(0.114, 0.071, 0.098, 1)
+
+[node name="MediumBandInner" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(48.76, -41, 48.427, -42.263, 47.452, -43.44, 45.901, -44.451, 43.88, -45.226, 41.526, -45.714, 39, -45.88, 36.474, -45.714, 34.12, -45.226, 32.099, -44.451, 30.548, -43.44, 29.573, -42.263, 29.24, -41, 32.314, -41, 32.542, -41.758, 33.21, -42.464, 34.273, -43.07, 35.657, -43.536, 37.27, -43.828, 39, -43.928, 40.73, -43.828, 42.343, -43.536, 43.727, -43.07, 44.79, -42.464, 45.458, -41.758, 45.686, -41)
+uv = PackedVector2Array(672, 742, 676, 742, 680, 742, 684, 742, 688, 742, 692, 742, 696, 742, 700, 742, 704, 742, 708, 742, 712, 742, 716, 742, 720, 742, 720, 753, 716, 753, 712, 753, 708, 753, 704, 753, 700, 753, 696, 753, 692, 753, 688, 753, 684, 753, 680, 753, 676, 753, 672, 753)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="MediumBandFront" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(48.76, -41, 48.427, -39.737, 47.452, -38.56, 45.901, -37.549, 43.88, -36.774, 41.526, -36.286, 39, -36.12, 36.474, -36.286, 34.12, -36.774, 32.099, -37.549, 30.548, -38.56, 29.573, -39.737, 29.24, -41, 32.314, -41, 32.542, -40.242, 33.21, -39.536, 34.273, -38.93, 35.657, -38.464, 37.27, -38.172, 39, -38.072, 40.73, -38.172, 42.343, -38.464, 43.727, -38.93, 44.79, -39.536, 45.458, -40.242, 45.686, -41)
+uv = PackedVector2Array(672, 751, 676, 751, 680, 751, 684, 751, 688, 751, 692, 751, 696, 751, 700, 751, 704, 751, 708, 751, 712, 751, 716, 751, 720, 751, 720, 743, 716, 743, 712, 743, 708, 743, 704, 743, 700, 743, 696, 743, 692, 743, 688, 743, 684, 743, 680, 743, 676, 743, 672, 743)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="MediumBandGlint" type="Line2D" parent="."]
+points = PackedVector2Array(30.216, -42.952, 33.144, -44.904, 36.072, -45.88)
+width = 1.15
+default_color = Color(0.863, 0.635, 0.408, 1)
+
+[node name="SootRing" type="Line2D" parent="."]
+points = PackedVector2Array(74, -41, 73, -39, 71, -38, 68, -37, 64, -37, 61, -38, 59, -39, 58, -41, 59, -43, 61, -44, 64, -45, 68, -45, 71, -44, 73, -43, 74, -41)
+width = 2.65
+default_color = Color(0.141, 0.071, 0.067, 1)
+
+[node name="Score" type="Line2D" parent="."]
+points = PackedVector2Array(74, -41, 73, -39, 71, -38, 68, -37, 64, -37)
+width = 1.1
+default_color = Color(0.671, 0.424, 0.216, 1)
+
+[node name="LampCollar" type="Node2D" parent="."]
+position = Vector2(66, -41)
+script = ExtResource("ring")
+
+[node name="SmallBandCast" type="Line2D" parent="LampCollar"]
+points = PackedVector2Array(8, 1, 7, 3, 5, 4, 2, 4, -2, 4, -5, 4, -7, 3, -8, 1, -7, -1, -5, -2, -2, -2, 2, -2, 5, -2, 7, -1, 8, 1)
+width = 3.9
+default_color = Color(0.114, 0.071, 0.098, 1)
+
+[node name="SmallBandInner" type="Polygon2D" parent="LampCollar"]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(7.9, 0, 7.631, -1.022, 6.842, -1.975, 5.586, -2.793, 3.95, -3.421, 2.045, -3.815, 0, -3.95, -2.045, -3.815, -3.95, -3.421, -5.586, -2.793, -6.842, -1.975, -7.631, -1.022, -7.9, 0, -5.411, 0, -5.227, -0.613, -4.686, -1.185, -3.827, -1.676, -2.706, -2.052, -1.401, -2.289, 0, -2.37, 1.401, -2.289, 2.706, -2.052, 3.827, -1.676, 4.686, -1.185, 5.227, -0.613, 5.412, 0)
+uv = PackedVector2Array(672, 742, 676, 742, 680, 742, 684, 742, 688, 742, 692, 742, 696, 742, 700, 742, 704, 742, 708, 742, 712, 742, 716, 742, 720, 742, 720, 753, 716, 753, 712, 753, 708, 753, 704, 753, 700, 753, 696, 753, 692, 753, 688, 753, 684, 753, 680, 753, 676, 753, 672, 753)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="SmallBandFront" type="Polygon2D" parent="LampCollar"]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(7.9, 0, 7.631, 1.022, 6.842, 1.975, 5.586, 2.793, 3.95, 3.421, 2.045, 3.815, 0, 3.95, -2.045, 3.815, -3.95, 3.421, -5.586, 2.793, -6.842, 1.975, -7.631, 1.022, -7.9, 0, -5.411, 0, -5.227, 0.613, -4.686, 1.185, -3.827, 1.676, -2.706, 2.052, -1.401, 2.289, 0, 2.37, 1.401, 2.289, 2.706, 2.052, 3.827, 1.676, 4.686, 1.185, 5.227, 0.613, 5.412, 0)
+uv = PackedVector2Array(672, 751, 676, 751, 680, 751, 684, 751, 688, 751, 692, 751, 696, 751, 700, 751, 704, 751, 708, 751, 712, 751, 716, 751, 720, 751, 720, 743, 716, 743, 712, 743, 708, 743, 704, 743, 700, 743, 696, 743, 692, 743, 688, 743, 684, 743, 680, 743, 676, 743, 672, 743)
+modulate = Color(0.9,0.91,0.99,1)
+
+[node name="SmallBandGlint" type="Line2D" parent="LampCollar"]
+points = PackedVector2Array(-7.11, -1.58, -4.74, -3.16, -2.37, -3.95)
+width = 1.15
+default_color = Color(0.863, 0.635, 0.408, 1)
+
+[node name="Cinders" type="CPUParticles2D" parent="."]
+position = Vector2(-7, -56)
+amount = 12
+lifetime = 0.63
+randomness = 0.57
+emission_shape = 3
+emission_rect_extents = Vector2(22, 1)
+direction = Vector2(0, -1)
+spread = 21.0
+gravity = Vector2(16, -46)
+initial_velocity_min = 23.0
+initial_velocity_max = 71.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Ember")

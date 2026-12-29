@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="HerbBasket" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 0, -18, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-23, -4, -18, -14.4, 18, -16.2, 23, -3, 15, 3, -17, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-17, -10.26, 17, -10.26, 17, 0, -17, 0)
+
+[node name="Lavender" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-20.48, -32.4, -21.76, -45.6, -15.36, -50.4, -12.16, -56.4, -3.84, -54.6, 0, -60, 3.2, -53.4, 10.24, -55.8, 21.12, -48.6, 19.2, -42, 21.12, -33.6, 16.64, -4.8, 2.56, 0, -14.08, -3.6)
+uv = PackedVector2Array(34, 356, 32, 334, 42, 326, 47, 316, 60, 319, 66, 310, 71, 321, 82, 317, 99, 329, 96, 340, 99, 354, 92, 402, 70, 410, 44, 404)

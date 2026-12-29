@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/old_station/platforms/platform.png" id="slab"]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_balustrade.png" id="balustrade"]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_stairguard.png" id="stairguard"]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_curb.png" id="curb"]
+
+[sub_resource type="RectangleShape2D" id="Top"]
+size = Vector2(452.25, 42.75)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(212, 136)
+
+[sub_resource type="RectangleShape2D" id="Inside"]
+size = Vector2(12, 208)
+
+[sub_resource type="RectangleShape2D" id="Outside"]
+size = Vector2(12, 360)
+
+[node name="StationSteps" type="Node2D"]
+y_sort_enabled = true
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="Stonework" type="Node2D" parent="."]
+z_index = -5
+
+[node name="BackCoping" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-229.5, -149.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2184, 202, 438, 51)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="WestLanding" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-229.5, -98.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2184, 253, 204, 109)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="Joint" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-25.5, -98.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(1590, 253, 20, 109)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="Head" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-5.5, -98.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2408, 253, 214, 89)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="Landing" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-229.5, 10.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(1783, 362, 224, 106)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="BrickFace" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-229.5, 116.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2184, 468, 224, 137)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="UpperTreads" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-5.5, -9.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2408, 342, 214, 216)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="BottomTread" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-5.5, 206.5)
+centered = false
+texture = ExtResource("slab")
+region_enabled = true
+region_rect = Rect2(2408, 558, 243, 47)
+region_filter_clip_enabled = true
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="Curb" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(208, -136)
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("curb")
+hframes = 2
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="InsideCurb" type="Sprite2D" parent="Stonework" groups=["footing"]]
+position = Vector2(-28, -136)
+centered = false
+scale = Vector2(2, 2)
+texture = ExtResource("curb")
+hframes = 2
+frame = 1
+metadata/surface = &"stone"
+metadata/priority = 20
+metadata/footprint = &"pixels"
+
+[node name="Top" type="StaticBody2D" parent="."]
+position = Vector2(-3.875, -167)
+metadata/_edit_group_ = true
+
+[node name="Base" type="CollisionShape2D" parent="Top"]
+position = Vector2(0, 0)
+shape = SubResource("Top")
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(-124, 112)
+metadata/_edit_group_ = true
+
+[node name="Base" type="CollisionShape2D" parent="Wall"]
+position = Vector2(0, 61)
+shape = SubResource("Wall")
+
+[node name="Railing" type="Sprite2D" parent="Wall"]
+position = Vector2(-92, -94)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("balustrade")
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/early_reveal = true
+metadata/reveal_strength = 0.72
+metadata/reveal_radius = 28.0
+
+[node name="Inside" type="StaticBody2D" parent="."]
+position = Vector2(-14, 216)
+metadata/_edit_group_ = true
+
+[node name="Base" type="CollisionShape2D" parent="Inside"]
+position = Vector2(0, -102)
+shape = SubResource("Inside")
+
+[node name="Railing" type="Sprite2D" parent="Inside"]
+position = Vector2(-24, -428)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("stairguard")
+hframes = 2
+frame = 0
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/early_reveal = true
+metadata/reveal_strength = 0.72
+metadata/reveal_radius = 28.0
+
+[node name="Outside" type="StaticBody2D" parent="."]
+position = Vector2(222, 216)
+metadata/_edit_group_ = true
+
+[node name="Base" type="CollisionShape2D" parent="Outside"]
+position = Vector2(0, -181)
+shape = SubResource("Outside")
+
+[node name="Railing" type="Sprite2D" parent="Outside"]
+position = Vector2(-24, -428)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("stairguard")
+hframes = 2
+frame = 1
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/early_reveal = true
+metadata/reveal_strength = 0.72
+metadata/reveal_radius = 28.0

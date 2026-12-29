@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="PlatformCase" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-46, -30, 46, -30, 46, 0, -46, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-51, -4, -46, -24, 46, -27, 51, -3, 43, 3, -45, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-45, -17.1, 45, -17.1, 45, 0, -45, 0)
+
+[node name="Cast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(62, -7.5, 57, 1.5, 43, 8.5, 22, 13.5, -3, 15.5, -28, 13.5, -49, 8.5, -63, 1.5, -68, -7.5, -63, -16.5, -49, -23.5, -28, -28.5, -3, -30.5, 22, -28.5, 43, -23.5, 57, -16.5, -3, -7.5)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0.46)
+z_index = -4
+z_as_relative = false
+
+[node name="Leather" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-49.92, -3.16, -49.92, -40.29, -45.24, -51.35, -40.56, -59.25, -34.32, -59.25, 39, -59.25, 46.8, -55.3, 49.92, -45.82, 49.92, -4.74, 45.24, 0, -42.9, 0)
+uv = PackedVector2Array(629, 222, 629, 175, 635, 161, 641, 151, 649, 151, 743, 151, 753, 156, 757, 168, 757, 220, 751, 226, 638, 226)
+self_modulate = Color(0.9, 0.91, 0.85, 1)

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="AppleBarrel" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, -25, 25, -25, 25, 0, -25, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-30, -4, -25, -20, 25, -22.5, 30, -3, 22, 3, -24, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-24, -14.25, 24, -14.25, 24, 0, -24, 0)
+
+[node name="Fruit" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-28.88, -48.75, -25.84, -58.5, -15.96, -66.75, -9.88, -68.25, 6.08, -70.5, 22.8, -61.5, 28.12, -49.5, 25.08, -12.75, 18.24, -3.75, -2.28, 0.75, -19, -3, -24.32, -9)
+uv = PackedVector2Array(1490, 238, 1494, 225, 1507, 214, 1515, 212, 1536, 209, 1558, 221, 1565, 237, 1561, 286, 1552, 298, 1525, 304, 1503, 299, 1496, 291)

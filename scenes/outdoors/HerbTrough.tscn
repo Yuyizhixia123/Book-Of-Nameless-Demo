@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="work"]
+
+[node name="HerbTrough" type="Node2D"]
+modulate = Color(0.83, 0.84, 0.79, 1)
+
+[node name="Mortise" type="Polygon2D" parent="."]
+color = Color(0.106, 0.071, 0.051, 1)
+polygon = PackedVector2Array(-89, -47, -83, -70, -81, -72, 81, -72, 83, -70, 89, -47, 89, -11, -89, -11)
+
+[node name="BackRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-87, -62, -82, -70, 82, -70, 87, -62)
+uv = PackedVector2Array(537, 564, 537, 544, 591, 544, 591, 564)
+
+[node name="Earth" type="Polygon2D" parent="."]
+modulate = Color(0.50, 0.50, 0.53, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-89, -46, -82, -64, 82, -64, 89, -46)
+uv = PackedVector2Array(445, 612, 445, 585, 476, 585, 477, 612)
+
+[node name="WestRim" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-92, -46, -82, -69, -74, -68, -78, -45)
+uv = PackedVector2Array(418, 543, 426, 516, 435, 521, 433, 543)
+
+[node name="EastRim" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(92, -46, 82, -69, 74, -68, 78, -45)
+uv = PackedVector2Array(726, 543, 722, 523, 711, 524, 713, 543)
+
+[node name="LeftPlank" type="Sprite2D" parent="."]
+position = Vector2(-58, -49)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0508475, 0.5789474)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(535, 543, 59, 76)
+region_filter_clip_enabled = true
+
+[node name="RightPlank" type="Sprite2D" parent="."]
+position = Vector2(1, -49)
+texture_filter = 1
+centered = false
+scale = Vector2(0.9661017, 0.5789474)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(535, 543, 59, 76)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="LeftPost" type="Sprite2D" parent="."]
+position = Vector2(-96, -49)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5882353, 0.5795455)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(407, 543, 68, 88)
+region_filter_clip_enabled = true
+
+[node name="RightPost" type="Sprite2D" parent="."]
+position = Vector2(54, -49)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5833333, 0.5795455)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(668, 543, 72, 88)
+region_filter_clip_enabled = true

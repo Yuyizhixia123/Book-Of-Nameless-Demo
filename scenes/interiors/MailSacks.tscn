@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="MailSacks" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-40, -32, 41, -32, 41, 0, -40, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.27)
+polygon = PackedVector2Array(-46, -2, -37, -19, 7, -28, 39, -25, 48, -12, 39, -8, 15, -7, 9, 2, -13, 5, -38, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.38)
+polygon = PackedVector2Array(-41, -6, -35, -15, 3, -22, 35, -22, 43, -16, 31, -10, 12, -8, 5, 0, -14, 3, -35, -1)
+
+[node name="Canvas" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-42.09, -15.192, -37.26, -38.613, -28.98, -51.906, -31.74, -60.135, -23.46, -67.731, -10.35, -68.364, -6.21, -62.667, -3.45, -58.869, 5.52, -65.832, 8.97, -67.098, 1.38, -73.428, 4.14, -77.226, 14.49, -80.391, 20.01, -79.125, 28.98, -74.694, 22.77, -68.364, 33.12, -62.034, 37.26, -46.209, 39.33, -29.118, 44.85, -18.99, 28.98, -10.761, 14.49, -11.394, 8.97, -1.899, -11.04, 1.266, -35.88, -1.899, -43.47, -6.963)
+uv = PackedVector2Array(42, 779, 49, 742, 61, 721, 57, 708, 69, 696, 88, 695, 94, 704, 98, 710, 111, 699, 116, 697, 105, 687, 109, 681, 124, 676, 132, 678, 145, 685, 136, 695, 151, 705, 157, 730, 160, 757, 168, 773, 145, 786, 124, 785, 116, 800, 87, 805, 51, 800, 40, 792)
+
+[node name="RouteTag" type="Node2D" parent="."]
+position = Vector2(-12, -47)
+metadata/_edit_group_ = true
+
+[node name="Back" type="Polygon2D" parent="RouteTag"]
+polygon = PackedVector2Array(-7, 3, -5, 0, 3, 0, 6, 2, 9, 18, -5, 20)
+color = Color(0.108, 0.035, 0.014, 0.55)
+
+[node name="Card" type="Polygon2D" parent="RouteTag"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-7, 2, -4, -1, 2, -1, 5, 1, 7, 16, -5, 18)
+uv = PackedVector2Array(507, 292, 513, 284, 533, 284, 540, 295, 544, 325, 503, 325)
+modulate = Color(1.04, 0.96, 0.88, 1)
+
+[node name="Eye" type="Line2D" parent="RouteTag"]
+points = PackedVector2Array(-2, 2, -1, 1, 0, 2, -1, 3, -2, 2)
+width = 1.65
+default_color = Color(0.17, 0.086, 0.04, 0.96)
+
+[node name="Wrap" type="Line2D" parent="RouteTag"]
+points = PackedVector2Array(-10, -7, -6, -7, -3, -5, -1, 2)
+width = 2
+default_color = Color(0.19, 0.074, 0.035, 1)
+
+[node name="Fiber" type="Line2D" parent="RouteTag"]
+points = PackedVector2Array(-9, -7, -5, -7, -3, -5, -1, 1)
+width = 0.85
+default_color = Color(0.81, 0.515, 0.25, 1)
+
+[node name="Ink" type="Line2D" parent="RouteTag"]
+points = PackedVector2Array(-4, 7, -1, 6, 3, 6)
+width = 1.1
+default_color = Color(0.21, 0.102, 0.043, 0.79)
+
+[node name="Scrub" type="Line2D" parent="RouteTag"]
+points = PackedVector2Array(-3, 10, 1, 9)
+width = 1
+default_color = Color(0.229, 0.134, 0.071, 0.7)
+
+[node name="Mark" type="Polygon2D" parent="RouteTag"]
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(0, 12, 2, 10, 5, 10, 6, 13, 4, 15, 2, 15)
+uv = PackedVector2Array(587, 716, 589, 714, 596, 714, 599, 718, 596, 722, 590, 721)
+modulate = Color(0.82, 0.81, 0.76, 0.93)

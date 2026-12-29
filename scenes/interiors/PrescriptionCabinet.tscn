@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="PrescriptionCabinet" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-32, -24, 32, -24, 32, 0, -32, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-37, -4, -32, -19.2, 32, -21.6, 37, -3, 29, 3, -31, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-31, -13.68, 31, -13.68, 31, 0, -31, 0)
+
+[node name="Drawers" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-32.76, -63.24, -25.74, -64.6, -25.74, -79.56, -18.72, -84.32, 3.12, -84.32, 8.58, -74.12, 6.24, -66.64, 13.26, -67.32, 14.82, -72.76, 19.5, -73.44, 23.4, -66.64, 33.54, -65.96, 34.32, -53.72, 31.98, -53.72, 31.98, 0.68, 28.86, 0.68, 28.08, -3.4, -26.52, -3.4, -26.52, 0, -31.98, 0)
+uv = PackedVector2Array(254, 151, 263, 149, 263, 127, 272, 120, 300, 120, 307, 135, 304, 146, 313, 145, 315, 137, 321, 136, 326, 146, 339, 147, 340, 165, 337, 165, 337, 245, 333, 245, 332, 239, 262, 239, 262, 244, 255, 244)

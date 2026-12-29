@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="FoldedLinen" type="Node2D"]
+
+[node name="EdgeShadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(26, -2, 24, 1, 19, 4, 11, 5, 1, 6, -9, 5, -17, 4, -22, 1, -24, -2, -22, -5, -17, -8, -9, -9, 1, -10, 11, -9, 19, -8, 24, -5, 1, -2)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0, 0.033, 0.008, 0.002, 0.77)
+
+[node name="Fold" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-18.117, -13.91, -15.372, -17.12, 15.372, -17.12, 18.117, -13.91, 17.568, -7.49, 18.666, -4.815, 17.568, 0, -18.117, 0, -18.666, -3.745, -17.019, -6.955)
+uv = PackedVector2Array(1547, 604, 1552, 598, 1608, 598, 1613, 604, 1612, 616, 1614, 621, 1612, 630, 1547, 630, 1546, 623, 1549, 617)
+modulate = Color(0.9,0.91,0.92,1)

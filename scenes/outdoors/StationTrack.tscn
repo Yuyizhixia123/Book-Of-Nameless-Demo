@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_sleepers.png" id="sleepers"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_steel.png" id="steel"]
+
+[node name="StationTrack" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="Sleeper01" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(-175, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 0
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper02" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(-125, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 5
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper03" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(-75, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 16
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper04" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(-25, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 13
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper05" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(25, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 9
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper06" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(75, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 19
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper07" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(125, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 2
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper08" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(175, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 11
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="NorthRail" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(0, -40)
+scale = Vector2(2, 2)
+texture = ExtResource("steel")
+vframes = 8
+frame = 1
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="SouthRail" type="Sprite2D" parent="." groups=["footing"]]
+position = Vector2(0, 40)
+scale = Vector2(2, 2)
+texture = ExtResource("steel")
+vframes = 8
+frame = 6
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"

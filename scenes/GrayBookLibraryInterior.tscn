@@ -1,0 +1,664 @@
+[gd_scene format=3 uid="uid://kcuaceamjx2k"]
+
+[ext_resource type="PackedScene" path="res://scenes/interiors/LibraryEastBay.tscn" id="bay"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ClaimChest.tscn" id="claim"]
+[ext_resource type="Shader" path="res://scripts/interiors/room_light.gdshader" id="room_light"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/Reception.tscn" id="reception"]
+[ext_resource type="Script" path="res://scripts/interiors/ledger_reading.gd" id="ledger_reading"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/ReadingDesk.tscn" id="ReadingDesk"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/LibraryChair.tscn" id="LibraryChair"]
+[ext_resource type="Script" path="res://scripts/interiors/room.gd" id="view"]
+[ext_resource type="Script" path="res://scripts/outdoor_props.gd" id="cover"]
+[ext_resource type="Script" path="res://scripts/atmosphere.gd" id="air"]
+[ext_resource type="Texture2D" uid="uid://bs4k2r6j1vbcx" path="res://assets/interiors/graybook_library/graybook_library_interior.png" id="1_interior"]
+[ext_resource type="PackedScene" uid="uid://k7rd8pbhvips" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://ciawnn45l8ycg" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_balcony.png" id="3_balcony_foreground"]
+[ext_resource type="Texture2D" uid="uid://ckxs03ykjxlwh" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_left_stair_rail.png" id="4_left_stair_foreground"]
+[ext_resource type="Texture2D" uid="uid://bvchulxcfsrdm" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_right_stair_rail.png" id="5_right_stair_foreground"]
+[ext_resource type="Texture2D" uid="uid://bta17ge741h4h" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_left_side_rail.png" id="6_left_side_foreground"]
+[ext_resource type="Texture2D" uid="uid://bg8qdbhqkowbj" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_right_side_rail.png" id="7_right_side_foreground"]
+[ext_resource type="Texture2D" uid="uid://djwca7h618iub" path="res://assets/interiors/graybook_library/graybook_library_interior_foreground_counter.png" id="8_counter_foreground"]
+[ext_resource type="Script" uid="uid://fytg5wu2igd0" path="res://scripts/scene_transition_area.gd" id="9_transition_area"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/Norwen.tscn" id="10_norwen"]
+
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="library_read"]
+
+[ext_resource type="Script" path="res://scripts/interiors/doorway.gd" id="room_door"]
+
+
+[sub_resource type="CircleShape2D" id="LibraryReadRadius"]
+radius = 71.0
+
+[sub_resource type="CircleShape2D" id="MapShelfReach"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_top_wing"]
+size = Vector2(497.25, 364.5)
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_top_center"]
+size = Vector2(221, 134)
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_side_upper"]
+size = Vector2(214, 387.75)
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_side_lower"]
+size = Vector2(331.25, 541)
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_outer_spine"]
+size = Vector2(158.5, 61)
+
+[sub_resource type="RectangleShape2D" id="Collision_wall_bottom_side"]
+size = Vector2(1067, 36.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k26p0"]
+size = Vector2(51, 92)
+
+[sub_resource type="RectangleShape2D" id="Collision_right_storage"]
+size = Vector2(213, 311)
+
+[sub_resource type="RectangleShape2D" id="Collision_balcony_bookcase_wall"]
+size = Vector2(1512, 291.5)
+
+[sub_resource type="SegmentShape2D" id="Collision_balcony_rail_left"]
+a = Vector2(-755, -438)
+b = Vector2(-210, -438)
+
+[sub_resource type="SegmentShape2D" id="Collision_balcony_rail_right"]
+a = Vector2(210, -438)
+b = Vector2(755, -438)
+
+[sub_resource type="SegmentShape2D" id="Collision_right_stair_outer_rail"]
+a = Vector2(1160, 100)
+b = Vector2(1158, -211)
+
+[sub_resource type="RectangleShape2D" id="Collision_entrance_post"]
+size = Vector2(83, 245)
+
+[sub_resource type="SegmentShape2D" id="Collision_entrance_left_rail"]
+a = Vector2(-340, 855)
+b = Vector2(-245, 970)
+
+[sub_resource type="SegmentShape2D" id="Collision_entrance_right_rail"]
+a = Vector2(340, 855)
+b = Vector2(245, 970)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_transition_library_exit"]
+size = Vector2(492, 47)
+
+[sub_resource type="Gradient" id="Lamplight"]
+offsets = PackedFloat32Array(0, 0.21, 0.52, 0.83, 1)
+colors = PackedColorArray(1, 0.723, 0.379, 0.46, 1, 0.694, 0.349, 0.3772, 1, 0.617, 0.314, 0.1886, 1, 0.58, 0.304, 0.03128, 1, 0.52, 0.28, 0)
+
+[sub_resource type="GradientTexture2D" id="Spill"]
+gradient = SubResource("Lamplight")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="HallEdges"]
+shader = ExtResource("room_light")
+shader_parameter/bays = PackedVector4Array(-752, -1175, 755, 884, -1263, -1050, 1263, 822, -1479, -945, 1478, 798, -1684, -462, 1684, 633, -401, 840, 406, 1124, -310, 1060, 315, 1182)
+
+[sub_resource type="Gradient" id="DustFade"]
+offsets = PackedFloat32Array(0, 0.23, 0.65, 1)
+colors = PackedColorArray(1, 0.86, 0.61, 0, 1, 0.86, 0.61, 0.52, 1, 0.83, 0.53, 0.39, 1, 0.82, 0.56, 0)
+
+[node name="GrayBookLibraryInterior" type="Node2D" unique_id=1847096942]
+
+script = ExtResource("view")
+plan_size = Vector2(3480, 2540)
+metadata/surface = &"wood"
+metadata/layout_revision = 3
+
+[node name="Overview" type="Camera2D" parent="."]
+enabled = false
+
+[node name="Ground" type="Node2D" parent="." unique_id=702095879]
+z_index = -20
+script = ExtResource("cover")
+metadata/_edit_lock_ = true
+
+[node name="BlackBackdrop" type="Polygon2D" parent="Ground" unique_id=858282115]
+position = Vector2(-6, -36)
+scale = Vector2(2, 2)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-2200, -1600, 2200, -1600, 2200, 1600, -2200, 1600)
+metadata/_edit_lock_ = true
+
+[node name="InteriorBackground" type="Sprite2D" parent="Ground" unique_id=407407731]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_interior")
+metadata/_edit_lock_ = true
+
+[node name="EastBay" parent="Ground" instance=ExtResource("bay")]
+position = Vector2(1170.75, -195)
+scale = Vector2(1.5, 1.5)
+
+[node name="Lanterns" type="Node2D" parent="."]
+z_index = -11
+texture_filter = 2
+
+[node name="WestSill" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(-364, 1076)
+offset = Vector2(54, -25)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/WestSill"]
+use_parent_material = true
+position = Vector2(205, -8)
+scale = Vector2(0.96875, 0.40625)
+self_modulate = Color(1, 1, 1, 0.174)
+texture = SubResource("Spill")
+
+[node name="EastSill" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(368, 1076)
+offset = Vector2(-54, -25)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/EastSill"]
+use_parent_material = true
+position = Vector2(-205, -8)
+scale = Vector2(0.96875, 0.40625)
+self_modulate = Color(1, 1, 1, 0.174)
+texture = SubResource("Spill")
+
+[node name="WestStacks" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(-1656, 273)
+offset = Vector2(65, -33)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/WestStacks"]
+use_parent_material = true
+position = Vector2(216, -49)
+scale = Vector2(0.99609375, 1.078125)
+self_modulate = Color(1, 1, 1, 0.11)
+texture = SubResource("Spill")
+
+[node name="EastStacks" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(1659, 273)
+offset = Vector2(-47, 29)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/EastStacks"]
+use_parent_material = true
+position = Vector2(-200, 148)
+scale = Vector2(0.943359375, 0.8203125)
+self_modulate = Color(1, 1, 1, 0.132)
+texture = SubResource("Spill")
+
+[node name="WestLanding" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(-1242, -808)
+offset = Vector2(12, 83)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/WestLanding"]
+use_parent_material = true
+position = Vector2(64, 389)
+scale = Vector2(1.060546875, 0.763671875)
+self_modulate = Color(1, 1, 1, 0.228)
+texture = SubResource("Spill")
+
+[node name="EastLanding" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(1245, -808)
+offset = Vector2(-12, 83)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/EastLanding"]
+use_parent_material = true
+position = Vector2(-64, 389)
+scale = Vector2(1.060546875, 0.763671875)
+self_modulate = Color(1, 1, 1, 0.228)
+texture = SubResource("Spill")
+
+[node name="WestGallery" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(-740, -919)
+offset = Vector2(0, 57)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/WestGallery"]
+use_parent_material = true
+position = Vector2(-42, 327)
+scale = Vector2(0.88671875, 0.41796875)
+self_modulate = Color(1, 1, 1, 0.167)
+texture = SubResource("Spill")
+
+[node name="EastGallery" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(742, -918)
+offset = Vector2(0, 57)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/EastGallery"]
+use_parent_material = true
+position = Vector2(42, 326)
+scale = Vector2(0.88671875, 0.41796875)
+self_modulate = Color(1, 1, 1, 0.167)
+texture = SubResource("Spill")
+
+[node name="WestArchive" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(-207, -1004)
+offset = Vector2(61, 117)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/WestArchive"]
+use_parent_material = true
+position = Vector2(100, 341)
+scale = Vector2(0.9609375, 0.4765625)
+self_modulate = Color(1, 1, 1, 0.212)
+texture = SubResource("Spill")
+
+[node name="EastArchive" type="Sprite2D" parent="Lanterns"]
+material = SubResource("HallEdges")
+position = Vector2(219, -1003)
+offset = Vector2(-61, 117)
+self_modulate = Color(1, 1, 1, 0.19)
+texture = SubResource("Spill")
+metadata/_edit_group_ = true
+
+[node name="Reflected" type="Sprite2D" parent="Lanterns/EastArchive"]
+use_parent_material = true
+position = Vector2(-100, 340)
+scale = Vector2(0.9609375, 0.4765625)
+self_modulate = Color(1, 1, 1, 0.212)
+texture = SubResource("Spill")
+
+[node name="YSortObjects" type="Node2D" parent="." unique_id=629772476]
+y_sort_enabled = true
+
+[node name="BalconyForeground" type="Node2D" parent="YSortObjects" unique_id=1943870661]
+position = Vector2(0, -487.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/BalconyForeground" unique_id=1941168862]
+position = Vector2(0, 487.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_balcony_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="LeftStairRailForeground" type="Node2D" parent="YSortObjects" unique_id=256508767]
+position = Vector2(0, -165)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/LeftStairRailForeground" unique_id=794709674]
+position = Vector2(0, 165)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_left_stair_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="RightStairRailForeground" type="Node2D" parent="YSortObjects" unique_id=536918080]
+position = Vector2(0, -190.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/RightStairRailForeground" unique_id=1327852610]
+position = Vector2(0, 190.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_right_stair_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="LeftSideRailForeground" type="Node2D" parent="YSortObjects" unique_id=1469259387]
+position = Vector2(0, -39)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/LeftSideRailForeground" unique_id=644029338]
+position = Vector2(0, 39)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_left_side_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="RightSideRailForeground" type="Node2D" parent="YSortObjects" unique_id=1481153063]
+position = Vector2(0, -36)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/RightSideRailForeground" unique_id=1021872754]
+position = Vector2(0, 36)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("7_right_side_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="CounterForeground" type="Node2D" parent="YSortObjects" unique_id=1450262147]
+position = Vector2(0, 672)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/CounterForeground" unique_id=1605524611]
+position = Vector2(0, -672)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_counter_foreground")
+metadata/occluder = true
+metadata/upper_body_only = true
+
+[node name="Reception" parent="YSortObjects/CounterForeground" instance=ExtResource("reception")]
+position = Vector2(-748, -212)
+
+[node name="Norwen" parent="YSortObjects" unique_id=1795895308 instance=ExtResource("10_norwen")]
+position = Vector2(-748, 457)
+scale = Vector2(2, 2)
+
+[node name="Reading" type="Node2D" parent="YSortObjects/Norwen" node_paths=PackedStringArray("desk", "visitor")]
+visible = false
+script = ExtResource("ledger_reading")
+desk = NodePath("../../CounterForeground/Reception")
+visitor = NodePath("../../Player")
+
+[node name="Player" parent="YSortObjects" unique_id=937166074 instance=ExtResource("2_player")]
+position = Vector2(0, 570)
+scale = Vector2(3, 3)
+speed = 320.0
+
+[node name="Camera2D" parent="YSortObjects/Player" index="2" unique_id=1423188168]
+position = Vector2(0, -24)
+zoom = Vector2(0.65, 0.65)
+limit_left = -1699
+limit_top = -1195
+limit_right = 1701
+limit_bottom = 1201
+position_smoothing_enabled = false
+
+
+
+[node name="ClaimChest" parent="YSortObjects" instance=ExtResource("claim")]
+position = Vector2(1361.25, 576)
+scale = Vector2(1.5, 1.5)
+
+[node name="Consultation" parent="YSortObjects" instance=ExtResource("ReadingDesk")]
+position = Vector2(716, 365)
+
+[node name="ReadingChair" parent="YSortObjects" instance=ExtResource("LibraryChair")]
+position = Vector2(945, 359)
+
+[node name="CollisionObjects" type="Node2D" parent="." unique_id=1898349752]
+
+[node name="WallCollisions" type="StaticBody2D" parent="CollisionObjects" unique_id=1735586595]
+
+[node name="UpperLeftBuiltInShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=385451027]
+position = Vector2(-963, -858.75)
+shape = SubResource("Collision_wall_top_wing")
+
+[node name="UpperCenterBuiltInShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=139137565]
+position = Vector2(-1330.5, -627)
+shape = SubResource("Collision_wall_top_center")
+
+[node name="UpperCenterBuiltInShelves2" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=725003696]
+position = Vector2(1329, -614)
+shape = SubResource("Collision_wall_top_center")
+
+[node name="UpperRightBuiltInShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=437936621]
+position = Vector2(974, -858)
+shape = SubResource("Collision_wall_top_wing")
+
+[node name="LeftUpperWallShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=2085585378]
+position = Vector2(-1532.5, -356.75)
+shape = SubResource("Collision_wall_side_upper")
+
+[node name="RightUpperWallShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=1954710361]
+position = Vector2(1537, -347)
+shape = SubResource("Collision_wall_side_upper")
+
+[node name="LeftLowerWallShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=2042982977]
+position = Vector2(-1462.625, 164.5)
+shape = SubResource("Collision_wall_side_lower")
+
+[node name="RightLowerWallShelves" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=1657986408]
+position = Vector2(1472.25, 225)
+shape = SubResource("Collision_wall_side_lower")
+
+[node name="RightOuterWallSpine" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=1017719603]
+position = Vector2(1641, -123)
+shape = SubResource("Collision_wall_outer_spine")
+
+[node name="BottomLeftWall" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=1586389967]
+position = Vector2(-894, 879)
+shape = SubResource("Collision_wall_bottom_side")
+
+[node name="BottomRightWall" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=697320007]
+position = Vector2(880, 878)
+shape = SubResource("Collision_wall_bottom_side")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CollisionObjects/WallCollisions" unique_id=1585072896]
+polygon = PackedVector2Array(-1222, 635, -1198, 662, -357, 669, -332, 647, -337, 587, -335, 512, -1100, 515, -1102, 302, -1220, 301)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="CollisionObjects/WallCollisions" unique_id=1714730622]
+position = Vector2(-1661.5, 587)
+shape = SubResource("RectangleShape2D_k26p0")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="CollisionObjects/WallCollisions" unique_id=1524043018]
+polygon = PackedVector2Array(-712, -678, -699, -678, -703, -752, -237, -754, -236, -741, -174, -740, -174, -751, -59, -749, -59, -772, 78, -775, 78, -753, 196, -755, 192, -743, 253, -745, 251, -754, 712, -754, 710, -681, 730, -682, 724, -903, -719, -890)
+
+[node name="WestWallSteps" type="CollisionPolygon2D" parent="CollisionObjects/WallCollisions"]
+polygon = PackedVector2Array(-1684, 585, -1569, 585, -1569, 630, -1480, 630, -1480, 713, -1410, 713, -1410, 889, -1684, 889)
+
+[node name="LeftLandingShelf" type="CollisionPolygon2D" parent="CollisionObjects/WallCollisions"]
+polygon = PackedVector2Array(-1630, -186, -1425.5, -186, -1425.5, -94, -1630, -94)
+
+[node name="RightLandingShelf" type="CollisionPolygon2D" parent="CollisionObjects/WallCollisions"]
+polygon = PackedVector2Array(1275, -191, 1610, -191, 1610, -87, 1275, -87)
+
+[node name="FurnitureCollisions" type="StaticBody2D" parent="CollisionObjects" unique_id=1640253347]
+
+[node name="LeftFloorCrate" type="CollisionPolygon2D" parent="CollisionObjects/FurnitureCollisions" unique_id=1588450754]
+polygon = PackedVector2Array(-1622, 526, -1573, 557, -1523, 515, -1528, 462, -1579, 436, -1623, 464)
+
+[node name="RightStorageCratesAndShelf" type="CollisionShape2D" parent="CollisionObjects/FurnitureCollisions" unique_id=1395431481]
+position = Vector2(1360.5, 663.5)
+shape = SubResource("Collision_right_storage")
+
+[node name="StairsAndBalconyCollisions" type="StaticBody2D" parent="CollisionObjects" unique_id=2008957752]
+
+[node name="CentralBalconyBookcaseWall" type="CollisionShape2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=311818909]
+position = Vector2(8, -375.25)
+shape = SubResource("Collision_balcony_bookcase_wall")
+
+[node name="LeftBalconyRailingSegment" type="CollisionShape2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=687683992]
+shape = SubResource("Collision_balcony_rail_left")
+
+[node name="RightBalconyRailingSegment" type="CollisionShape2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=269594120]
+shape = SubResource("Collision_balcony_rail_right")
+
+[node name="RightStairOuterRailSegment" type="CollisionShape2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=1885008455]
+shape = SubResource("Collision_right_stair_outer_rail")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=1182050425]
+polygon = PackedVector2Array(-1136, 104, -1139, -170, -1114, -189, -902, -178, -900, -245, -768, -250, -771, -228, -758, -236, -749, -478, -902, -468, -920, -466, -924, -401, -1053, -284, -1140, -228, -1143, -176)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=1728247306]
+polygon = PackedVector2Array(1148, 97, 1146, -162, 1115, -184, 902, -184, 905, -246, 768, -248, 768, -483, 910, -483, 911, -394, 1154, -207, 1148, -161)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=1368537124]
+polygon = PackedVector2Array(-1260, 108, -1255, -244, -1305, -244, -1311, -185, -1293, -187, -1298, 114)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=136315033]
+polygon = PackedVector2Array(-1156, -219, -1160, 104, -1138, 106, -1139, -228)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="CollisionObjects/StairsAndBalconyCollisions" unique_id=2008722708]
+polygon = PackedVector2Array(1301, 116, 1273, 118, 1268, -231, 1312, -232, 1316, -183, 1302, -182)
+
+[node name="EntranceCollisions" type="StaticBody2D" parent="CollisionObjects" unique_id=433320561]
+
+[node name="EntranceLeftPost" type="CollisionShape2D" parent="CollisionObjects/EntranceCollisions" unique_id=2088632318]
+position = Vector2(-286, 1076)
+shape = SubResource("Collision_entrance_post")
+
+[node name="EntranceRightPost" type="CollisionShape2D" parent="CollisionObjects/EntranceCollisions" unique_id=1452588486]
+position = Vector2(294, 1071)
+shape = SubResource("Collision_entrance_post")
+
+[node name="EntranceLeftRailSegment" type="CollisionShape2D" parent="CollisionObjects/EntranceCollisions" unique_id=1601918819]
+position = Vector2(-23, 7)
+shape = SubResource("Collision_entrance_left_rail")
+
+[node name="EntranceRightRailSegment" type="CollisionShape2D" parent="CollisionObjects/EntranceCollisions" unique_id=1225765250]
+shape = SubResource("Collision_entrance_right_rail")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="RolledMaps" type="Area2D" parent="Interactables"]
+position = Vector2(-1419, 32)
+script = ExtResource("library_read")
+interaction_id = &"library_maps"
+interaction_action = &"read"
+prompt_text = "F  翻看卷图"
+highlight_enabled = false
+dialogue_lines = PackedStringArray("调查：三张地图，河道一模一样。最旧的那张画着一座桥，桥头挤着十来户人家。", "调查：第二张只剩桥。第三张上，有人用铅笔点了十几个小点。")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/RolledMaps"]
+position = Vector2(10, 158)
+shape = SubResource("MapShelfReach")
+
+[node name="GreyRegister" type="Area2D" parent="Interactables"]
+position = Vector2(0, -257)
+script = ExtResource("library_read")
+interaction_id = &"library_register"
+interaction_action = &"read"
+prompt_text = "F  翻看灰皮册"
+highlight_enabled = false
+dialogue_lines = PackedStringArray("调查：一排灰皮册按年份排着。有一本很薄，每页只写一行。", "调查：「今日来问路的人有四个。三人问怎么去，一人问怎么回来。」")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/GreyRegister"]
+shape = SubResource("LibraryReadRadius")
+
+[node name="ReadingCopy" type="Area2D" parent="YSortObjects/Consultation"]
+position = Vector2(0, -15)
+collision_mask = 0
+script = ExtResource("library_read")
+interaction_id = &"library_copy"
+interaction_action = &"read"
+prompt_text = "F  看借阅抄本"
+metadata/prompt_bottom_y = 16.0
+highlight_enabled = false
+story_event_on_dialogue_finished = false
+dialogue_lines = PackedStringArray("调查：抄本里夹着一张薄纸。上面只写了一句，「原件缺的地方，空着。别替它补。」")
+
+[node name="Reach" type="CollisionShape2D" parent="YSortObjects/Consultation/ReadingCopy"]
+shape = SubResource("LibraryReadRadius")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=2027220643]
+
+[node name="Entrance" type="Marker2D" parent="SpawnPoints" unique_id=1803139085]
+position = Vector2(-2, 1015)
+
+[node name="Transitions" type="Node2D" parent="." unique_id=574674210]
+
+[node name="ToGrayBookTown" type="Area2D" parent="Transitions" unique_id=2140679692]
+position = Vector2(0, 1120)
+script = ExtResource("9_transition_area")
+target_scene_path = "res://scenes/GrayBookTown.tscn"
+target_spawn_point = &"FromGrayBookLibraryInterior"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transitions/ToGrayBookTown" unique_id=399166129]
+position = Vector2(5, 101)
+shape = SubResource("RectangleShape2D_transition_library_exit")
+
+[node name="HallTint" type="CanvasModulate" parent="."]
+color = Color(0.92, 0.93, 0.96, 1)
+
+[node name="Atmosphere" type="CanvasLayer" parent="."]
+script = ExtResource("air")
+screen_dust = false
+
+[node name="HallDust" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Stacks" type="CPUParticles2D" parent="HallDust"]
+position = Vector2(-48, 167)
+amount = 61
+lifetime = 5.8
+preprocess = 5.8
+randomness = 0.67
+emission_shape = 3
+emission_rect_extents = Vector2(1108, 496)
+direction = Vector2(0.78, -0.6)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 19.0
+scale_amount_min = 1.3
+scale_amount_max = 3.1
+color = Color(1, 1, 1, 0.84)
+color_ramp = SubResource("DustFade")
+
+[node name="Balcony" type="CPUParticles2D" parent="HallDust"]
+position = Vector2(0, -617)
+amount = 21
+lifetime = 5.8
+preprocess = 5.8
+randomness = 0.67
+emission_shape = 3
+emission_rect_extents = Vector2(618, 130)
+direction = Vector2(0.78, -0.6)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 19.0
+scale_amount_min = 1.3
+scale_amount_max = 3.1
+color = Color(1, 1, 1, 0.72)
+color_ramp = SubResource("DustFade")
+
+[node name="ReadingLight" type="CPUParticles2D" parent="HallDust"]
+position = Vector2(760, 224)
+amount = 12
+lifetime = 5.8
+preprocess = 5.8
+randomness = 0.67
+emission_shape = 3
+emission_rect_extents = Vector2(102, 78)
+direction = Vector2(0.78, -0.6)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 19.0
+scale_amount_min = 1.3
+scale_amount_max = 3.1
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("DustFade")
+
+[editable path="YSortObjects/Player"]
+
+
+[node name="Doorways" type="Node2D" parent="."]
+
+[node name="ToMemoryArchive" type="Area2D" parent="Doorways"]
+position = Vector2(0, -733)
+collision_mask = 0
+script = ExtResource("room_door")
+destination = "res://scenes/MemoryArchive.tscn"
+landing = &"Entrance"
+caption = "进入记忆档案室"
+approach_from_south = true
+
+[node name="Threshold" type="CollisionPolygon2D" parent="Doorways/ToMemoryArchive"]
+polygon = PackedVector2Array(-39, -14, 39, -14, 39, 14, -39, 14)
+
+[node name="FromMemoryArchive" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0, -665)
+
+[node name="SouthThreshold" type="CollisionPolygon2D" parent="CollisionObjects/EntranceCollisions"]
+polygon = PackedVector2Array(-360, 1226, 360, 1226, 360, 1300, -360, 1300)

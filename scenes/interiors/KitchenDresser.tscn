@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="KitchenDresser" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-37, -22, 37, -22, 37, 0, -37, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-42, -4, -37, -17.6, 37, -19.8, 42, -3, 34, 3, -36, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-36, -12.54, 36, -12.54, 36, 0, -36, 0)
+
+[node name="Cupboard" type="Sprite2D" parent="."]
+position = Vector2(-38, -103)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8085106382978723, 0.8555555555555555)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(914, 76, 94, 90)
+region_filter_clip_enabled = true
+
+[node name="Drawer" type="Sprite2D" parent="."]
+position = Vector2(-38, -27)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8941176470588236, 0.56)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(255, 192, 85, 50)
+region_filter_clip_enabled = true
+
+[node name="Crocks" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-32, -98.9, -28.8, -122.12, -24, -133.3, -6.4, -135.02, 4, -123.84, 8.8, -129.86, 19.2, -134.16, 28.8, -131.58, 35.2, -122.98, 31.2, -100.62)
+uv = PackedVector2Array(921, 81, 925, 54, 931, 41, 953, 39, 966, 52, 972, 45, 985, 40, 997, 43, 1005, 53, 1000, 79)

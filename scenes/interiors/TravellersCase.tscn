@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="TravellersCase" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, -21, 25, -21, 25, 0, -25, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-30, -4, -25, -16.8, 25, -18.9, 30, -3, 22, 3, -24, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-24, -11.97, 24, -11.97, 24, 0, -24, 0)
+
+[node name="Case" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-26.23, -29.64, -22.57, -38.76, 20.13, -40.47, 25.62, -30.78, 25.62, 0, -26.23, 0)
+uv = PackedVector2Array(1005, 697, 1011, 681, 1081, 678, 1090, 695, 1090, 749, 1005, 749)

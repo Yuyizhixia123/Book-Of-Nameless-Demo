@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="BlanketShelf" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-46, -26, 46, -26, 46, 0, -46, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-51, -4, -46, -20.8, 46, -23.4, 51, -3, 43, 3, -45, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-45, -14.82, 45, -14.82, 45, 0, -45, 0)
+
+[node name="Quilts" type="Sprite2D" parent="."]
+modulate = Color(0.81, 0.8, 0.77, 1)
+position = Vector2(-48, -62)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6486486486486487, 0.6391752577319587)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1470, 539, 148, 97)
+region_filter_clip_enabled = true
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(-49, -68)
+texture_filter = 1
+centered = false
+scale = Vector2(0.532608695652174, 0.3448275862068966)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(111, 85, 184, 29)
+region_filter_clip_enabled = true
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(-49, -60)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2857142857142857, 0.291866028708134)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(91, 120, 14, 209)
+region_filter_clip_enabled = true
+
+[node name="Edge" type="Sprite2D" parent="."]
+position = Vector2(45, -60)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2857142857142857, 0.291866028708134)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(302, 120, 14, 209)
+region_filter_clip_enabled = true

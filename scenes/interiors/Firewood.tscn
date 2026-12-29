@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="Firewood" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-21, -21, 23, -21, 23, 0, -21, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-26, -4, -21, -16.8, 23, -18.9, 28, -3, 20, 3, -20, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-20, -11.97, 22, -11.97, 22, 0, -20, 0)
+
+[node name="Pail" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-24.72, -22.05, -21.63, -22.95, -20.6, -19.35, -6.695, -20.7, -2.575, -23.4, -1.545, -15.3, -5.665, -2.25, -19.57, -0.9)
+uv = PackedVector2Array(1404, 696, 1410, 694, 1412, 702, 1439, 699, 1447, 693, 1449, 711, 1441, 740, 1414, 743)
+
+[node name="Logs" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-1.545, -0.45, -2.06, -19.8, 2.06, -29.7, 6.18, -35.1, 10.3, -37.35, 14.935, -30.6, 20.085, -32.4, 25.235, -18.9, 26.265, -0.45)
+uv = PackedVector2Array(1449, 744, 1448, 701, 1456, 679, 1464, 667, 1472, 662, 1481, 677, 1491, 673, 1501, 703, 1503, 744)

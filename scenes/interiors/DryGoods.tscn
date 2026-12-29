@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="DryGoods" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-71, -38, 72, -38, 72, 0, -71, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-76, -4, -71, -30.4, 72, -34.2, 77, -3, 69, 3, -70, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-70, -21.66, 71, -21.66, 71, 0, -70, 0)
+
+[node name="Rows" type="Sprite2D" parent="."]
+position = Vector2(-71, -113)
+texture_filter = 1
+centered = false
+scale = Vector2(0.9727891156462585, 0.9887640449438202)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1448, 76, 147, 89)
+region_filter_clip_enabled = true
+
+[node name="Bottom" type="Sprite2D" parent="."]
+position = Vector2(-70, -26)
+texture_filter = 1
+centered = false
+scale = Vector2(2.262295081967213, 1.4545454545454546)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1455, 157, 61, 11)
+region_filter_clip_enabled = true
+
+[node name="Tins" type="Sprite2D" parent="."]
+position = Vector2(2, -33)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0158730158730158, 1.0952380952380953)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1454, 149, 63, 21)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="BottomRail" type="Sprite2D" parent="."]
+position = Vector2(-71, -10)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5795918367346938, 0.38095238095238093)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="SideL" type="Sprite2D" parent="."]
+position = Vector2(-74, -118)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.44029850746268656)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="SideR" type="Sprite2D" parent="."]
+position = Vector2(68, -118)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.44029850746268656)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="."]
+position = Vector2(-77, -122)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6285714285714286, 0.42857142857142855)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Basket0" type="Polygon2D" parent="."]
+position = Vector2(-40, -121)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-26.97, -23.45, -23.49, -26.8, -0.87, -30.15, 28.71, -26.8, 29.58, -21.44, 24.36, 0, -22.62, 0)
+uv = PackedVector2Array(1457, 41, 1461, 36, 1487, 31, 1521, 36, 1522, 44, 1516, 76, 1462, 76)
+
+[node name="Basket1" type="Polygon2D" parent="."]
+position = Vector2(36, -121)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-26.97, -23.45, -23.49, -26.8, -0.87, -30.15, 28.71, -26.8, 29.58, -21.44, 24.36, 0, -22.62, 0)
+uv = PackedVector2Array(1457, 41, 1461, 36, 1487, 31, 1521, 36, 1522, 44, 1516, 76, 1462, 76)

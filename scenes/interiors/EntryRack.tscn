@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="EntryRack" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-42, -32, 42, -32, 42, 0, -42, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-47, -4, -42, -25.6, 42, -28.8, 47, -3, 39, 3, -41, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-41, -18.24, 41, -18.24, 41, 0, -41, 0)
+
+[node name="Coats" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-42.48, -78.176, 41.04, -78.176, 41.04, -9.074, 33.12, -9.074, 33.12, -66.31, 29.52, -68.404, 29.52, -56.538, 24.48, -51.652, 10.8, -50.954, 9.36, -22.336, -11.52, -22.336, -18, -25.128, -34.56, -23.034, -34.56, -9.772, -42.48, -9.772)
+uv = PackedVector2Array(496, 730, 612, 730, 612, 829, 601, 829, 601, 747, 596, 744, 596, 761, 589, 768, 570, 769, 568, 810, 539, 810, 530, 806, 507, 809, 507, 828, 496, 828)
+
+[node name="BootShelf" type="Sprite2D" parent="."]
+position = Vector2(-40, -17)
+texture_filter = 1
+centered = false
+scale = Vector2(1.161764705882353, 0.3684210526315789)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(80, 455, 68, 38)
+region_filter_clip_enabled = true
+modulate = Color(0.8,0.71,0.66,1)
+
+[node name="ShelfLip" type="Sprite2D" parent="."]
+position = Vector2(-40, -4)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5266666666666666, 0.35714285714285715)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(515, 336, 150, 14)
+region_filter_clip_enabled = true
+
+[node name="Boots" type="Polygon2D" parent="."]
+position = Vector2(0, -7)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-31.5, -18.63, 9.8, -18.63, 9.8, 0, -31.5, 0)
+uv = PackedVector2Array(510, 815, 569, 815, 569, 842, 510, 842)
+
+[node name="Umbrellas" type="Polygon2D" parent="."]
+position = Vector2(24, -6)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-13.2, -37.4, -10.56, -42.16, -7.26, -41.48, -2.64, -37.4, -3.3, -44.88, 0, -48.28, 3.96, -46.24, 3.96, -40.12, 8.58, -42.84, 11.88, -36.72, 10.56, -23.8, 13.2, -19.72, 12.54, -3.4, 7.92, -0.68, -3.96, 0, -7.92, -2.72, -7.92, -19.72, -5.28, -21.76)
+uv = PackedVector2Array(436, 798, 440, 791, 445, 792, 452, 798, 451, 787, 456, 782, 462, 785, 462, 794, 469, 790, 474, 799, 472, 818, 476, 824, 475, 848, 468, 852, 450, 853, 444, 849, 444, 824, 448, 821)

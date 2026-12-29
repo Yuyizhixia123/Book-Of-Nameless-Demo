@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="ReadingShelf" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-50, -20, 50, -20, 50, 0, -50, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-55, -4, -50, -16, 50, -18, 55, -3, 47, 3, -49, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-49, -11.4, 49, -11.4, 49, 0, -49, 0)
+
+
+[node name="BookRack" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-51.66, -47.06, -45.018, -49.956, -39.114, -49.232, -37.638, -52.852, -29.52, -55.024, -21.402, -55.024, -19.926, -51.404, -5.904, -51.404, -5.904, -47.06, 2.952, -48.508, 7.38, -47.784, 8.118, -48.508, 24.354, -51.404, 39.114, -47.06, 39.852, -42.716, 45.018, -39.82, 49.446, -37.648, 52.398, -35.476, 52.398, 0, 47.232, 0, 46.494, -15.204, -46.494, -15.204, -46.494, 0, -52.398, 0)
+uv = PackedVector2Array(83, 161, 92, 157, 100, 158, 102, 153, 113, 150, 124, 150, 126, 155, 145, 155, 145, 161, 157, 159, 163, 160, 164, 159, 186, 155, 206, 161, 207, 167, 214, 171, 220, 174, 224, 177, 224, 226, 217, 226, 216, 205, 90, 205, 90, 226, 82, 226)
+
+[node name="ForeEdge1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-45.018, -47.06, -38.376, -48.06, -38.376, -23.1, -45.018, -23)
+uv = PackedVector2Array(183, 175, 183, 169, 202, 166, 202, 173)
+modulate = Color(0.78, 0.83, 0.87, 1)
+
+[node name="Deckle1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-45.018, -47.059999999999995, -38.376, -47.059999999999995, -38.376, -23, -45.018, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="ForeEdge2" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-36.9, -51.404, -30.996, -52.404, -30.996, -23.1, -36.9, -23)
+uv = PackedVector2Array(180, 174, 180, 169, 206, 166, 206, 172)
+modulate = Color(0.87, 0.83, 0.75, 1)
+
+[node name="Deckle2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-36.9, -51.403999999999996, -30.996, -51.403999999999996, -30.996, -23, -36.9, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="ForeEdge3" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-29.52, -52.128, -22.14, -53.128, -22.14, -23.1, -29.52, -23)
+uv = PackedVector2Array(206, 166, 206, 172, 183, 175, 183, 169)
+modulate = Color(0.79, 0.77, 0.74, 1)
+
+[node name="Deckle3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-29.52, -52.128, -22.14, -52.128, -22.14, -23, -29.52, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="ForeEdge4" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-19.926, -47.784, -14.022, -48.784, -14.022, -23.1, -19.926, -23)
+uv = PackedVector2Array(203, 166, 203, 172, 180, 174, 180, 169)
+modulate = Color(0.78, 0.79, 0.79, 1)
+
+[node name="Deckle4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-19.926, -47.784, -14.022, -47.784, -14.022, -23, -19.926, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="ForeEdge5" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-12.546, -48.508, -7.38, -49.508, -7.38, -23.1, -12.546, -23)
+uv = PackedVector2Array(184, 168, 184, 174, 204, 172, 204, 166)
+modulate = Color(0.92, 0.85, 0.8, 1)
+
+[node name="Deckle5" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-12.546, -48.507999999999996, -7.38, -48.507999999999996, -7.38, -23, -12.546, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="ForeEdge6" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-5.904, -44.888, 1.476, -45.888, 1.476, -23.1, -5.904, -23)
+uv = PackedVector2Array(181, 174, 181, 169, 205, 166, 205, 172)
+modulate = Color(0.67, 0.73, 0.8, 1)
+
+[node name="Deckle6" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-5.904, -44.888, 1.476, -44.888, 1.476, -23, -5.904, -23)
+vertex_colors = PackedColorArray(0.102, 0.041, 0.019, 0, 0.102, 0.041, 0.019, 0.32, 0.102, 0.041, 0.019, 0.3, 0.102, 0.041, 0.019, 0.06)
+
+[node name="GraphiteWest" type="Line2D" parent="."]
+points = PackedVector2Array(-44, -30, -41, -31, -40, -33, -38, -34, -37, -34, -33, -38, -28, -35, -25, -33)
+width = 1
+default_color = Color(0.251, 0.18, 0.149, 1)
+modulate = Color(1,1,1,0.64)
+
+[node name="GraphiteEast" type="Line2D" parent="."]
+points = PackedVector2Array(-19, -33, -17, -35, -15, -34, -13, -36, -8, -32, -7, -32, -3, -30, 0, -31)
+width = 1
+default_color = Color(0.259, 0.2, 0.176, 1)
+modulate = Color(1,1,1,0.61)

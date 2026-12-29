@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/forge_sill.png" id="frame"]
+
+[node name="ForgeSill" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="InnerSlab" type="Sprite2D" parent="."]
+z_index = -14
+position = Vector2(-60, -47)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 120, 18)
+region_filter_clip_enabled = true
+
+[node name="StreetSlab" type="Sprite2D" parent="."]
+z_index = -14
+position = Vector2(-60, -29)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 18, 120, 39)
+region_filter_clip_enabled = true
+
+[node name="Tie" type="Sprite2D" parent="."]
+z_index = -13
+position = Vector2(-60, -34)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 58, 120, 8)
+region_filter_clip_enabled = true
+
+[node name="WestPost" type="Node2D" parent="."]
+position = Vector2(-83, -68)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="WestPost"]
+z_index = -12
+polygon = PackedVector2Array(-4, 15, 9, 12, 27, 15, 35, 23, 35, 76, 28, 76, -2, 34)
+vertex_colors = PackedColorArray(0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0.27, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0)
+
+[node name="Timber" type="Sprite2D" parent="WestPost"]
+modulate = Color(1.04, 0.94, 0.9, 1)
+position = Vector2(0, 19)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 87, 28, 39)
+region_filter_clip_enabled = true
+
+[node name="Shoe" type="Sprite2D" parent="WestPost"]
+position = Vector2(0, 58)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 135, 28, 20)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="WestPost"]
+position = Vector2(0, 0)
+texture = ExtResource("frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 68, 28, 19)
+region_filter_clip_enabled = true
+
+[node name="EastPost" type="Node2D" parent="."]
+position = Vector2(55, -68)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="EastPost"]
+z_index = -12
+polygon = PackedVector2Array(-7, 23, 6, 11, 27, 12, 31, 16, 30, 39, 0, 76, -7, 76)
+vertex_colors = PackedColorArray(0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.27, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0)
+
+[node name="Timber" type="Sprite2D" parent="EastPost"]
+modulate = Color(1.04, 0.94, 0.9, 1)
+position = Vector2(0, 19)
+texture = ExtResource("frame")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 87, 28, 39)
+region_filter_clip_enabled = true
+
+[node name="Shoe" type="Sprite2D" parent="EastPost"]
+position = Vector2(0, 58)
+texture = ExtResource("frame")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 135, 28, 20)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="EastPost"]
+position = Vector2(0, 0)
+texture = ExtResource("frame")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 68, 28, 19)
+region_filter_clip_enabled = true

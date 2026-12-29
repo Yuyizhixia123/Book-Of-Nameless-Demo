@@ -1,0 +1,2684 @@
+[gd_scene format=3 uid="uid://b2m6jo2x0xwqf"]
+
+[ext_resource type="Shader" path="res://scripts/ground_cover.gdshader" id="BentLeaves"]
+
+[ext_resource type="Script" path="res://scripts/atmosphere.gd" id="air"]
+
+[ext_resource type="Script" path="res://scripts/outdoor_props.gd" id="props"]
+
+[ext_resource type="Texture2D" path="res://assets/forest/map/clearing.png" id="1_grass"]
+
+[ext_resource type="PackedScene" uid="uid://k7rd8pbhvips" path="res://scenes/Player.tscn" id="4_player"]
+
+[ext_resource type="Shader" path="res://scripts/story/memory_glint.gdshader" id="Dew"]
+
+[ext_resource type="Script" uid="uid://fytg5wu2igd0" path="res://scripts/scene_transition_area.gd" id="11_transition_area"]
+
+[ext_resource type="Script" uid="uid://csvds458milc" path="res://scripts/interaction/interactable.gd" id="12_interactable"]
+
+[ext_resource type="Script" path="res://scripts/story/bell_pickup.gd" id="bell_pickup"]
+
+[ext_resource type="Script" path="res://scripts/story/first_memory_sequence.gd" id="13_memory_sequence"]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/garden.png" id="1_uy44w"]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/edges.png" id="district_edges"]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trees.png" id="district_trees"]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/keepsakes.png" id="district_keepsakes"]
+
+[ext_resource type="Shader" path="res://scripts/windfall.gdshader" id="litter"]
+
+[sub_resource type="ShaderMaterial" id="GrassGrain"]
+shader = ExtResource("BentLeaves")
+
+[sub_resource type="ShaderMaterial" id="BarkGrain"]
+shader = ExtResource("BentLeaves")
+shader_parameter/world_pixel = 1.48
+
+[sub_resource type="ShaderMaterial" id="WetLeaves"]
+shader = ExtResource("Dew")
+
+[sub_resource type="ShaderMaterial" id="Windfall"]
+shader = ExtResource("litter")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sign_base"]
+size = Vector2(42.24, 17.28)
+
+[sub_resource type="CircleShape2D" id="SignReach"]
+radius = 34.56
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction_large"]
+radius = 72.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction_item"]
+radius = 58.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_map_vertical_exit_segment"]
+size = Vector2(32, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_map_vertical"]
+size = Vector2(32, 1536)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_map_horizontal"]
+size = Vector2(2816, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_deep_forest_blocker"]
+size = Vector2(560, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_transition_town_exit"]
+size = Vector2(120, 522)
+
+[sub_resource type="Gradient" id="Gradient_tejpm"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lirh0"]
+gradient = SubResource("Gradient_tejpm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ixn2"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(0, 817, 355, 231)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d33sh"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(371, 427, 330, 264)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l4m6"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(6, 445, 364, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2f2h"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(700, 805, 348, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s8sk"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(1066, 430, 382, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usd7g"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(702, 445, 360, 248)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwh62"]
+size = Vector2(122.45806, 31.08)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dl6tk"]
+atlas = ExtResource("1_uy44w")
+region = Rect2(367, 755, 322, 300)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_teqjo"]
+size = Vector2(79.3408, 27.72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5eccd"]
+size = Vector2(111.425804, 28.28)
+
+[sub_resource type="AtlasTexture" id="Town_Hedge"]
+atlas = ExtResource("district_edges")
+region = Rect2(0, 126, 418, 211)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Bramble"]
+atlas = ExtResource("district_edges")
+region = Rect2(837, 120, 417, 220)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Reeds"]
+atlas = ExtResource("district_edges")
+region = Rect2(837, 488, 417, 277)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Bluebells"]
+atlas = ExtResource("district_edges")
+region = Rect2(0, 946, 418, 218)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Spruce"]
+atlas = ExtResource("district_trees")
+region = Rect2(25, 3, 382, 620)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Birch"]
+atlas = ExtResource("district_trees")
+region = Rect2(410, 20, 445, 605)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Cypress"]
+atlas = ExtResource("district_trees")
+region = Rect2(904, 1, 260, 625)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Canvas"]
+atlas = ExtResource("district_keepsakes")
+region = Rect2(633, 8, 621, 562)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_Marker"]
+atlas = ExtResource("district_keepsakes")
+region = Rect2(63, 627, 498, 620)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Town_CrackedBell"]
+atlas = ExtResource("district_keepsakes")
+region = Rect2(679, 701, 528, 470)
+filter_clip = true
+
+[sub_resource type="RectangleShape2D" id="Town_Canvas001"]
+size = Vector2(237.79, 66)
+
+[sub_resource type="RectangleShape2D" id="Town_Spruce001"]
+size = Vector2(50.53, 30.8233)
+
+[sub_resource type="RectangleShape2D" id="Town_Birch001"]
+size = Vector2(46.81, 28.5541)
+
+[sub_resource type="RectangleShape2D" id="Town_Spruce002"]
+size = Vector2(52.08, 31.7688)
+
+[sub_resource type="RectangleShape2D" id="Town_Spruce003"]
+size = Vector2(62.155, 37.9145)
+
+[sub_resource type="RectangleShape2D" id="Town_Cypress001"]
+size = Vector2(34.32, 20.9352)
+
+[sub_resource type="RectangleShape2D" id="Town_Spruce004"]
+size = Vector2(54.715, 33.3761)
+
+[sub_resource type="RectangleShape2D" id="Town_Birch002"]
+size = Vector2(56.42, 34.4162)
+
+[sub_resource type="RectangleShape2D" id="Town_Spruce005"]
+size = Vector2(50.995, 31.1069)
+
+[node name="NamelessForestShallow" type="Node2D" unique_id=1468560133]
+metadata/surface = &"leaves"
+
+[node name="OutdoorTint" type="CanvasModulate" parent="." unique_id=413275447]
+color = Color(0.92, 0.93, 0.96, 1)
+
+[node name="FirstMemorySequence" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("13_memory_sequence")
+player_path = NodePath("../YSortObjects/Player")
+interactable_path = NodePath("../Interactables/MemoryShardInteractable")
+
+[node name="Ground" type="Node2D" parent="." unique_id=1865671779]
+z_index = -20
+
+[node name="GrassBackground" type="Sprite2D" parent="Ground" unique_id=993592109]
+texture = ExtResource("1_grass")
+scale = Vector2(1.70, 1.70)
+metadata/_edit_lock_ = true
+
+[node name="FixedDecorations" type="Node2D" parent="." unique_id=874847003]
+z_index = -15
+
+[node name="CampRemnants" type="Node2D" parent="FixedDecorations" unique_id=1794889450]
+position = Vector2(-345, -202)
+
+[node name="ColdRing" type="StaticBody2D" parent="FixedDecorations/CampRemnants"]
+position = Vector2(-18, -15)
+metadata/_edit_group_ = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+polygon = PackedVector2Array(-59, -9, -46, -22, -21, -28, 21, -28, 50, -16, 58, -6, 51, 16, 31, 28, -18, 32, -45, 24, -58, 14)
+
+[node name="Contact" type="Sprite2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(0, 26)
+modulate = Color(0.07, 0.05, 0.026, 0.85)
+scale = Vector2(3.09375, 1.625)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="SootBed" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(0, -10, 17, -19, 36, -20, 47, 9, 34, 27, 6, 29, -15, 19)
+uv = PackedVector2Array(231, 265, 326, 219, 397, 231, 401, 300, 374, 374, 318, 396, 221, 360)
+self_modulate = Color(0.65, 0.68, 0.65, 1)
+
+[node name="ColdAsh" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-64.152, -38.391, 65.88, -38.391, 66.096, 16.482, 56.376, 22.713, 53.352, 19.095, 51.408, 13.668, 47.736, 9.849, 43.848, 6.432, 37.584, 4.02, 27.432, 4.02, 21.6, 8.04, 17.928, 12.864, 15.552, 17.889, 11.448, 17.889, 5.832, 17.286, 0.648, 19.698, -3.672, 24.522, -5.184, 29.748, -5.184, 38.19, -63.288, 38.19)
+uv = PackedVector2Array(8, 118, 610, 118, 611, 391, 566, 422, 552, 404, 543, 377, 526, 358, 508, 341, 479, 329, 432, 329, 405, 349, 388, 373, 377, 398, 358, 398, 332, 395, 308, 407, 288, 431, 281, 457, 281, 499, 12, 499)
+self_modulate = Color(0.86, 0.91, 0.81, 1)
+
+[node name="FarCinder" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(21, 21)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-24.864, -1.96, -17.168, -4.312, -0.592, -7.056, 13.912, -8.624, 20.424, -4.312, 14.8, 5.292, -6.512, 7.252, -19.832, 7.056, -24.864, 2.94)
+uv = PackedVector2Array(208, 247, 234, 235, 290, 221, 339, 213, 361, 235, 342, 284, 270, 294, 225, 293, 208, 272)
+self_modulate = Color(0.55, 0.53, 0.5, 1)
+
+[node name="EastStone" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(44, 16)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-11.22, -4.85, -2.652, -9.312, 4.284, -10.282, 8.364, -8.73, 11.424, -2.91, 11.016, 5.432, 4.488, 9.118, -4.488, 9.118, -8.568, 7.566, -12.24, 6.208, -17.136, 5.82, -16.32, 1.358)
+uv = PackedVector2Array(130, 180, 172, 157, 206, 152, 226, 160, 241, 190, 239, 233, 207, 252, 163, 252, 143, 244, 125, 237, 101, 235, 105, 212)
+self_modulate = Color(0.74, 0.79, 0.7, 1)
+
+[node name="SmallStone" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(6, 30)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-10.208, -3.477, -4.408, -7.503, 0.464, -9.516, 7.192, -8.601, 9.976, -4.758, 11.368, 0, 8.584, 5.856, 3.712, 9.333, -3.016, 8.967, -10.208, 6.588, -11.832, 1.647)
+uv = PackedVector2Array(46, 353, 71, 331, 92, 320, 121, 325, 133, 346, 139, 372, 127, 404, 106, 423, 77, 421, 46, 408, 39, 381)
+self_modulate = Color(0.84, 0.88, 0.8, 1)
+
+[node name="Lichen" type="Polygon2D" parent="FixedDecorations/CampRemnants/ColdRing"]
+position = Vector2(26, 27)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-14.06, -5.075, -9.12, -7.875, -1.52, -9.45, 3.99, -8.75, 10.64, -6.825, 14.06, -2.975, 15.39, 0.35, 14.44, 4.725, 6.65, 7.7, -1.33, 7.875, -9.12, 5.075, -14.06, 1.05)
+uv = PackedVector2Array(119, 401, 145, 385, 185, 376, 214, 380, 249, 391, 267, 413, 274, 432, 269, 457, 228, 474, 186, 475, 145, 459, 119, 436)
+self_modulate = Color(0.87, 0.9, 0.82, 1)
+
+[node name="WideBowl" type="StaticBody2D" parent="FixedDecorations/CampRemnants"]
+position = Vector2(78, 14)
+metadata/_edit_group_ = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+polygon = PackedVector2Array(-14, 1, -10, -3, 10, -3, 14, 1, 14, 5, 10, 8, -11, 8, -14, 5)
+
+[node name="Contact" type="Sprite2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+position = Vector2(0, 6)
+modulate = Color(0.07, 0.05, 0.026, 0.85)
+scale = Vector2(0.890625, 0.375)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="RimShadow" type="Sprite2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+position = Vector2(0, 10.5)
+modulate = Color(0.05, 0.033, 0.02, 0.94)
+scale = Vector2(0.84, 0.23)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="TurnedFoot" type="Polygon2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-10, -6, -15, -5, -17, -2, -16, 6, -11, 11, -6, 13, -8, 6, -8, -1)
+uv = PackedVector2Array(509, 387, 517, 407, 529, 423, 520, 445, 501, 453, 491, 449, 487, 420, 493, 395)
+self_modulate = Color(0.81, 0.76, 0.73, 1)
+
+[node name="Wood" type="Polygon2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-16.212, 0.386, -16.212, -1.737, -14.089, -5.211, -11.194, -9.843, -7.334, -12.545, -2.123, -14.282, 2.509, -14.282, 5.404, -13.317, 10.036, -10.036, 13.896, -5.79, 15.633, -1.93, 16.598, 2.316, 15.247, 6.948, 11.387, 10.422, 5.983, 12.352, -2.123, 12.931, -7.527, 12.159, -11.387, 9.65, -13.124, 5.018)
+uv = PackedVector2Array(381, 409, 381, 398, 392, 380, 407, 356, 427, 342, 454, 333, 478, 333, 493, 338, 517, 355, 537, 377, 546, 397, 551, 419, 544, 443, 524, 461, 496, 471, 454, 474, 426, 470, 406, 457, 397, 433)
+self_modulate = Color(0.97, 0.95, 0.87, 1)
+
+[node name="Rim" type="Line2D" parent="FixedDecorations/CampRemnants/WideBowl"]
+visible = false
+closed = true
+show_behind_parent = true
+width = 2.5
+points = PackedVector2Array(-16.212, 0.386, -16.212, -1.737, -14.089, -5.211, -11.194, -9.843, -7.334, -12.545, -2.123, -14.282, 2.509, -14.282, 5.404, -13.317, 10.036, -10.036, 13.896, -5.79, 15.633, -1.93, 16.598, 2.316, 15.247, 6.948, 11.387, 10.422, 5.983, 12.352, -2.123, 12.931, -8, 12, -12, 10, -16, 6, -17, -1, -15, -5)
+metadata/focus_outline = true
+
+[node name="MarkedBowl" type="StaticBody2D" parent="FixedDecorations/CampRemnants"]
+position = Vector2(44, 33)
+metadata/_edit_group_ = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+polygon = PackedVector2Array(-10, 1, -6, -3, 6, -3, 10, 1, 10, 5, 6, 8, -7, 8, -10, 5)
+
+[node name="Contact" type="Sprite2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+position = Vector2(0, 5.25)
+modulate = Color(0.07, 0.05, 0.026, 0.85)
+scale = Vector2(0.671875, 0.328125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="RimShadow" type="Sprite2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+position = Vector2(0, 7.8)
+modulate = Color(0.05, 0.033, 0.02, 0.94)
+scale = Vector2(0.61, 0.23)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="Wood" type="Polygon2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-12.488, 2.23, -12.265, 0.223, -10.481, -4.014, -8.251, -6.913, -4.46, -9.589, -1.561, -10.258, 2.007, -10.258, 4.237, -9.589, 8.251, -7.136, 10.258, -4.683, 12.265, -0.223, 12.488, 2.899, 11.596, 5.798, 9.143, 7.136, 4.014, 9.143, -3.345, 9.589, -8.474, 8.697, -10.927, 7.136)
+uv = PackedVector2Array(288, 456, 289, 447, 297, 428, 307, 415, 324, 403, 337, 400, 353, 400, 363, 403, 381, 414, 390, 425, 399, 445, 400, 459, 396, 472, 385, 478, 362, 487, 329, 489, 306, 485, 295, 478)
+self_modulate = Color(0.97, 0.95, 0.87, 1)
+
+[node name="FootRing" type="Polygon2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(-6, -4, -4.7, -7.5, 3, -7.5, 5, -5, 5, -3, 2, -1, -3, -1, -6, -2)
+uv = PackedVector2Array(433, 352, 450, 343, 485, 344, 500, 359, 495, 368, 472, 377, 448, 373, 432, 365)
+
+[node name="Nick1" type="Line2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+points = PackedVector2Array(-5.828, -2.52, -3.548, -6.1)
+width = 1.2
+default_color = Color(0.22, 0.098, 0.035, 1)
+
+[node name="Nick2" type="Line2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+points = PackedVector2Array(-2.033, -2.97, -0.953, -4.6)
+width = 1.2
+default_color = Color(0.22, 0.098, 0.035, 1)
+
+[node name="Nick3" type="Line2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+points = PackedVector2Array(0.772, -2.52, 3.052, -6.1)
+width = 1.2
+default_color = Color(0.22, 0.098, 0.035, 1)
+
+[node name="MoveInspection" type="RemoteTransform2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+position = Vector2(-37, -10)
+remote_path = NodePath("../../../../Interactables/CampRemnantsInteractable")
+update_rotation = false
+update_scale = false
+
+[node name="Rim" type="Line2D" parent="FixedDecorations/CampRemnants/MarkedBowl"]
+visible = false
+closed = true
+show_behind_parent = true
+width = 2.5
+points = PackedVector2Array(-12.488, 2.23, -12.265, 0.223, -10.481, -4.014, -8.251, -6.913, -4.46, -9.589, -1.561, -10.258, 2.007, -10.258, 4.237, -9.589, 8.251, -7.136, 10.258, -4.683, 12.265, -0.223, 12.488, 2.899, 11.596, 5.798, 9.143, 7.136, 4.014, 9.143, -3.345, 9.589, -8.474, 8.697, -10.927, 7.136)
+metadata/focus_outline = true
+
+[node name="BentGrass" type="Node2D" parent="FixedDecorations"]
+position = Vector2(733, -294)
+metadata/_edit_group_ = true
+
+[node name="DampSoil" type="Sprite2D" parent="FixedDecorations/BentGrass"]
+position = Vector2(0, 4)
+scale = Vector2(1.62, 0.83)
+texture = SubResource("GradientTexture2D_lirh0")
+modulate = Color(0.19, 0.16, 0.06, 0.67)
+
+[node name="BentStems" type="Sprite2D" parent="FixedDecorations/BentGrass"]
+material = SubResource("GrassGrain")
+position = Vector2(32, 0)
+scale = Vector2(0.174, 0.149)
+flip_h = true
+texture_filter = 1
+texture = SubResource("Town_Reeds")
+modulate = Color(0.89, 0.98, 0.78, 1)
+
+[node name="NearTuft" type="Sprite2D" parent="FixedDecorations/BentGrass"]
+material = SubResource("GrassGrain")
+position = Vector2(-27, 15)
+scale = Vector2(0.104, 0.079)
+texture_filter = 1
+texture = SubResource("Town_Reeds")
+z_index = 1
+modulate = Color(0.8, 0.94, 0.68, 1)
+
+[node name="BellShard" type="Sprite2D" parent="FixedDecorations" unique_id=1661687118]
+position = Vector2(733, -294)
+rotation = 0.37
+texture_filter = 1
+scale = Vector2(0.096, 0.096)
+texture = SubResource("Town_CrackedBell")
+self_modulate = Color(1.07, 1, 0.96, 1)
+metadata/_edit_group_ = true
+
+[node name="BellShade" type="Sprite2D" parent="FixedDecorations/BellShard" unique_id=177185635]
+modulate = Color(0.065, 0.042, 0.02, 0.94)
+show_behind_parent = true
+position = Vector2(-19, 82)
+rotation = -0.37
+scale = Vector2(9.25, 3.8)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+metadata/no_outline = true
+
+[node name="FollowGrass" type="RemoteTransform2D" parent="FixedDecorations/BellShard"]
+remote_path = NodePath("../../BentGrass")
+update_rotation = false
+update_scale = false
+
+[node name="FollowPickup" type="RemoteTransform2D" parent="FixedDecorations/BellShard"]
+remote_path = NodePath("../../../Interactables/BellShardInteractable")
+update_rotation = false
+update_scale = false
+
+[node name="LooseKnot" type="Polygon2D" parent="FixedDecorations/BellShard"]
+texture_filter = 1
+texture = ExtResource("district_keepsakes")
+polygon = PackedVector2Array(106, -136, 159, -137, 219, -120, 267, -121, 305, -146, 337, -143, 319, -108, 254, -82, 203, -76, 149, -95, 100, -98)
+uv = PackedVector2Array(1056, 834, 1082, 846, 1112, 863, 1132, 882, 1151, 899, 1161, 908, 1136, 934, 1116, 917, 1096, 900, 1069, 874, 1037, 852)
+self_modulate = Color(1.35, 1.22, 1.25, 1)
+
+[node name="MemoryShard" type="Node2D" parent="FixedDecorations" unique_id=1225704005]
+position = Vector2(1030, -220)
+metadata/_edit_group_ = true
+
+[node name="NearbyShade" type="Sprite2D" parent="FixedDecorations/MemoryShard"]
+position = Vector2(0, 14)
+scale = Vector2(2.43, 0.97)
+modulate = Color(0.07, 0.09, 0.035, 0.86)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/no_outline = true
+
+[node name="LowLeaves" type="Sprite2D" parent="FixedDecorations/MemoryShard"]
+material = SubResource("GrassGrain")
+position = Vector2(0, 2)
+texture_filter = 1
+scale = Vector2(0.255, 0.17)
+texture = SubResource("AtlasTexture_0ixn2")
+modulate = Color(0.86, 0.9, 0.71, 1)
+metadata/no_outline = true
+
+[node name="Glint" type="Polygon2D" parent="FixedDecorations/MemoryShard"]
+material = SubResource("WetLeaves")
+polygon = PackedVector2Array(-64, -84, 64, -84, 64, 64, -64, 64)
+
+[node name="FollowEcho" type="RemoteTransform2D" parent="FixedDecorations/MemoryShard"]
+remote_path = NodePath("../../../Interactables/MemoryShardInteractable")
+update_rotation = false
+update_scale = false
+
+[node name="YSortObjects" type="Node2D" parent="." unique_id=1006071510]
+y_sort_enabled = true
+
+[node name="Scenery" type="Node2D" parent="YSortObjects" unique_id=46453887]
+y_sort_enabled = true
+
+[node name="Foliage" type="Node2D" parent="YSortObjects/Scenery" unique_id=1338966704]
+y_sort_enabled = true
+
+[node name="Fern001" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1360391913]
+position = Vector2(1161, -416)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern001" unique_id=96740981]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern001" unique_id=1236528695]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern002" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=763333580]
+position = Vector2(-1309, 554)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern002" unique_id=1039213388]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern002" unique_id=166239998]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern003" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1852320736]
+position = Vector2(-819, 629)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern003" unique_id=124194254]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern003" unique_id=469930059]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass004" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1990828108]
+position = Vector2(-171, 660)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass004" unique_id=1085040313]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.13257575, 0.13257575)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass004" unique_id=1553528359]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.84082025, 0.28710935)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern005" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1542126681]
+position = Vector2(521, 634)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern005" unique_id=1197455377]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern005" unique_id=1513202698]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern006" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=626607668]
+position = Vector2(1071, 514)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern006" unique_id=565438976]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern006" unique_id=32024042]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass007" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1371136097]
+position = Vector2(1259, 296)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass007" unique_id=1715166686]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.13257575, 0.13257575)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass007" unique_id=1486194009]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.84082025, 0.28710935)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern008" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1349370210]
+position = Vector2(-799, 451)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern008" unique_id=727125020]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22943723, 0.22943723)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern008" unique_id=1772835393]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.5653714, 0.45546874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass008" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=2024775153]
+position = Vector2(-691, 447)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass008" unique_id=866155915]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.13257575, 0.13257575)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass008" unique_id=446667474]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.84082025, 0.28710935)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass009" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1432510937]
+position = Vector2(514, -428)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass009" unique_id=1952928425]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.13257575, 0.13257575)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass009" unique_id=1362996363]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.84082025, 0.28710935)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern010" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=459448959]
+position = Vector2(-1370, 418.8809)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern010" unique_id=532432675]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.32900432, 0.32900432)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern010" unique_id=306367862]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.2446833, 0.653125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass010" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=163076739]
+position = Vector2(-1217, 227)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass010" unique_id=1035470476]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass010" unique_id=616645325]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern011" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=916301838]
+position = Vector2(-1111, 244)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern011" unique_id=492015147]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.22701, 0.22701)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern011" unique_id=776139522]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.54883, 0.45066)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern012" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=835239817]
+position = Vector2(-894, 421.371)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern012" unique_id=686950777]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.32900432, 0.32900432)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern012" unique_id=533276457]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.2446833, 0.653125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern013" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1945054050]
+position = Vector2(-523, 309)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern013" unique_id=327320500]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.2632, 0.2632)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern013" unique_id=2062600242]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.79575, 0.5225)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass013" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=2114654513]
+position = Vector2(-586, 311)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass013" unique_id=1939624562]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass013" unique_id=1810087408]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern014" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1937677469]
+position = Vector2(-347, 320)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern014" unique_id=2080587818]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.24346, 0.24346)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern014" unique_id=66809309]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.66107, 0.48331)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass015" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1391729492]
+position = Vector2(-118, 447.26492)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass015" unique_id=690564834]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass015" unique_id=1359540929]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern016" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1775518658]
+position = Vector2(43, 452)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern016" unique_id=956131102]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.30268, 0.30268)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern016" unique_id=804586273]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.06511, 0.60087)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass016" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=325999195]
+position = Vector2(95, 420)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass016" unique_id=1442429981]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass016" unique_id=1536286472]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern017" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1048604327]
+position = Vector2(304, 386)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern017" unique_id=1639248021]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.26649, 0.26649)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern017" unique_id=944245559]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.81819, 0.52903)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass018" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1900801889]
+position = Vector2(658, 353)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass018" unique_id=526796557]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass018" unique_id=943619253]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern019" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1859830705]
+position = Vector2(747, 414)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern019" unique_id=2098351034]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.28952, 0.28952)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern019" unique_id=500183079]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.97532, 0.57475)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass020" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1457079340]
+position = Vector2(1009, 367)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass020" unique_id=1503318350]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1780303, 0.1780303)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass020" unique_id=1170462643]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.1291015, 0.38554686)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern021" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=781062466]
+position = Vector2(1201, 338)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern021" unique_id=149736960]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.27965, 0.27965)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern021" unique_id=1348753384]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.90798, 0.55516)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern022" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=236159578]
+position = Vector2(-1066, -317)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern022" unique_id=78040664]
+material = SubResource("GrassGrain")
+modulate = Color(0.63, 0.88, 0.68, 1)
+texture_filter = 1
+scale = Vector2(0.2987013, 0.2987013)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern022" unique_id=1530875347]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.0379362, 0.59296876)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern023" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1077598605]
+position = Vector2(-461, -360)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern023" unique_id=1271813203]
+material = SubResource("GrassGrain")
+modulate = Color(0.63, 0.88, 0.68, 1)
+texture_filter = 1
+scale = Vector2(0.31065, 0.31065)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern023" unique_id=21596827]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.11945, 0.61669)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass023" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=862554847]
+position = Vector2(-453, -370)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass023" unique_id=1884737256]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.17045455, 0.17045455)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass023" unique_id=1188488932]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.0810547, 0.36914063)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern024" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=959557890]
+position = Vector2(-46, -366)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern024" unique_id=943868435]
+material = SubResource("GrassGrain")
+modulate = Color(0.63, 0.88, 0.68, 1)
+texture_filter = 1
+scale = Vector2(0.28974, 0.28974)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern024" unique_id=43788122]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.9768, 0.57518)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass024" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1700212375]
+position = Vector2(-53, -331)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass024" unique_id=1553630315]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.14318, 0.14318)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass024" unique_id=476299536]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.90809, 0.31008)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern025" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=530978816]
+position = Vector2(302, -359)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern025" unique_id=560754245]
+material = SubResource("GrassGrain")
+modulate = Color(0.63, 0.88, 0.68, 1)
+texture_filter = 1
+scale = Vector2(0.27481, 0.27481)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern025" unique_id=1111609164]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.8749, 0.54553)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass025" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1136983777]
+position = Vector2(333, -353)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass025" unique_id=1634903689]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.14148, 0.14148)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass025" unique_id=510162749]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.89728, 0.30639)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern026" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=689442024]
+position = Vector2(1149, -347)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern026" unique_id=1210363910]
+material = SubResource("GrassGrain")
+modulate = Color(0.63, 0.88, 0.68, 1)
+texture_filter = 1
+scale = Vector2(0.2987013, 0.2987013)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern026" unique_id=2009602914]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.0379362, 0.59296876)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern027" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1776199084]
+position = Vector2(-1214, -289)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern027" unique_id=145928942]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.29241085, 0.29241085)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern027" unique_id=1558031818]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.9950187, 0.58048123)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern028" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=754692135]
+position = Vector2(-932, -132)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern028" unique_id=1200179930]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.17009, 0.17009)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern028" unique_id=891497322]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.16048, 0.33766)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern029" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1256257055]
+position = Vector2(-519, -268)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern029" unique_id=712169650]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.23221, 0.23221)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern029" unique_id=1420731353]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.58431, 0.46098)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern030" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=598606839]
+position = Vector2(-149, 265)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern030" unique_id=1486136234]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.23014, 0.23014)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern030" unique_id=2139398824]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.57019, 0.45687)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern031" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=431863684]
+position = Vector2(225, -334)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern031" unique_id=1611704167]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.23494, 0.23494)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern031" unique_id=1895734408]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.6029, 0.46639)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern032" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=516078302]
+position = Vector2(641, 359)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern032" unique_id=230414082]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.21772, 0.21772)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern032" unique_id=1866333275]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.48545, 0.43221)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Fern033" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=289888769]
+position = Vector2(1261, 28)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern033" unique_id=557400598]
+material = SubResource("GrassGrain")
+modulate = Color(0.87, 0.91, 0.81, 1)
+texture_filter = 1
+scale = Vector2(0.25022, 0.25022)
+texture = SubResource("AtlasTexture_0ixn2")
+offset = Vector2(0, -113.19)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Fern033" unique_id=301827706]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -4)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.70713, 0.49672)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="BerryBush001" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=307547575]
+position = Vector2(-1166, 214)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush001" unique_id=1957887342]
+material = SubResource("GrassGrain")
+modulate = Color(0.8, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.26707, 0.26707)
+texture = SubResource("AtlasTexture_2l4m6")
+offset = Vector2(0, -120.05)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush001" unique_id=2052626755]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.86835, 0.56232)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="BerryBush002" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=817168351]
+position = Vector2(-812, -351)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush002" unique_id=954354698]
+material = SubResource("GrassGrain")
+modulate = Color(0.8, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.27639, 0.27639)
+texture = SubResource("AtlasTexture_2l4m6")
+offset = Vector2(0, -120.05)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush002" unique_id=1301605201]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.93352, 0.58193)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="BerryBush003" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=935740609]
+position = Vector2(-400, 388)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush003" unique_id=1146812370]
+material = SubResource("GrassGrain")
+modulate = Color(0.8, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.26614, 0.26614)
+texture = SubResource("AtlasTexture_2l4m6")
+offset = Vector2(0, -120.05)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush003" unique_id=118340165]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.86185, 0.56036)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="BerryBush005" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=931683225]
+position = Vector2(1087, 342)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush005" unique_id=1270207064]
+material = SubResource("GrassGrain")
+modulate = Color(0.8, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.26608, 0.26608)
+texture = SubResource("AtlasTexture_2l4m6")
+offset = Vector2(0, -120.05)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush005" unique_id=1344600246]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.8614, 0.56022)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="BerryBush006" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=17763633]
+position = Vector2(1343, -343)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush006" unique_id=128921476]
+material = SubResource("GrassGrain")
+modulate = Color(0.8, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.27768, 0.27768)
+texture = SubResource("AtlasTexture_2l4m6")
+offset = Vector2(0, -120.05)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/BerryBush006" unique_id=1026804768]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.94254, 0.58465)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Lavender001" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1010125835]
+position = Vector2(-1005, 368)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender001" unique_id=1102198976]
+material = SubResource("GrassGrain")
+modulate = Color(0.73, 0.86, 0.71, 1)
+texture_filter = 1
+scale = Vector2(0.21784362, 0.21784362)
+texture = SubResource("AtlasTexture_c2f2h")
+offset = Vector2(0, -118.58)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender001" unique_id=556418728]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -5)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.4569653, 0.45304665)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Lavender003" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1367525871]
+position = Vector2(-558, -249)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender003" unique_id=192119430]
+material = SubResource("GrassGrain")
+modulate = Color(0.73, 0.86, 0.71, 1)
+texture_filter = 1
+scale = Vector2(0.18861, 0.18861)
+texture = SubResource("AtlasTexture_c2f2h")
+offset = Vector2(0, -118.58)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender003" unique_id=449448929]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -5)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.26148, 0.39226)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Lavender005" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=905764151]
+position = Vector2(720, 346)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender005" unique_id=2064317596]
+material = SubResource("GrassGrain")
+modulate = Color(0.73, 0.86, 0.71, 1)
+texture_filter = 1
+scale = Vector2(0.2152538, 0.2152538)
+texture = SubResource("AtlasTexture_c2f2h")
+offset = Vector2(0, -118.58)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender005" unique_id=1675471595]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -5)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.4396443, 0.44766065)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Lavender006" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=37404238]
+position = Vector2(1056, -342)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender006" unique_id=1829134209]
+material = SubResource("GrassGrain")
+modulate = Color(0.73, 0.86, 0.71, 1)
+texture_filter = 1
+scale = Vector2(0.21748328, 0.21748328)
+texture = SubResource("AtlasTexture_c2f2h")
+offset = Vector2(0, -118.58)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Lavender006" unique_id=845956677]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -5)
+z_index = -16
+z_as_relative = false
+scale = Vector2(1.4545554, 0.45229727)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass030" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=2120324627]
+position = Vector2(-222, 256)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass030" unique_id=137301083]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.13697, 0.13697)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass030" unique_id=41140300]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.86868, 0.29662)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Grass034" type="Node2D" parent="YSortObjects/Scenery/Foliage" unique_id=1130043758]
+position = Vector2(1112, 216)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass034" unique_id=186109074]
+material = SubResource("GrassGrain")
+modulate = Color(0.72, 0.82, 0.61, 1)
+texture_filter = 1
+scale = Vector2(0.1333758, 0.1333758)
+texture = SubResource("AtlasTexture_d33sh")
+offset = Vector2(0, -129.36)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Foliage/Grass034" unique_id=621744330]
+modulate = Color(0.035, 0.05, 0.045, 0.53)
+position = Vector2(0, -3)
+z_index = -16
+z_as_relative = false
+scale = Vector2(0.8458942, 0.28884193)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Props" type="Node2D" parent="YSortObjects/Scenery" unique_id=24438885]
+y_sort_enabled = true
+
+[node name="Rock001" type="StaticBody2D" parent="YSortObjects/Scenery/Props" unique_id=245786477]
+position = Vector2(-1150, -307)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Props/Rock001" unique_id=592395404]
+material = SubResource("BarkGrain")
+modulate = Color(0.67, 0.73, 0.56, 1)
+texture_filter = 1
+scale = Vector2(0.44758064, 0.44758064)
+texture = SubResource("AtlasTexture_usd7g")
+offset = Vector2(0, -121.52)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Props/Rock001" unique_id=1778687109]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(3.0966985, 0.95390624)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Props/Rock001" unique_id=1602153099]
+position = Vector2(0, -15.54)
+shape = SubResource("RectangleShape2D_gwh62")
+metadata/_edit_lock_ = true
+
+[node name="Stump001" type="StaticBody2D" parent="YSortObjects/Scenery/Props" unique_id=1324376397]
+position = Vector2(-195, 257)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Props/Stump001" unique_id=1843070877]
+material = SubResource("BarkGrain")
+modulate = Color(0.79, 0.87, 0.69, 1)
+texture_filter = 1
+scale = Vector2(0.40040, 0.40040)
+texture = SubResource("AtlasTexture_dl6tk")
+offset = Vector2(0, -147)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Props/Stump001" unique_id=1450843945]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.7229123, 0.92977494)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Props/Stump001" unique_id=1923805004]
+position = Vector2(0, -13.86)
+shape = SubResource("RectangleShape2D_teqjo")
+metadata/_edit_lock_ = true
+
+[node name="Log002" type="StaticBody2D" parent="YSortObjects/Scenery/Props" unique_id=366426440]
+position = Vector2(708, 288)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Props/Log002" unique_id=1737921870]
+material = SubResource("BarkGrain")
+position = Vector2(0, 51)
+modulate = Color(0.84, 0.86, 0.7, 1)
+texture_filter = 1
+scale = Vector2(0.4846154, 0.4846154)
+texture = SubResource("AtlasTexture_5s8sk")
+offset = Vector2(0, -127.4)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Props/Log002" unique_id=126529412]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+position = Vector2(-2, 18)
+rotation = -0.325
+scale = Vector2(3.613, 0.95)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="YSortObjects/Scenery/Props/Log002" unique_id=1609055462]
+polygon = PackedVector2Array(-81, 8, -60, 1, 50, -21, 75, -23, 81, -12, 81, -8, 37, 11, -44, 40, -69, 42, -81, 35)
+metadata/_edit_lock_ = true
+
+[node name="Rock002" type="StaticBody2D" parent="YSortObjects/Scenery/Props" unique_id=2142430454]
+position = Vector2(180, -358)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Props/Rock002" unique_id=1974852240]
+material = SubResource("BarkGrain")
+modulate = Color(0.67, 0.73, 0.56, 1)
+texture_filter = 1
+scale = Vector2(0.40725806, 0.40725806)
+texture = SubResource("AtlasTexture_usd7g")
+offset = Vector2(0, -121.52)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Props/Rock002" unique_id=1327657510]
+modulate = Color(0.035, 0.05, 0.045, 0.72)
+z_index = -16
+z_as_relative = false
+scale = Vector2(2.8177166, 0.86796874)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Props/Rock002" unique_id=1153356707]
+position = Vector2(0, -14.14)
+shape = SubResource("RectangleShape2D_5eccd")
+metadata/_edit_lock_ = true
+
+[node name="Canopy" type="Node2D" parent="YSortObjects/Scenery"]
+y_sort_enabled = true
+
+[node name="Wayside" type="Node2D" parent="YSortObjects/Scenery"]
+y_sort_enabled = true
+
+[node name="Canvas001" type="StaticBody2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-579, -276)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Canvas001"]
+metadata/occluder = true
+texture_filter = 1
+scale = Vector2(0.4847, 0.4128)
+texture = SubResource("Town_Canvas")
+offset = Vector2(0, -255.71)
+modulate = Color(0.78, 0.857, 0.78, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Canvas001"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -21.12)
+scale = Vector2(6.4903, 1.9594)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Wayside/Canvas001"]
+position = Vector2(0, -33)
+shape = SubResource("Town_Canvas001")
+metadata/_edit_lock_ = true
+
+[node name="Spruce001" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(-1257, 462)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce001"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.8534, 0.8258)
+texture = SubResource("Town_Spruce")
+offset = Vector2(0, -295.4688)
+modulate = Color(0.66, 0.795, 0.72, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce001"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -9.8635)
+scale = Vector2(7.0294, 1.7828)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Spruce001"]
+position = Vector2(0, -15.4116)
+shape = SubResource("Town_Spruce001")
+metadata/_edit_lock_ = true
+
+[node name="Birch001" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(-889, 660)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Birch001"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.6787, 0.7636)
+texture = SubResource("Town_Birch")
+offset = Vector2(0, -286.7857)
+modulate = Color(0.66, 0.795, 0.72, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Birch001"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -9.1373)
+scale = Vector2(6.5119, 1.6516)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Birch001"]
+position = Vector2(0, -14.2771)
+shape = SubResource("Town_Birch001")
+metadata/_edit_lock_ = true
+
+[node name="Spruce002" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(-521, 622)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce002"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.8796, 0.8516)
+texture = SubResource("Town_Spruce")
+offset = Vector2(0, -295.9091)
+modulate = Color(0.66, 0.795, 0.72, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce002"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -10.166)
+scale = Vector2(7.245, 1.8375)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Spruce002"]
+position = Vector2(0, -15.8844)
+shape = SubResource("Town_Spruce002")
+metadata/_edit_lock_ = true
+
+[node name="Spruce003" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(-51, 688)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce003"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(1.0497, 1.0161)
+texture = SubResource("Town_Spruce")
+offset = Vector2(0, -298.1905)
+modulate = Color(0.66, 0.795, 0.72, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce003"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -12.1327)
+scale = Vector2(8.6466, 2.193)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Spruce003"]
+position = Vector2(0, -18.9573)
+shape = SubResource("Town_Spruce003")
+metadata/_edit_lock_ = true
+
+[node name="Cypress001" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(240, 615)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Cypress001"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.55, 0.536)
+texture = SubResource("Town_Cypress")
+offset = Vector2(0, -290.1119)
+modulate = Color(0.66, 0.795, 0.72, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Cypress001"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -6.6993)
+scale = Vector2(3.0834, 0.782)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Cypress001"]
+position = Vector2(0, -10.4676)
+shape = SubResource("Town_Cypress001")
+metadata/_edit_lock_ = true
+
+[node name="Spruce004" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(526, 637)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce004"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.9241, 0.8935)
+texture = SubResource("Town_Spruce")
+offset = Vector2(0, -296.5704)
+modulate = Color(0.66, 0.795, 0.72, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce004"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -10.6804)
+scale = Vector2(7.6116, 1.9305)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Spruce004"]
+position = Vector2(0, -16.6881)
+shape = SubResource("Town_Spruce004")
+metadata/_edit_lock_ = true
+
+[node name="Birch002" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(924, 612)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Birch002"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.818, 0.9207)
+texture = SubResource("Town_Birch")
+offset = Vector2(0, -289.4659)
+modulate = Color(0.66, 0.795, 0.72, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Birch002"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -11.0132)
+scale = Vector2(7.8487, 1.9906)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Birch002"]
+position = Vector2(0, -17.2081)
+shape = SubResource("Town_Birch002")
+metadata/_edit_lock_ = true
+
+[node name="Spruce005" type="StaticBody2D" parent="YSortObjects/Scenery/Canopy"]
+position = Vector2(1300, 448)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce005"]
+metadata/canopy = true
+texture_filter = 1
+scale = Vector2(0.8613, 0.8339)
+texture = SubResource("Town_Spruce")
+offset = Vector2(0, -295.6093)
+modulate = Color(0.66, 0.795, 0.72, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Canopy/Spruce005"]
+modulate = Color(0.045, 0.054, 0.037, 0.78)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -9.9542)
+scale = Vector2(7.0941, 1.7992)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Footprint" type="CollisionShape2D" parent="YSortObjects/Scenery/Canopy/Spruce005"]
+position = Vector2(0, -15.5535)
+shape = SubResource("Town_Spruce005")
+metadata/_edit_lock_ = true
+
+[node name="Bramble001" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-1119, -149)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble001"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.32373, 0.32319)
+texture = SubResource("Town_Bramble")
+offset = Vector2(0, -100.1)
+modulate = Color(0.82, 0.89, 0.79, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble001"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.91096, 0.73827)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds001" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-851, -296)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds001"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.20133, 0.20031)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds001"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(1.81018, 0.4591)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds002" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-487, -269)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds002"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.15306, 0.15367)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds002"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(1.37651, 0.34914)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds003" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-108, -355)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds003"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.2254, 0.2238)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds003"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(2.0269, 0.5141)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bluebells001" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-707, -229)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells001"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.26231, 0.26121)
+texture = SubResource("Town_Bluebells")
+offset = Vector2(0, -99.19)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells001"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.36436, 0.59967)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds004" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(531, -331)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds004"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.17537, 0.1743)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds004"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(1.57684, 0.39994)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bramble002" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(565, -369)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble002"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.275, 0.273)
+texture = SubResource("Town_Bramble")
+offset = Vector2(0, -100.1)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble002"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.47238, 0.62708)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bluebells002" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(1144, -284)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells002"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.30573, 0.30546)
+texture = SubResource("Town_Bluebells")
+offset = Vector2(0, -99.19)
+modulate = Color(0.82, 0.89, 0.79, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells002"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.75571, 0.69894)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Hedge001" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(1250, -378)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge001"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.37081, 0.37025)
+texture = SubResource("Town_Hedge")
+offset = Vector2(0, -96.005)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge001"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(3.34219, 0.84763)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Hedge002" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-1022, 376)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge002"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.34523, 0.34382)
+texture = SubResource("Town_Hedge")
+offset = Vector2(0, -96.005)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge002"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(3.1115, 0.78913)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds006" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-946, 341)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds006"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.26762, 0.2677)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds006"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(2.40638, 0.61034)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bramble003" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-462, 260)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble003"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.21497, 0.21505)
+texture = SubResource("Town_Bramble")
+offset = Vector2(0, -100.1)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble003"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(1.93282, 0.4902)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bluebells003" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(-405, 312)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells003"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.25748, 0.25763)
+texture = SubResource("Town_Bluebells")
+offset = Vector2(0, -99.19)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells003"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.32097, 0.58867)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Hedge003" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(238, 432)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge003"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.3458, 0.34595)
+texture = SubResource("Town_Hedge")
+offset = Vector2(0, -96.005)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge003"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(3.11666, 0.79044)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bluebells004" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(322, 353)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells004"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.31959, 0.31813)
+texture = SubResource("Town_Bluebells")
+offset = Vector2(0, -99.19)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bluebells004"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.88051, 0.73058)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds008" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(773, 365)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds008"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.25285, 0.25308)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds008"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(2.27379, 0.57667)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Bramble004" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(1061, 188)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble004"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.26244, 0.26179)
+texture = SubResource("Town_Bramble")
+offset = Vector2(0, -100.1)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Bramble004"]
+modulate = Color(0.045, 0.054, 0.037, 0.44)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, -3)
+scale = Vector2(2.3598, 0.59846)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Hedge004" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(1334, 84)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge004"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.3458, 0.34595)
+texture = SubResource("Town_Hedge")
+offset = Vector2(0, -96.005)
+modulate = Color(0.82, 0.89, 0.79, 1)
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Hedge004"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(3.11666, 0.79044)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Reeds009" type="Node2D" parent="YSortObjects/Scenery/Wayside"]
+position = Vector2(1265, -89)
+metadata/_edit_group_ = true
+
+[node name="Art" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds009"]
+material = SubResource("GrassGrain")
+texture_filter = 1
+scale = Vector2(0.24443, 0.2453)
+texture = SubResource("Town_Reeds")
+offset = Vector2(0, -126.035)
+modulate = Color(0.82, 0.89, 0.79, 1)
+
+[node name="Shadow" type="Sprite2D" parent="YSortObjects/Scenery/Wayside/Reeds009"]
+modulate = Color(0.045, 0.054, 0.037, 0.58)
+z_index = -16
+z_as_relative = false
+position = Vector2(0, 0)
+scale = Vector2(2.19746, 0.55735)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="YSortObjects" unique_id=352288860 instance=ExtResource("4_player")]
+position = Vector2(-1180, 12)
+scale = Vector2(1.19, 1.19)
+speed = 320.0
+
+[node name="AnimatedSprite2D" parent="YSortObjects/Player" index="0" unique_id=1835055035]
+scale = Vector2(2, 2)
+animation = &"idle_right"
+
+[node name="Camera2D" parent="YSortObjects/Player" index="2" unique_id=1423188168]
+position = Vector2(-8, -24)
+zoom = Vector2(1.04, 1.04)
+limit_left = -1408
+limit_top = -768
+limit_right = 1408
+limit_bottom = 768
+position_smoothing_enabled = false
+
+[node name="BrokenSign" type="StaticBody2D" parent="YSortObjects" unique_id=445513782]
+position = Vector2(-975, -141)
+metadata/_edit_group_ = true
+
+[node name="BaseShadow" type="Sprite2D" parent="YSortObjects/BrokenSign" unique_id=450655797]
+modulate = Color(0.04, 0.06, 0.03, 0.8)
+z_index = -16
+z_as_relative = false
+position = Vector2(-2, -5)
+scale = Vector2(1.21, 0.487)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortObjects/BrokenSign" unique_id=2127323027]
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/reveal_radius = 19.0
+metadata/reveal_strength = 0.82
+texture_filter = 1
+position = Vector2(24, 0)
+scale = Vector2(0.246, 0.246)
+texture = SubResource("Town_Marker")
+offset = Vector2(0, -289.814)
+self_modulate = Color(0.87, 0.92, 0.79, 1)
+
+[node name="BoardEdge" type="Line2D" parent="YSortObjects/BrokenSign/Sprite2D"]
+visible = false
+show_behind_parent = true
+use_parent_material = true
+closed = true
+width = 13.4
+points = PackedVector2Array(-78, -455.81, -49, -462.81, -4, -470.81, 75, -484.81, 139, -492.81, 166, -498.81, 184, -490.81, 212, -478.81, 213, -474.81, 189, -466.81, 187, -452.81, 181, -446.81, 202, -438.81, 195, -431.81, 170, -426.81, 185, -425.81, 196, -421.81, 221, -421.81, 231, -415.81, 226, -409.81, 207, -402.81, 182, -388.81, 168, -361.81, 86, -356.81, -7, -335.81, -83, -326.81, -100, -325.81, -100, -344.81, -91, -384.81, -84, -429.81)
+metadata/focus_outline = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortObjects/BrokenSign" unique_id=792300906]
+position = Vector2(0, -10.56)
+shape = SubResource("RectangleShape2D_sign_base")
+
+[node name="Interactable" type="Area2D" parent="YSortObjects/BrokenSign" unique_id=14821510]
+position = Vector2(24, -5.76)
+collision_mask = 0
+script = ExtResource("12_interactable")
+interaction_id = &"nameless_forest_broken_sign"
+interaction_action = &"inspect"
+highlight_target_path = NodePath("../Sprite2D/BoardEdge")
+highlight_color = Color(0.96, 0.81, 0.51, 0.85)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortObjects/BrokenSign/Interactable" unique_id=1970587869]
+shape = SubResource("SignReach")
+
+[node name="Interactables" type="Node2D" parent="." unique_id=631522735]
+
+[node name="CampRemnantsInteractable" type="Area2D" parent="Interactables" unique_id=795972835]
+position = Vector2(-338, -179)
+collision_mask = 0
+script = ExtResource("12_interactable")
+interaction_id = &"nameless_forest_camp_remnants"
+interaction_action = &"inspect"
+highlight_target_path = NodePath("../../FixedDecorations/CampRemnants")
+highlight_color = Color(0.95, 0.81, 0.54, 0.94)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/CampRemnantsInteractable" unique_id=191013869]
+shape = SubResource("CircleShape2D_interaction_large")
+
+[node name="BellShardInteractable" type="Area2D" parent="Interactables" unique_id=206556770]
+position = Vector2(733, -294)
+collision_mask = 0
+script = ExtResource("bell_pickup")
+interaction_id = &"luca_bell_shard"
+interaction_action = &"pick_up"
+highlight_color = Color(0.98, 0.82, 0.49, 0.82)
+highlight_outline_size = 11.0
+highlight_target_path = NodePath("../../FixedDecorations/BellShard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BellShardInteractable" unique_id=941590258]
+shape = SubResource("CircleShape2D_interaction_item")
+
+[node name="MemoryShardInteractable" type="Area2D" parent="Interactables" unique_id=183854250]
+position = Vector2(1030, -220)
+collision_mask = 0
+script = ExtResource("12_interactable")
+interaction_id = &"first_memory_shard"
+interaction_action = &"inspect"
+story_event_on_dialogue_finished = false
+delegate_interaction_to_signal = true
+highlight_enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MemoryShardInteractable" unique_id=278148072]
+shape = SubResource("CircleShape2D_interaction_item")
+
+[node name="CollisionObjects" type="Node2D" parent="." unique_id=140572034]
+
+[node name="MapBoundaries" type="Node2D" parent="CollisionObjects" unique_id=836531234]
+
+[node name="LeftBoundary" type="StaticBody2D" parent="CollisionObjects/MapBoundaries" unique_id=552213163]
+position = Vector2(-1424, 0)
+
+[node name="CollisionShape2DTop" type="CollisionShape2D" parent="CollisionObjects/MapBoundaries/LeftBoundary" unique_id=2048044714]
+position = Vector2(0, -520)
+shape = SubResource("RectangleShape2D_map_vertical_exit_segment")
+
+[node name="CollisionShape2DBottom" type="CollisionShape2D" parent="CollisionObjects/MapBoundaries/LeftBoundary" unique_id=1706226342]
+position = Vector2(0, 520)
+shape = SubResource("RectangleShape2D_map_vertical_exit_segment")
+
+[node name="RightBoundary" type="StaticBody2D" parent="CollisionObjects/MapBoundaries" unique_id=1889227335]
+position = Vector2(1424, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObjects/MapBoundaries/RightBoundary" unique_id=113349932]
+shape = SubResource("RectangleShape2D_map_vertical")
+
+[node name="TopBoundary" type="StaticBody2D" parent="CollisionObjects/MapBoundaries" unique_id=835573376]
+position = Vector2(0, -459)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObjects/MapBoundaries/TopBoundary" unique_id=790029936]
+shape = SubResource("RectangleShape2D_map_horizontal")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="CollisionObjects/MapBoundaries" unique_id=523657494]
+position = Vector2(0, 485)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObjects/MapBoundaries/BottomBoundary" unique_id=36551840]
+shape = SubResource("RectangleShape2D_map_horizontal")
+
+[node name="DeepForestBlocker" type="StaticBody2D" parent="CollisionObjects" unique_id=142723915]
+position = Vector2(140, -632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObjects/DeepForestBlocker" unique_id=1587076944]
+shape = SubResource("RectangleShape2D_deep_forest_blocker")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=407196773]
+
+[node name="Start" type="Marker2D" parent="SpawnPoints" unique_id=711695475]
+position = Vector2(-1180, 12)
+
+[node name="FromGrayBookTown" type="Marker2D" parent="SpawnPoints" unique_id=212817953]
+position = Vector2(-1180, 12)
+
+[node name="Transitions" type="Node2D" parent="." unique_id=259394075]
+
+[node name="ToGrayBookTown" type="Area2D" parent="Transitions" unique_id=1315183299]
+position = Vector2(-1438, 12)
+script = ExtResource("11_transition_area")
+target_scene_path = "res://scenes/GrayBookTown.tscn"
+target_spawn_point = &"FromNamelessForestShallow"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transitions/ToGrayBookTown" unique_id=672103762]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_transition_town_exit")
+
+[node name="Landscape" type="Node2D" parent="."]
+z_index = -17
+script = ExtResource("props")
+
+[node name="GroundShading" type="Node2D" parent="Landscape" unique_id=1490064156]
+
+[node name="Shade001" type="Sprite2D" parent="Landscape/GroundShading" unique_id=1675598609]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-1370, 418.8809)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade002" type="Sprite2D" parent="Landscape/GroundShading" unique_id=1147055359]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-1132, 354.26855)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade003" type="Sprite2D" parent="Landscape/GroundShading" unique_id=801247526]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-894, 421.371)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade004" type="Sprite2D" parent="Landscape/GroundShading" unique_id=203825180]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-656, 365.78046)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade005" type="Sprite2D" parent="Landscape/GroundShading" unique_id=1895794639]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-418, 393.75165)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade006" type="Sprite2D" parent="Landscape/GroundShading" unique_id=187385366]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(-180, 441.26492)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade007" type="Sprite2D" parent="Landscape/GroundShading" unique_id=62434752]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(58, 441.5341)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade008" type="Sprite2D" parent="Landscape/GroundShading" unique_id=163227811]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(296, 356.60867)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade009" type="Sprite2D" parent="Landscape/GroundShading" unique_id=2024558473]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(534, 426.5408)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade010" type="Sprite2D" parent="Landscape/GroundShading" unique_id=2088362388]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(772, 416.22717)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade011" type="Sprite2D" parent="Landscape/GroundShading" unique_id=840221388]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(1010, 399.35297)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Shade012" type="Sprite2D" parent="Landscape/GroundShading" unique_id=1911697166]
+modulate = Color(0.025, 0.105, 0.102, 0.52)
+z_index = 1
+position = Vector2(1248, 393.7847)
+scale = Vector2(9.0625, 4.78125)
+texture = SubResource("GradientTexture2D_lirh0")
+metadata/_edit_lock_ = true
+
+[node name="Halo001" type="Sprite2D" parent="Landscape"]
+position = Vector2(-419, -219)
+scale = Vector2(11.0938, 5.0313)
+texture = SubResource("GradientTexture2D_lirh0")
+modulate = Color(0.084, 0.076, 0.045, 0.57)
+metadata/_edit_lock_ = true
+
+[node name="Halo002" type="Sprite2D" parent="Landscape"]
+position = Vector2(736, -284)
+scale = Vector2(3.5938, 1.5469)
+texture = SubResource("GradientTexture2D_lirh0")
+modulate = Color(0.92, 0.77, 0.38, 0.29)
+metadata/_edit_lock_ = true
+
+[node name="Halo003" type="Sprite2D" parent="Landscape"]
+position = Vector2(-963, -147)
+scale = Vector2(4.0938, 1.3594)
+texture = SubResource("GradientTexture2D_lirh0")
+modulate = Color(0.068, 0.085, 0.04, 0.7)
+metadata/_edit_lock_ = true
+
+[node name="Atmosphere" type="CanvasLayer" parent="."]
+script = ExtResource("air")
+
+[editable path="YSortObjects/Player"]
+
+[node name="Footpath" type="Polygon2D" parent="Landscape" groups=["footing"]]
+color = Color(0.87, 0.72, 0.39, 0)
+polygon = PackedVector2Array(-1550,105,-830,62,-510,31,-308,37,6,-59,242,-64,510,-147,915,-227,1415,-251,1415,-137,922,-120,524,-40,246,40,53,38,-270,148,-480,118,-865,166,-1550,226)
+metadata/surface = &"soil"
+metadata/priority = 4
+
+[node name="Windfall" type="Node2D" parent="."]
+z_index = -12
+
+[node name="Trailhead" type="Polygon2D" parent="Windfall" groups=["footing"]]
+material = SubResource("Windfall")
+position = Vector2(-680, 163)
+scale = Vector2(0.61, 0.53)
+polygon = PackedVector2Array(-312,-100,312,-100,312,100,-312,100)
+metadata/surface = &"leaves"
+metadata/priority = 1
+metadata/footprint = &"drift"
+
+[node name="Camp" type="Polygon2D" parent="Windfall" groups=["footing"]]
+material = SubResource("Windfall")
+position = Vector2(-360, -9)
+scale = Vector2(0.5, 0.7)
+polygon = PackedVector2Array(-312,-100,312,-100,312,100,-312,100)
+metadata/surface = &"leaves"
+metadata/priority = 1
+metadata/footprint = &"drift"
+
+[node name="Bend" type="Polygon2D" parent="Windfall" groups=["footing"]]
+material = SubResource("Windfall")
+position = Vector2(251, 58)
+scale = Vector2(0.78, 0.48)
+polygon = PackedVector2Array(-312,-100,312,-100,312,100,-312,100)
+metadata/surface = &"leaves"
+metadata/priority = 1
+metadata/footprint = &"drift"
+
+[node name="East" type="Polygon2D" parent="Windfall" groups=["footing"]]
+material = SubResource("Windfall")
+position = Vector2(698, -191)
+scale = Vector2(0.83, 0.61)
+polygon = PackedVector2Array(-312,-100,312,-100,312,100,-312,100)
+metadata/surface = &"leaves"
+metadata/priority = 1
+metadata/footprint = &"drift"

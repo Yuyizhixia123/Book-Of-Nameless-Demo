@@ -1,0 +1,276 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/inventory_ui.gd" id="1_inventory_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_inventory_panel"]
+bg_color = Color(0.035, 0.077, 0.09, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.69, 0.54, 0.32, 0.88)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_close_normal"]
+bg_color = Color(0.08, 0.16, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.69, 0.54, 0.32, 0.88)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_close_hover"]
+bg_color = Color(0.12, 0.24, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.76, 0.47, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_detail_panel"]
+bg_color = Color(0.069, 0.129, 0.14, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.38, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_close_focus"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_inventory_ui")
+
+[node name="Hud" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HudBottom" type="CenterContainer" parent="Hud"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -126.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HudItemBarPanel" type="PanelContainer" parent="Hud/HudBottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_detail_panel")
+
+[node name="HudItemBarMargin" type="MarginContainer" parent="Hud/HudBottom/HudItemBarPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HudItemBarGrid" type="GridContainer" parent="Hud/HudBottom/HudItemBarPanel/HudItemBarMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 8
+
+[node name="Interface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dimmer" type="ColorRect" parent="Interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="Interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryPanel" type="PanelContainer" parent="Interface/Center"]
+custom_minimum_size = Vector2(1280, 635)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_inventory_panel")
+
+[node name="OuterMargin" type="MarginContainer" parent="Interface/Center/InventoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 30
+
+[node name="Content" type="VBoxContainer" parent="Interface/Center/InventoryPanel/OuterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 30
+text = "行  囊"
+
+[node name="HeaderSpacer" type="Control" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Hint" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.73, 0.7, 1)
+theme_override_font_sizes/font_size = 20
+text = "方向键选择     回车移动     鼠标长按拖动     B / Esc 收起     "
+
+[node name="CloseButton" type="Button" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+focus_mode = 1
+mouse_default_cursor_shape = 2
+tooltip_text = "关闭"
+theme_override_colors/font_color = Color(0.89, 0.831, 0.718, 1)
+theme_override_colors/font_hover_color = Color(0.949, 0.878, 0.69, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBox_close_normal")
+theme_override_styles/hover = SubResource("StyleBox_close_hover")
+theme_override_styles/pressed = SubResource("StyleBox_close_hover")
+theme_override_styles/focus = SubResource("StyleBox_close_focus")
+text = "×"
+
+[node name="HeaderLine" type="ColorRect" parent="Interface/Center/InventoryPanel/OuterMargin/Content"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.69, 0.54, 0.32, 0.88)
+
+[node name="Body" type="HBoxContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 26
+
+[node name="SlotsColumn" type="VBoxContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ItemBarLabel" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.76, 0.47, 1)
+theme_override_font_sizes/font_size = 20
+text = "随身"
+
+[node name="ItemBarGrid" type="GridContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 8
+
+[node name="ItemBagDivider" type="ColorRect" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.3, 0.38, 0.34, 1)
+
+[node name="BagLabel" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.76, 0.47, 1)
+theme_override_font_sizes/font_size = 20
+text = "背包"
+
+[node name="BagGrid" type="GridContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 8
+
+[node name="SlotsSpacer" type="Control" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/SlotsColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Divider" type="ColorRect" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.3, 0.38, 0.34, 1)
+
+[node name="Details" type="PanelContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body"]
+custom_minimum_size = Vector2(325, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_detail_panel")
+
+[node name="DetailsMargin" type="MarginContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/Details"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="DetailsContent" type="VBoxContainer" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/Details/DetailsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ItemName" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/Details/DetailsMargin/DetailsContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.76, 0.47, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="ItemMeta" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/Details/DetailsMargin/DetailsContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.831, 0.718, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="ItemDescription" type="Label" parent="Interface/Center/InventoryPanel/OuterMargin/Content/Body/Details/DetailsMargin/DetailsContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.831, 0.718, 1)
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3

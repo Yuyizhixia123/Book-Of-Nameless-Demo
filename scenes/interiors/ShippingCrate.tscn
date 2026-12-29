@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="ShippingCrate" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-23, -24, 23, -24, 23, 0, -23, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-28, -4, -23, -19.2, 23, -21.6, 28, -3, 20, 3, -22, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-22, -13.68, 22, -13.68, 22, 0, -22, 0)
+
+[node name="Timber" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-21.87, -52.26, 21.87, -52.26, 24.3, -40.56, 17.01, 0, -25.11, 0, -25.92, -35.88)
+uv = PackedVector2Array(877, 343, 931, 343, 934, 358, 925, 410, 873, 410, 872, 364)
+
+[node name="Cargo" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-17, -31, -10.4, -32, -6, -31, -6, -28.333, -6.5, -23, -18, -22)
+uv = PackedVector2Array(507, 284, 536, 283, 540, 287, 556, 294, 565, 326, 503, 327)
+modulate = Color(0.96,0.91,0.82,1)
+
+[node name="CargoTack" type="Sprite2D" parent="."]
+position = Vector2(-13, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.23529411764705882, 0.2222222222222222)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(399, 87, 17, 18)
+region_filter_clip_enabled = true
+
+[node name="Trace" type="Line2D" parent="."]
+points = PackedVector2Array(-15, -28, -12, -27, -13, -25, -10, -26)
+width = 0.87
+default_color = Color(0.463, 0.278, 0.149, 1)

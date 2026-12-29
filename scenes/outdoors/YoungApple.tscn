@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trees.png" id="fruit"]
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+
+[node name="YoungApple" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Footprint" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-14, -25, 28, -25, 28, 0, -14, 0)
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(133, -7, 123, 9, 93, 23, 49, 33, -3, 36, -55, 33, -99, 23, -129, 9, -139, -7, -129, -23, -99, -37, -55, -47, -3, -50, 49, -47, 93, -37, 123, -23, -3, -7)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0.92)
+z_index = -16
+z_as_relative = false
+
+[node name="Root" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(54, -5, 50, 0, 37, 5, 18, 8, -4, 9, -26, 8, -45, 5, -58, 0, -62, -5, -58, -10, -45, -15, -26, -18, -4, -19, 18, -18, 37, -15, 50, -10, -4, -5)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0.78)
+z_index = -16
+z_as_relative = false
+
+[node name="PostFoot" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(40, -4, 39, -1, 35, 1, 29, 2, 22, 3, 15, 2, 9, 1, 5, -1, 4, -4, 5, -7, 9, -9, 15, -10, 22, -11, 29, -10, 35, -9, 39, -7, 22, -4)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0, 0.027, 0.036, 0.02, 0.71)
+z_index = -16
+z_as_relative = false
+
+[node name="Stem" type="Polygon2D" parent="."]
+position = Vector2(-3, 0)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(-20.634, -107.97, -6.878, -104.92, -3.62, -119.56, 7.24, -109.19, 4.344, -92.72, 18.462, -105.53, 20.634, -96.38, 11.584, -81.74, 13.032, -37.21, 29.684, -4.27, -36.562, 6.71, -34.752, -17.08, -10.136, -37.21, -10.136, -62.83)
+uv = PackedVector2Array(524, 1008, 562, 1013, 571, 989, 601, 1006, 593, 1033, 632, 1012, 638, 1027, 613, 1051, 617, 1124, 663, 1178, 480, 1196, 485, 1157, 553, 1124, 553, 1082)
+self_modulate = Color(0.71, 0.76, 0.72, 1)
+
+[node name="Stake" type="Node2D" parent="."]
+position = Vector2(22, -5)
+
+[node name="Edge" type="Polygon2D" parent="Stake"]
+color = Color(0.141, 0.11, 0.078, 1)
+polygon = PackedVector2Array(-7, -89, -3, -92, 5, -92, 7, -89, 7, -1, -6, 1)
+
+[node name="Pole" type="Polygon2D" parent="Stake"]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-5, -89, 5, -89, 5, -2, -5, -2)
+uv = PackedVector2Array(683, 829, 703, 829, 703, 916, 683, 916)
+self_modulate = Color(0.68, 0.69, 0.71, 1)
+
+[node name="Cut" type="Polygon2D" parent="Stake"]
+color = Color(0.635, 0.545, 0.384, 1)
+polygon = PackedVector2Array(-5, -88, -2, -91, 4, -90, 4, -88, -4, -86)
+
+[node name="WrapEdge" type="Polygon2D" parent="Stake"]
+color = Color(0.129, 0.102, 0.063, 1)
+polygon = PackedVector2Array(-34, -71, -9, -68, 7, -68, 7, -58, -30, -61, -34, -63)
+
+[node name="Band" type="Polygon2D" parent="Stake"]
+color = Color(0.518, 0.463, 0.337, 1)
+polygon = PackedVector2Array(-32, -69, -24, -68, -12, -65, 5, -66, 6, -61, -11, -62, -26, -64, -32, -65)
+
+[node name="Tie" type="Polygon2D" parent="Stake"]
+color = Color(0.275, 0.286, 0.212, 1)
+polygon = PackedVector2Array(-14, -70, -9, -70, -10, -57, -15, -59)
+
+[node name="Hem" type="Polygon2D" parent="Stake"]
+color = Color(0.682, 0.592, 0.384, 1)
+polygon = PackedVector2Array(-13, -69, -11, -69, -12, -59, -14, -60)
+
+[node name="Art" type="Sprite2D" parent="."]
+position = Vector2(-5, -89)
+texture_filter = 1
+scale = Vector2(0.458, 0.416)
+texture = ExtResource("fruit")
+region_enabled = true
+region_rect = Rect2(0, 665, 418, 400)
+region_filter_clip_enabled = true
+offset = Vector2(0,-200)
+modulate = Color(0.81,0.94,0.76,1)
+metadata/canopy = true
+metadata/upper_body_only = true
+metadata/reveal_radius = 20.0
+metadata/reveal_strength = 0.85
+
+[node name="RevealArea" type="Polygon2D" parent="Art"]
+position = Vector2(0, 0)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-98, -350, -53, -389, 24, -395, 100, -350, 163, -278, 204, -139, 179, -71, 92, -54, 29, -20, -43, -36, -174, -65, -193, -93, -159, -234)
+
+[node name="Graft" type="Polygon2D" parent="Art"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(-31.62, -49.92, -9.3, -40.32, 7.44, -55.68, 38.13, -51.84, 15.81, -15.36, 14.88, 6.72, -1.86, 20.16, -14.88, 9.6, -16.74, -20.16)
+uv = PackedVector2Array(546, 1034, 570, 1044, 588, 1028, 621, 1032, 597, 1070, 596, 1093, 578, 1107, 564, 1096, 562, 1065)
+use_parent_material = true
+
+[node name="South" type="Polygon2D" parent="Art"]
+position = Vector2(125, -61)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(-63.9, -3.9, -41.18, -19.5, -25.56, -19.5, -29.82, -35.1, -15.62, -27.3, -5.68, -32.5, 2.84, -27.3, 17.04, -31.2, 25.56, -23.4, 42.6, -33.8, 66.74, -27.3, 45.44, -15.6, 44.02, -3.9, 49.7, 7.8, 39.76, 23.4, 29.82, 10.4, 12.78, 33.8, 0, 27.3, -11.36, 16.9, -41.18, 27.3, -34.08, 2.6)
+uv = PackedVector2Array(118, 710, 134, 698, 145, 698, 142, 686, 152, 692, 159, 688, 165, 692, 175, 689, 181, 695, 193, 687, 210, 692, 195, 701, 194, 710, 198, 719, 191, 731, 184, 721, 172, 739, 163, 734, 155, 726, 134, 734, 139, 715)
+self_modulate = Color(0.827, 0.88, 0.88, 1)
+use_parent_material = true
+
+[node name="West" type="Polygon2D" parent="Art"]
+position = Vector2(-96, -171)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(50.4, -3, 32.48, -15, 20.16, -15, 23.52, -27, 12.32, -21, 4.48, -25, -2.24, -21, -13.44, -24, -20.16, -18, -33.6, -26, -52.64, -21, -35.84, -12, -34.72, -3, -39.2, 6, -31.36, 18, -23.52, 8, -10.08, 26, 0, 21, 8.96, 13, 32.48, 21, 26.88, 2)
+uv = PackedVector2Array(118, 710, 134, 698, 145, 698, 142, 686, 152, 692, 159, 688, 165, 692, 175, 689, 181, 695, 193, 687, 210, 692, 195, 701, 194, 710, 198, 719, 191, 731, 184, 721, 172, 739, 163, 734, 155, 726, 134, 734, 139, 715)
+self_modulate = Color(0.912, 0.97, 0.97, 1)
+use_parent_material = true
+
+[node name="Low" type="Polygon2D" parent="Art"]
+position = Vector2(-142, -84)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(-45, -3.54, -29, -17.7, -18, -17.7, -21, -31.86, -11, -24.78, -4, -29.5, 2, -24.78, 12, -28.32, 18, -21.24, 30, -30.68, 47, -24.78, 32, -14.16, 31, -3.54, 35, 7.08, 28, 21.24, 21, 9.44, 9, 30.68, 0, 24.78, -8, 15.34, -29, 24.78, -24, 2.36)
+uv = PackedVector2Array(118, 710, 134, 698, 145, 698, 142, 686, 152, 692, 159, 688, 165, 692, 175, 689, 181, 695, 193, 687, 210, 692, 195, 701, 194, 710, 198, 719, 191, 731, 184, 721, 172, 739, 163, 734, 155, 726, 134, 734, 139, 715)
+self_modulate = Color(0.79, 0.84, 0.84, 1)
+use_parent_material = true
+
+[node name="East" type="Polygon2D" parent="Art"]
+position = Vector2(130, -246)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(-54.45, -3.57, -35.09, -17.85, -21.78, -17.85, -25.41, -32.13, -13.31, -24.99, -4.84, -29.75, 2.42, -24.99, 14.52, -28.56, 21.78, -21.42, 36.3, -30.94, 56.87, -24.99, 38.72, -14.28, 37.51, -3.57, 42.35, 7.14, 33.88, 21.42, 25.41, 9.52, 10.89, 30.94, 0, 24.99, -9.68, 15.47, -35.09, 24.99, -29.04, 2.38)
+uv = PackedVector2Array(118, 710, 134, 698, 145, 698, 142, 686, 152, 692, 159, 688, 165, 692, 175, 689, 181, 695, 193, 687, 210, 692, 195, 701, 194, 710, 198, 719, 191, 731, 184, 721, 172, 739, 163, 734, 155, 726, 134, 734, 139, 715)
+self_modulate = Color(0.987, 1.05, 1.05, 1)
+use_parent_material = true
+
+[node name="North" type="Polygon2D" parent="Art"]
+position = Vector2(23, -324)
+texture_filter = 1
+texture = ExtResource("fruit")
+polygon = PackedVector2Array(43.65, -3.18, 28.13, -15.9, 17.46, -15.9, 20.37, -28.62, 10.67, -22.26, 3.88, -26.5, -1.94, -22.26, -11.64, -25.44, -17.46, -19.08, -29.1, -27.56, -45.59, -22.26, -31.04, -12.72, -30.07, -3.18, -33.95, 6.36, -27.16, 19.08, -20.37, 8.48, -8.73, 27.56, 0, 22.26, 7.76, 13.78, 28.13, 22.26, 23.28, 2.12)
+uv = PackedVector2Array(118, 710, 134, 698, 145, 698, 142, 686, 152, 692, 159, 688, 165, 692, 175, 689, 181, 695, 193, 687, 210, 692, 195, 701, 194, 710, 198, 719, 191, 731, 184, 721, 172, 739, 163, 734, 155, 726, 134, 734, 139, 715)
+self_modulate = Color(1.015, 1.08, 1.08, 1)
+use_parent_material = true

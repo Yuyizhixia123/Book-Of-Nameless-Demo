@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://chui6ffgprrqf"]
+
+[ext_resource type="SpriteFrames" path="res://assets/npcs/green/green_sprite_frames.tres" id="1_green_sprite_frames"]
+[ext_resource type="Script" path="res://scripts/npc_patrol.gd" id="2_npc_patrol"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_interactable"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_green_body"]
+size = Vector2(22, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_green_interaction"]
+radius = 44.0
+
+[node name="Green" type="CharacterBody2D" unique_id=1479912247]
+script = ExtResource("2_npc_patrol")
+use_random_wander = true
+wander_radius = 170.0
+min_walk_distance = 40.0
+max_walk_distance = 120.0
+min_idle_time = 1.5
+max_idle_time = 3.8
+min_walk_time = 0.45
+max_walk_time = 1.35
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=339358498]
+texture_filter = 1
+scale = Vector2(2, 2)
+offset = Vector2(0, -23)
+sprite_frames = ExtResource("1_green_sprite_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1926383548]
+shape = SubResource("RectangleShape2D_green_body")
+
+[node name="Interactable" type="Area2D" parent="."]
+collision_mask = 0
+script = ExtResource("3_interactable")
+interaction_id = &"green"
+interaction_action = &"talk"
+highlight_color = Color(0.949, 0.8, 0.514, 0.71)
+highlight_outline_size = 1.0
+dialogue_speaker = "格林"
+dialogue_lines = PackedStringArray("格林：沿主街找挂钟面的石楼。柜台后头就是诺温。")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_green_interaction")

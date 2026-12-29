@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="DyedLengths" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-56, -31, 56, -31, 56, 0, -56, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-61, -4, -56, -24.8, 56, -27.9, 61, -3, 53, 3, -55, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-55, -17.67, 55, -17.67, 55, 0, -55, 0)
+
+[node name="ClothDark" type="Sprite2D" parent="."]
+position = Vector2(-54, -115)
+texture_filter = 1
+centered = false
+scale = Vector2(5.142857142857143, 3.892857142857143)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(535, 353, 21, 28)
+region_filter_clip_enabled = true
+modulate = Color(0.68,0.61,0.5,1)
+
+[node name="ClothUpright0" type="Sprite2D" parent="."]
+position = Vector2(-57, -115)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.4185185185185185)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 270)
+region_filter_clip_enabled = true
+
+[node name="ClothUpright1" type="Sprite2D" parent="."]
+position = Vector2(51, -115)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2222222222222222, 0.4185185185185185)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 270)
+region_filter_clip_enabled = true
+
+[node name="ClothPlank0" type="Sprite2D" parent="."]
+position = Vector2(-56, -117)
+texture_filter = 1
+centered = false
+scale = Vector2(0.45714285714285713, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="ClothPlank1" type="Sprite2D" parent="."]
+position = Vector2(-56, -81)
+texture_filter = 1
+centered = false
+scale = Vector2(0.45714285714285713, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="ClothPlank2" type="Sprite2D" parent="."]
+position = Vector2(-56, -44)
+texture_filter = 1
+centered = false
+scale = Vector2(0.45714285714285713, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="ClothPlank3" type="Sprite2D" parent="."]
+position = Vector2(-56, -8)
+texture_filter = 1
+centered = false
+scale = Vector2(0.45714285714285713, 0.2857142857142857)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="ClothCrown" type="Sprite2D" parent="."]
+position = Vector2(-60, -122)
+texture_filter = 1
+centered = false
+scale = Vector2(0.41237113402061853, 0.3)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(368, 29, 291, 30)
+region_filter_clip_enabled = true
+
+[node name="Fold0" type="Sprite2D" parent="."]
+position = Vector2(-51, -110)
+texture_filter = 1
+centered = false
+scale = Vector2(0.723404255319149, 0.7567567567567568)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1473, 548, 141, 37)
+region_filter_clip_enabled = true
+
+[node name="Fold1" type="Sprite2D" parent="."]
+position = Vector2(-51, -74)
+texture_filter = 1
+centered = false
+scale = Vector2(0.723404255319149, 0.7777777777777778)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1473, 594, 141, 36)
+region_filter_clip_enabled = true
+
+[node name="Fold2" type="Sprite2D" parent="."]
+position = Vector2(-51, -38)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7338129496402878, 0.9032258064516129)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(1472, 597, 139, 31)
+region_filter_clip_enabled = true
+modulate = Color(0.78,0.8,0.59,1)
+flip_h = true

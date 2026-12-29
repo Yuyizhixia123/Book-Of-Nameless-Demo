@@ -1,0 +1,533 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="WatchBunks" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-59, -79, 59, -79, 59, 0, -59, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+color = Color(0.043, 0.018, 0.009, 0.33)
+polygon = PackedVector2Array(-65, -9, -59, -70, 54, -74, 66, -10, 64, 3, 44, 5, -58, 4)
+z_index = -6
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+color = Color(0.065, 0.015, 0.01, 0.47)
+polygon = PackedVector2Array(-58, -58, 58, -58, 58, 1, -58, 1)
+z_index = -6
+
+[node name="Frame" type="Node2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="ShadeInside" type="Polygon2D" parent="Frame"]
+color = Color(0.057, 0.028, 0.024, 0.62)
+polygon = PackedVector2Array(-54, -108, 54, -108, 54, -10, -54, -10)
+
+[node name="BackPost0" type="Polygon2D" parent="Frame"]
+modulate = Color(0.73, 0.72, 0.76, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-58, -135, -51, -135, -51, -39, -58, -39)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="EndCap0" type="Polygon2D" parent="Frame"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-59, -138, -50, -138, -50, -128, -59, -128)
+uv = PackedVector2Array(316, 18, 362, 18, 362, 73, 316, 73)
+
+[node name="BackPost1" type="Polygon2D" parent="Frame"]
+modulate = Color(0.73, 0.72, 0.76, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(51, -135, 58, -135, 58, -39, 51, -39)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="EndCap1" type="Polygon2D" parent="Frame"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(50, -138, 59, -138, 59, -128, 50, -128)
+uv = PackedVector2Array(316, 18, 362, 18, 362, 73, 316, 73)
+
+[node name="Slat" type="Polygon2D" parent="Frame"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-56, -130, 57, -130, 57, -120, -56, -120)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="BackRail" type="Polygon2D" parent="Frame"]
+modulate = Color(0.49, 0.5, 0.53, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-56, -113, 57, -113, 57, -101, -56, -101)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="LowerRail" type="Polygon2D" parent="Frame"]
+modulate = Color(0.79, 0.79, 0.83, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-56, -69, 57, -69, 57, -59, -56, -59)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="LowerApron" type="Polygon2D" parent="Frame"]
+modulate = Color(0.49, 0.5, 0.53, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-55, -59, 55, -59, 55, -48, -55, -48)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="End0" type="Polygon2D" parent="Frame"]
+modulate = Color(0.69, 0.63, 0.57, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-58, -131, -53, -131, -53, -19, -58, -19)
+uv = PackedVector2Array(1129, 210, 1141, 210, 1141, 358, 1129, 358)
+
+[node name="End1" type="Polygon2D" parent="Frame"]
+modulate = Color(0.69, 0.63, 0.57, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(53, -131, 58, -131, 58, -19, 53, -19)
+uv = PackedVector2Array(1129, 210, 1141, 210, 1141, 358, 1129, 358)
+
+[node name="Lower" type="Node2D" parent="."]
+position = Vector2(0, -10)
+modulate = Color(0.914, 0.916, 0.93, 1)
+
+[node name="Rim" type="Polygon2D" parent="Lower"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(-57, -41, -51, -49, 47, -49, 55, -46, 56, -20, 57, -7, 53, 0, -57, 0)
+
+[node name="Cotton" type="Polygon2D" parent="Lower"]
+modulate = Color(0.88, 0.91, 0.88, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-54, -40, -49, -48, 46, -48, 53, -45, 55, -19, 52, -11, -54, -11)
+uv = PackedVector2Array(704, 240, 706, 229, 791, 230, 795, 246, 784, 260, 777, 264, 704, 260)
+
+[node name="Hem" type="Polygon2D" parent="Lower"]
+modulate = Color(0.77, 0.73, 0.69, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-54, -16, 54, -16, 54, -9, -54, -9)
+uv = PackedVector2Array(712, 259, 781, 259, 781, 267, 712, 267)
+
+[node name="PillowShadow" type="Polygon2D" parent="Lower"]
+color = Color(0.19, 0.065, 0.044, 0.53)
+polygon = PackedVector2Array(-53, -42, -36, -46, -24, -41, -29, -16, -52, -17)
+
+[node name="Pillow" type="Polygon2D" parent="Lower"]
+modulate = Color(1, 0.96, 0.94, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-52, -25, -47, -47, -44, -49, -31, -48, -25, -45, -29, -22, -32, -19, -49, -20)
+uv = PackedVector2Array(925, 304, 935, 278, 943, 276, 957, 278, 968, 282, 960, 308, 958, 315, 928, 312)
+
+[node name="TuckShadow" type="Polygon2D" parent="Lower"]
+color = Color(0.08, 0.043, 0.03, 0.51)
+polygon = PackedVector2Array(-28, -47, -26, -48, -33, -20, -33, -7, 53, -6, 54, -19, 51, -48)
+
+[node name="Sheet" type="Polygon2D" parent="Lower"]
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-25, -48, -15, -48, -17, -23, -18, -8, -31, -8, -31, -22)
+uv = PackedVector2Array(972, 282, 978, 283, 973, 321, 970, 343, 960, 343, 960, 319)
+
+[node name="Wool" type="Polygon2D" parent="Lower"]
+modulate = Color(1.08, 1.06, 0.99, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-18, -48, 43, -48, 52, -45, 55, -19, -24, -19)
+uv = PackedVector2Array(1228, 300, 1376, 287, 1392, 299, 1393, 354, 1227, 357)
+
+[node name="Drape" type="Polygon2D" parent="Lower"]
+modulate = Color(0.95, 0.96, 0.91, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-24, -20, 55, -20, 55, -5, 31, -4, 23, -5, -23, -3)
+uv = PackedVector2Array(1224, 348, 1341, 348, 1341, 408, 1303, 407, 1291, 409, 1226, 410)
+
+[node name="Selvage" type="Polygon2D" parent="Lower"]
+modulate = Color(1, 1, 0.95, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-19, -48, -13, -48, -18, -20, -18, -4, -24, -4, -24, -20)
+uv = PackedVector2Array(1221, 303, 1234, 303, 1232, 357, 1233, 400, 1220, 399, 1219, 357)
+
+[node name="TurnedEdge" type="Polygon2D" parent="Lower"]
+color = Color(0.9, 0.684, 0.43, 0.42)
+polygon = PackedVector2Array(-14, -47, -13, -46, -18, -19, -17, -4, -19, -4, -19, -19)
+
+[node name="FrontRail" type="Polygon2D" parent="Lower"]
+modulate = Color(1.09, 1.04, 1, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-57, -10, 57, -10, 57, 1, -57, 1)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="HangingHem" type="Polygon2D" parent="Lower"]
+modulate = Color(0.8, 0.82, 0.78, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-24, -12, 53, -12, 53, -5, 15, -4, -23, -4)
+uv = PackedVector2Array(1226, 370, 1336, 370, 1336, 415, 1282, 416, 1226, 415)
+
+[node name="BoardEdge" type="Polygon2D" parent="Lower"]
+modulate = Color(0.49, 0.5, 0.53, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-55, -1, 55, -1, 55, 1, -55, 1)
+uv = PackedVector2Array(353, 345, 561, 345, 561, 351, 353, 351)
+
+[node name="Upper" type="Node2D" parent="."]
+position = Vector2(0, -75)
+
+[node name="Rim" type="Polygon2D" parent="Upper"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(-57, -41, -51, -49, 47, -49, 55, -46, 56, -20, 57, -7, 53, 0, -57, 0)
+
+[node name="Cotton" type="Polygon2D" parent="Upper"]
+modulate = Color(0.89, 0.86, 0.86, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-54, -40, -49, -48, 46, -48, 53, -45, 55, -19, 52, -11, -54, -11)
+uv = PackedVector2Array(704, 240, 706, 229, 791, 230, 795, 246, 784, 260, 777, 264, 704, 260)
+
+[node name="Hem" type="Polygon2D" parent="Upper"]
+modulate = Color(0.77, 0.73, 0.69, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-54, -16, 54, -16, 54, -9, -54, -9)
+uv = PackedVector2Array(712, 259, 781, 259, 781, 267, 712, 267)
+
+[node name="PillowShadow" type="Polygon2D" parent="Upper"]
+color = Color(0.19, 0.065, 0.044, 0.53)
+polygon = PackedVector2Array(-53, -42, -36, -46, -24, -41, -29, -16, -52, -17)
+
+[node name="Pillow" type="Polygon2D" parent="Upper"]
+modulate = Color(0.96, 1, 1, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-52, -25, -47, -47, -44, -49, -31, -48, -25, -45, -29, -22, -32, -19, -49, -20)
+uv = PackedVector2Array(925, 304, 935, 278, 943, 276, 957, 278, 968, 282, 960, 308, 958, 315, 928, 312)
+
+[node name="FoldShade" type="Polygon2D" parent="Upper"]
+color = Color(0.24, 0.089, 0.044, 0.58)
+polygon = PackedVector2Array(10, -45, 48, -44, 52, -21, 9, -17, 6, -22)
+
+[node name="RolledWool" type="Polygon2D" parent="Upper"]
+modulate = Color(1.1, 1.17, 1.28, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(8, -42, 11, -46, 44, -46, 47, -43, 50, -24, 17, -21, 8, -22)
+uv = PackedVector2Array(1223, 336, 1231, 289, 1377, 288, 1391, 298, 1391, 356, 1260, 358, 1225, 355)
+
+[node name="TurnedHem" type="Polygon2D" parent="Upper"]
+modulate = Color(1, 1, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(8, -24, 49, -26, 49, -20, 10, -19)
+uv = PackedVector2Array(1227, 386, 1336, 386, 1336, 428, 1227, 428)
+
+[node name="Turn" type="Polygon2D" parent="Upper"]
+modulate = Color(0.74, 0.72, 0.74, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(11, -27, 47, -27, 47, -26, 11, -26)
+uv = PackedVector2Array(713, 218, 776, 218, 776, 221, 713, 221)
+
+[node name="FrontRail" type="Polygon2D" parent="Upper"]
+modulate = Color(1.09, 1.04, 1, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-57, -10, 57, -10, 57, 1, -57, 1)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="BoardEdge" type="Polygon2D" parent="Upper"]
+modulate = Color(0.49, 0.5, 0.53, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-55, -1, 55, -1, 55, 1, -55, 1)
+uv = PackedVector2Array(353, 345, 561, 345, 561, 351, 353, 351)
+
+[node name="Posts" type="Node2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Outline0" type="Polygon2D" parent="Posts"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(-60, -111, -50, -111, -50, 0, -60, 0)
+
+[node name="Face0" type="Polygon2D" parent="Posts"]
+modulate = Color(1.1, 1.07, 1.05, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-59, -111, -51, -111, -51, -17, -59, -17)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="Base0" type="Polygon2D" parent="Posts"]
+modulate = Color(1.05, 1.06, 1.06, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-60, -20, -50, -20, -50, 0, -60, 0)
+uv = PackedVector2Array(563, 359, 585, 359, 585, 440, 563, 440)
+
+[node name="Crown0" type="Polygon2D" parent="Posts"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-60, -114, -50, -114, -50, -102, -60, -102)
+uv = PackedVector2Array(315, 18, 362, 18, 362, 74, 315, 74)
+
+[node name="Pin0" type="Polygon2D" parent="Posts"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(-57, -82, -54, -82, -54, -79, -57, -79)
+
+[node name="Pin0Cap" type="Polygon2D" parent="Posts"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(-56, -82, -54, -82, -54, -80, -56, -80)
+
+[node name="Peg0" type="Polygon2D" parent="Posts"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(-57, -17, -54, -17, -54, -14, -57, -14)
+
+[node name="Peg0Cap" type="Polygon2D" parent="Posts"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(-56, -17, -54, -17, -54, -15, -56, -15)
+
+[node name="Outline1" type="Polygon2D" parent="Posts"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(50, -111, 60, -111, 60, 0, 50, 0)
+
+[node name="Face1" type="Polygon2D" parent="Posts"]
+modulate = Color(1.1, 1.07, 1.05, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(51, -111, 59, -111, 59, -17, 51, -17)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="Base1" type="Polygon2D" parent="Posts"]
+modulate = Color(1.05, 1.06, 1.06, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(50, -20, 60, -20, 60, 0, 50, 0)
+uv = PackedVector2Array(563, 359, 585, 359, 585, 440, 563, 440)
+
+[node name="Crown1" type="Polygon2D" parent="Posts"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(50, -114, 60, -114, 60, -102, 50, -102)
+uv = PackedVector2Array(315, 18, 362, 18, 362, 74, 315, 74)
+
+[node name="Pin1" type="Polygon2D" parent="Posts"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(53, -82, 56, -82, 56, -79, 53, -79)
+
+[node name="Pin1Cap" type="Polygon2D" parent="Posts"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(54, -82, 56, -82, 56, -80, 54, -80)
+
+[node name="Peg1" type="Polygon2D" parent="Posts"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(53, -17, 56, -17, 56, -14, 53, -14)
+
+[node name="Peg1Cap" type="Polygon2D" parent="Posts"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(54, -17, 56, -17, 56, -15, 54, -15)
+
+[node name="BedGuard" type="Node2D" parent="."]
+position = Vector2(0, -101)
+
+[node name="Brace0" type="Polygon2D" parent="BedGuard"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-25, -2, -19, -2, -19, 22, -25, 22)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="Brace1" type="Polygon2D" parent="BedGuard"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(19, -2, 25, -2, 25, 22, 19, 22)
+uv = PackedVector2Array(321, 76, 361, 76, 361, 228, 321, 228)
+
+[node name="Stay" type="Polygon2D" parent="BedGuard"]
+modulate = Color(1.11, 1.1, 1.1, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-58, -5, 24, -5, 24, 4, -58, 4)
+uv = PackedVector2Array(367, 21, 625, 21, 625, 64, 367, 64)
+
+[node name="Varnish" type="Polygon2D" parent="BedGuard"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-57, -5, 23, -5, 23, -3, -57, -3)
+uv = PackedVector2Array(452, 333, 643, 333, 643, 338, 452, 338)
+
+[node name="Left" type="Polygon2D" parent="BedGuard"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(-56, -2, -53, -2, -53, 1, -56, 1)
+
+[node name="LeftCap" type="Polygon2D" parent="BedGuard"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(-55, -2, -53, -2, -53, 0, -55, 0)
+
+[node name="Middle" type="Polygon2D" parent="BedGuard"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(-24, -2, -21, -2, -21, 1, -24, 1)
+
+[node name="MiddleCap" type="Polygon2D" parent="BedGuard"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(-23, -2, -21, -2, -21, 0, -23, 0)
+
+[node name="Right" type="Polygon2D" parent="BedGuard"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(20, -2, 23, -2, 23, 1, 20, 1)
+
+[node name="RightCap" type="Polygon2D" parent="BedGuard"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(21, -2, 23, -2, 23, 0, 21, 0)
+
+[node name="Ladder" type="Node2D" parent="."]
+position = Vector2(22, -1)
+
+[node name="Cast" type="Polygon2D" parent="Ladder"]
+color = Color(0.06, 0.018, 0.01, 0.29)
+polygon = PackedVector2Array(0, -84, 37, -86, 38, 0, -2, 0)
+
+[node name="Shadow0" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -16, 32, -16, 32, -9, 3, -9)
+
+[node name="Rung0" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -17, 31, -17, 31, -11, 3, -11)
+uv = PackedVector2Array(512, 330, 604, 330, 604, 349, 512, 349)
+
+[node name="Shadow1" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -31, 32, -31, 32, -24, 3, -24)
+
+[node name="Rung1" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -32, 31, -32, 31, -26, 3, -26)
+uv = PackedVector2Array(531, 330, 623, 330, 623, 349, 531, 349)
+
+[node name="Shadow2" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -46, 32, -46, 32, -39, 3, -39)
+
+[node name="Rung2" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -47, 31, -47, 31, -41, 3, -41)
+uv = PackedVector2Array(550, 330, 642, 330, 642, 349, 550, 349)
+
+[node name="Shadow3" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -61, 32, -61, 32, -54, 3, -54)
+
+[node name="Rung3" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -62, 31, -62, 31, -56, 3, -56)
+uv = PackedVector2Array(512, 330, 604, 330, 604, 349, 512, 349)
+
+[node name="Shadow4" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -76, 32, -76, 32, -69, 3, -69)
+
+[node name="Rung4" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -77, 31, -77, 31, -71, 3, -71)
+uv = PackedVector2Array(531, 330, 623, 330, 623, 349, 531, 349)
+
+[node name="Shadow5" type="Polygon2D" parent="Ladder"]
+color = Color(0.048, 0.021, 0.015, 0.92)
+polygon = PackedVector2Array(3, -91, 32, -91, 32, -84, 3, -84)
+
+[node name="Rung5" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.12, 1.08, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(3, -92, 31, -92, 31, -86, 3, -86)
+uv = PackedVector2Array(550, 330, 642, 330, 642, 349, 550, 349)
+
+[node name="String0" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.22, 1.13, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(0, -106, 7, -106, 7, 0, 0, 0)
+uv = PackedVector2Array(320, 75, 360, 75, 360, 235, 320, 235)
+
+[node name="End0" type="Polygon2D" parent="Ladder"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(0, -107, 7, -107, 7, -99, 0, -99)
+uv = PackedVector2Array(346, 421, 370, 421, 370, 439, 346, 439)
+
+[node name="Toe0" type="Polygon2D" parent="Ladder"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(0, -7, 7, -7, 7, 1, 0, 1)
+uv = PackedVector2Array(346, 420, 370, 420, 370, 438, 346, 438)
+
+[node name="Top0" type="Polygon2D" parent="Ladder"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(2, -80, 5, -80, 5, -77, 2, -77)
+
+[node name="Top0Cap" type="Polygon2D" parent="Ladder"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(3, -80, 5, -80, 5, -78, 3, -78)
+
+[node name="Foot0" type="Polygon2D" parent="Ladder"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(2, -16, 5, -16, 5, -13, 2, -13)
+
+[node name="Foot0Cap" type="Polygon2D" parent="Ladder"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(3, -16, 5, -16, 5, -14, 3, -14)
+
+[node name="String1" type="Polygon2D" parent="Ladder"]
+modulate = Color(1.22, 1.13, 1.04, 1)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(29, -106, 36, -106, 36, 0, 29, 0)
+uv = PackedVector2Array(320, 75, 360, 75, 360, 235, 320, 235)
+
+[node name="End1" type="Polygon2D" parent="Ladder"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(29, -107, 36, -107, 36, -99, 29, -99)
+uv = PackedVector2Array(346, 421, 370, 421, 370, 439, 346, 439)
+
+[node name="Toe1" type="Polygon2D" parent="Ladder"]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(29, -7, 36, -7, 36, 1, 29, 1)
+uv = PackedVector2Array(346, 420, 370, 420, 370, 438, 346, 438)
+
+[node name="Top1" type="Polygon2D" parent="Ladder"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(31, -80, 34, -80, 34, -77, 31, -77)
+
+[node name="Top1Cap" type="Polygon2D" parent="Ladder"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(32, -80, 34, -80, 34, -78, 32, -78)
+
+[node name="Foot1" type="Polygon2D" parent="Ladder"]
+color = Color(0.113, 0.052, 0.026, 0.93)
+polygon = PackedVector2Array(31, -16, 34, -16, 34, -13, 31, -13)
+
+[node name="Foot1Cap" type="Polygon2D" parent="Ladder"]
+color = Color(0.77, 0.49, 0.24, 0.92)
+polygon = PackedVector2Array(32, -16, 34, -16, 34, -14, 32, -14)

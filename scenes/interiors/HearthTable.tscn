@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+
+[node name="HearthTable" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-47, -33, 47, -33, 47, 0, -47, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-52, -4, -47, -26.4, 47, -29.7, 52, -3, 44, 3, -46, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-46, -18.81, 46, -18.81, 46, 0, -46, 0)
+
+[node name="Counter" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-51.744, -51.736, -36.036, -52.628, -32.34, -55.304, -26.796, -57.088, -17.556, -56.196, -12.012, -52.628, 16.632, -52.628, 21.252, -57.088, 27.72, -58.872, 36.036, -58.872, 43.428, -55.304, 49.896, -53.52, 52.668, -30.328, 52.668, -19.624, 47.124, -18.732, 47.124, 0, 39.732, 0, 39.732, -7.136, -41.58, -7.136, -41.58, 0.892, -48.048, 0.892, -48.972, -19.624, -53.592, -19.624)
+uv = PackedVector2Array(375, 180, 392, 179, 396, 176, 402, 174, 412, 175, 418, 179, 449, 179, 454, 174, 461, 172, 470, 172, 478, 176, 485, 178, 488, 204, 488, 216, 482, 217, 482, 238, 474, 238, 474, 230, 386, 230, 386, 239, 379, 239, 378, 216, 373, 216)

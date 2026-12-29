@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+
+[node name="UmbrellaBasket" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-23, -41, 23, -41, 23, 0, -23, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055, 0.016, 0.009, 0.32)
+polygon = PackedVector2Array(-24, -5, -21, -10, -7, -14, 9, -13, 23, -8, 25, -3, 21, 0, 7, 3, -13, 2, -20, 0)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.035, 0.012, 0.006, 0.6)
+polygon = PackedVector2Array(-20, -5, -13, -9, 15, -9, 21, -6, 20, -2, 13, 0, -9, 1, -19, -1)
+
+[node name="DripTray" type="Polygon2D" parent="."]
+modulate = Color(0.65, 0.72, 0.79, 1)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-21, -7, -18, -10, -10, -12, 11, -12, 19, -10, 21, -7, 19, -4, 11, -1, -9, -1, -17, -3)
+uv = PackedVector2Array(229, 172, 231, 168, 236, 165, 249, 165, 257, 169, 259, 173, 257, 177, 251, 181, 239, 181, 232, 178)
+
+[node name="InnerWicker" type="Polygon2D" parent="."]
+modulate = Color(0.66, 0.57, 0.52, 1)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-14, -43, -11, -46, -5, -48, 8, -48, 15, -46, 18, -43, 18, -36, 8, -32, -5, -32, -14, -36)
+uv = PackedVector2Array(815, 249, 819, 246, 824, 245, 843, 245, 850, 246, 853, 249, 853, 255, 842, 258, 824, 258, 815, 255)
+
+[node name="BackRim" type="Polygon2D" parent="."]
+modulate = Color(0.78, 0.76, 0.71, 1)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-14, -42, -11, -46, -5, -48, 7, -48, 15, -46, 17, -43, 16, -42, 13, -44, 7, -46, -4, -46, -10, -44, -13, -41)
+uv = PackedVector2Array(445, 816, 448, 819, 454, 821, 466, 821, 474, 819, 476, 815, 476, 819, 473, 822, 467, 824, 453, 824, 447, 821, 445, 819)
+
+[node name="Rattan" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-14, -40, -9, -37, -2, -34, 9, -35, 18, -40, 18, -12, 16, -8, 9, -5, -6, -5, -12, -7, -14, -11)
+uv = PackedVector2Array(445, 818, 450, 821, 457, 824, 468, 823, 477, 818, 477, 846, 475, 850, 468, 853, 453, 853, 447, 851, 445, 847)
+
+[node name="RedUmbrella" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-23, -66, -21, -68, -15, -68, -12, -65, -10, -61, -7, -61, -7, -56, -3, -47, -3, -37, -8, -39, -13, -44, -16, -49, -19, -53, -23, -55, -22, -59, -19, -59, -19, -58, -16, -57, -16, -61, -19, -62, -23, -61)
+uv = PackedVector2Array(436, 792, 438, 790, 444, 790, 447, 793, 449, 797, 452, 797, 452, 802, 456, 811, 456, 821, 451, 819, 446, 814, 443, 809, 440, 805, 436, 803, 437, 799, 440, 799, 440, 800, 443, 801, 443, 797, 440, 796, 436, 797)
+
+[node name="DarkUmbrella" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-10, -72, -7, -76, -1, -77, 2, -74, 3, -71, 3, -61, 6, -59, 7, -56, 7, -40, 5, -36, -3, -36, -4, -55, -7, -55, -7, -57, -3, -60, -3, -71, -5, -71, -5, -67, -7, -65, -9, -66)
+uv = PackedVector2Array(449, 786, 452, 782, 458, 781, 461, 784, 462, 787, 462, 797, 465, 799, 466, 802, 466, 818, 464, 822, 456, 822, 455, 803, 452, 803, 452, 801, 456, 798, 456, 787, 454, 787, 454, 791, 452, 793, 450, 792)
+
+[node name="HazelCrook" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(7, -56, 9, -58, 10, -68, 13, -72, 17, -73, 21, -69, 21, -63, 19, -61, 17, -62, 17, -67, 15, -68, 14, -66, 13, -57, 17, -56, 16, -46, 13, -40, 7, -37)
+uv = PackedVector2Array(466, 802, 468, 800, 469, 790, 472, 786, 476, 785, 480, 789, 480, 795, 478, 797, 476, 796, 476, 791, 474, 790, 473, 792, 472, 801, 476, 802, 475, 812, 472, 818, 466, 821)
+
+[node name="WovenLip" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-14, -43, -11, -40, -5, -37, 7, -37, 14, -40, 17, -43, 18, -40, 15, -37, 8, -34, -6, -34, -13, -38)
+uv = PackedVector2Array(445, 815, 448, 818, 454, 821, 466, 821, 473, 818, 476, 815, 477, 818, 474, 821, 467, 824, 453, 824, 446, 820)

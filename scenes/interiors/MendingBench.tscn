@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="MendingBench" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-52, -31, 52, -31, 52, 0, -52, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-57, -4, -52, -24.8, 52, -27.9, 57, -3, 49, 3, -51, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-51, -17.67, 51, -17.67, 51, 0, -51, 0)
+
+[node name="LeftSupport" type="Polygon2D" parent="."]
+position = Vector2(-50, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-4, -37, 4, -37, 3, 0, -3, 0)
+uv = PackedVector2Array(1214, 682, 1225, 682, 1225, 745, 1214, 745)
+
+[node name="RightSupport" type="Polygon2D" parent="."]
+position = Vector2(50, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-4, -37, 4, -37, 3, 0, -3, 0)
+uv = PackedVector2Array(1369, 682, 1380, 682, 1380, 745, 1369, 745)
+
+[node name="Wood" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-52, -61, 52, -61, 58, -40, -58, -40)
+uv = PackedVector2Array(199, 657, 381, 657, 381, 708, 199, 708)
+modulate = Color(1, 0.956, 0.91, 1)
+
+[node name="TableEdge" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-58, -41, 58, -41, 58, -35, -58, -35)
+uv = PackedVector2Array(1211, 671, 1386, 671, 1386, 683, 1211, 683)
+
+[node name="FabricShadow" type="Polygon2D" parent="."]
+position = Vector2(-12, -37)
+polygon = PackedVector2Array(-14, -16, 11, -14, 14, 18, -15, 16)
+color = Color(0.092, 0.023, 0.012, 0.45)
+
+[node name="Linen" type="Polygon2D" parent="."]
+position = Vector2(-12, -40)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-11, -16, 12, -17, 14, 0, -14, 0)
+uv = PackedVector2Array(866, 616, 894, 616, 894, 640, 866, 640)
+modulate = Color(0.91, 0.87, 0.83, 1)
+
+[node name="PinnedHem" type="Polygon2D" parent="."]
+position = Vector2(-12, -40)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-14, 0, 14, 0, 13, 18, -9, 17, -15, 14)
+uv = PackedVector2Array(866, 640, 894, 640, 894, 685, 871, 685, 865, 680)
+modulate = Color(0.8, 0.73, 0.65, 1)
+
+[node name="Crease" type="Polygon2D" parent="."]
+position = Vector2(-12, -40)
+polygon = PackedVector2Array(-14, -1, 14, -1, 14, 1, -14, 1)
+color = Color(0.978, 0.842, 0.625, 0.25)
+
+[node name="TailorShadow" type="Polygon2D" parent="."]
+position = Vector2(37, -49)
+polygon = PackedVector2Array(-14, 2, -12, -4, 10, -6, 16, 2, 12, 5, -10, 5)
+color = Color(0.1, 0.033, 0.016, 0.42)
+
+[node name="ToolBasket" type="Polygon2D" parent="."]
+position = Vector2(37, -49)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-13.54, -14.52, -9.67, -15.73, -13.54, -26.01, -12.25, -28.43, -8.38, -29.04, -6.45, -20.57, -2.58, -23.59, 0.65, -23.59, 3.23, -27.83, 8.39, -27.83, 9.68, -24.8, 6.45, -19.36, 13.55, -20.57, 12.26, -4.23, 8.39, 0, -4.51, 1.82, -11.61, -1.81)
+uv = PackedVector2Array(1334, 640, 1340, 638, 1334, 621, 1336, 617, 1342, 616, 1345, 630, 1351, 625, 1356, 625, 1360, 618, 1368, 618, 1370, 623, 1365, 632, 1376, 630, 1374, 657, 1368, 664, 1348, 667, 1337, 661)
+modulate = Color(0.96, 0.94, 0.9, 1)
+
+[node name="CushionShade" type="Polygon2D" parent="."]
+position = Vector2(12, -46)
+polygon = PackedVector2Array(-11, 1, -8, -3, 9, -4, 12, 0, 7, 3, -8, 3)
+color = Color(0.1, 0.033, 0.016, 0.42)
+
+[node name="Pins" type="Polygon2D" parent="."]
+position = Vector2(12, -46)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-10.24, -3.66, -8.96, -9.76, -5.76, -10.37, -7.04, -14.03, -5.76, -14.03, -3.2, -10.98, 1.28, -11.59, 3.2, -16.47, 4.48, -15.86, 3.84, -11.59, 8.32, -10.37, 10.88, -6.1, 8.96, -0.61, 1.28, 1.22, -5.76, 0)
+uv = PackedVector2Array(1295, 653, 1297, 643, 1302, 642, 1300, 636, 1302, 636, 1306, 641, 1313, 640, 1316, 632, 1318, 633, 1317, 640, 1324, 642, 1328, 649, 1325, 658, 1313, 661, 1302, 659)

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="BootStool" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 0, -15, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.043, 0.017, 0.008, 0.29)
+polygon = PackedVector2Array(-17, -5, -14, -12, -6, -14, 9, -14, 16, -10, 17, -5, 13, 0, 4, 1, -11, 1, -15, 0)
+
+[node name="FootLeft" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.043, 0.017, 0.008, 0.52)
+polygon = PackedVector2Array(-16, -2, -11, -3, -6, -2, -6, 0, -10, 1, -15, 1)
+
+[node name="FootRight" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.043, 0.017, 0.008, 0.52)
+polygon = PackedVector2Array(6, -2, 12, -3, 16, -2, 16, 0, 13, 1, 7, 1)
+
+[node name="BackRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+uv = PackedVector2Array(442, 417, 489, 417, 489, 425, 442, 425)
+polygon = PackedVector2Array(-10, -14.4, 10, -14.4, 10, -11.8, -10, -11.8)
+
+[node name="FootRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+uv = PackedVector2Array(440, 438, 491, 438, 491, 449, 440, 449)
+polygon = PackedVector2Array(-10.3, -8.4, 10.3, -8.4, 10.3, -5.35, -10.3, -5.35)
+
+[node name="LeftPair" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+uv = PackedVector2Array(427, 398, 446, 402, 443, 424, 439, 457, 438, 468, 424, 469, 422, 465, 423, 450, 420, 449, 420, 431)
+polygon = PackedVector2Array(-11.8, -19.3, -6.3, -18, -7.1, -12, -7.9, -3.4, -8.5, 0, -13.6, 0, -14, -1, -13.2, -5.2, -15, -5.6, -14, -10.2)
+
+[node name="RightPair" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+uv = PackedVector2Array(484, 402, 502, 398, 507, 431, 509, 448, 506, 450, 507, 466, 505, 469, 491, 469, 489, 454, 487, 425)
+polygon = PackedVector2Array(6.3, -18, 11.8, -19.3, 14.2, -10.2, 15, -5.6, 13.2, -5.2, 14, -0.7, 13.3, 0, 8.5, 0, 8, -3.7, 6.7, -12)
+
+[node name="Stool" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+uv = PackedVector2Array(421, 381, 425, 377, 439, 372, 452, 369, 465, 368, 480, 369, 495, 372, 504, 377, 509, 382, 509, 395, 501, 401, 488, 405, 469, 408, 449, 407, 434, 403, 421, 396)
+polygon = PackedVector2Array(-14.17, -24.41, -12.88, -25.63, -8.37, -27.15, -4.19, -28.06, 0, -28.36, 4.83, -28.06, 9.66, -27.15, 12.56, -25.63, 14.17, -24.11, 14.17, -20.15, 11.59, -18.33, 7.41, -17.11, 1.29, -16.2, -5.15, -16.51, -9.98, -17.72, -14.17, -19.85)

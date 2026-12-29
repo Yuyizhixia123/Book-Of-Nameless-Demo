@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/switchyard.png" id="yard"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="Sprite2D" type="Sprite2D"]
+metadata/occluder = true
+metadata/reveal_strength = 0.935
+texture_filter = 1
+position = Vector2(0, -101)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("goods")
+region_enabled = true
+region_rect = Rect2(45, 690, 310, 310)
+region_filter_clip_enabled = true
+self_modulate = Color(0.64, 0.71, 0.76, 1)
+
+[node name="WeatheredBacking" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-86, -35, -57, -69, 67, -69, 93, -39, 93, 59, -86, 59)
+uv = PackedVector2Array(165, 368.203, 184.603, 352, 268.425, 352, 286, 366.297, 286, 413, 165, 413)
+use_parent_material = true
+self_modulate = Color(0.9, 0.94, 0.88, 1)
+
+[node name="OldTack" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-78, 18, -44, 18, -44, 39, -59, 37, -60, 45, -80, 48)
+uv = PackedVector2Array(507.444, 296, 566, 296, 566, 317.7, 540.167, 315.633, 538.444, 323.9, 504, 327)
+use_parent_material = true
+self_modulate = Color(0.68, 0.77, 0.8, 1)
+
+[node name="TornCorner" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(43, -41, 75, -43, 77, -16, 67, -17, 63, -8, 56, -14, 39, -15)
+uv = PackedVector2Array(511.474, 285.4, 539.263, 283, 541, 315.4, 532.316, 314.2, 528.842, 325, 522.763, 317.8, 508, 316.6)
+use_parent_material = true
+self_modulate = Color(0.73, 0.8, 0.85, 1)
+
+[node name="Stump" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(48, 33, 73, 33, 71, 42, 58, 42, 53, 47, 47, 43)
+uv = PackedVector2Array(506.423, 301, 567, 301, 562.154, 317.071, 530.654, 317.071, 518.538, 326, 504, 318.857)
+use_parent_material = true
+self_modulate = Color(0.71, 0.78, 0.86, 1)
+
+[node name="FadedSheet" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-54, -41, -53, -55, -9, -55, -9, -50, -6, -55, 31, -55, 34, -38, 33, 19, 36, 34, 16, 35, 12, 30, 6, 35, -48, 35, -52, 29, -50, -15)
+uv = PackedVector2Array(504, 300.822, 504.7, 296, 535.5, 296, 535.5, 297.722, 537.6, 296, 563.5, 296, 565.6, 301.856, 564.9, 321.489, 567, 326.656, 553, 327, 550.2, 325.278, 546, 327, 508.2, 327, 505.4, 324.933, 506.8, 309.778)
+use_parent_material = true
+self_modulate = Color(0.985, 1.07, 1.16, 1)
+
+[node name="Impression0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-44, -38, 17, -38, 17, -33, -44, -33)
+uv = PackedVector2Array(138, 814, 173, 814, 173, 827, 138, 827)
+use_parent_material = true
+self_modulate = Color(0.84, 0.86, 0.86, 0.38)
+
+[node name="Impression1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-26, -22, 23, -22, 23, -17, -26, -17)
+uv = PackedVector2Array(138, 814, 173, 814, 173, 827, 138, 827)
+use_parent_material = true
+self_modulate = Color(0.84, 0.86, 0.86, 0.38)
+
+[node name="Impression2" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-41, -10, -5, -10, -5, -6, -41, -6)
+uv = PackedVector2Array(138, 814, 173, 814, 173, 827, 138, 827)
+use_parent_material = true
+self_modulate = Color(0.84, 0.86, 0.86, 0.38)
+
+[node name="Impression3" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-38, 13, 7, 13, 7, 18, -38, 18)
+uv = PackedVector2Array(138, 814, 173, 814, 173, 827, 138, 827)
+use_parent_material = true
+self_modulate = Color(0.84, 0.86, 0.86, 0.38)
+
+[node name="Pin0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(57, -42, 65, -42, 65, -34, 57, -34)
+uv = PackedVector2Array(902, 781, 912, 781, 912, 790, 902, 790)
+use_parent_material = true
+
+[node name="Pin1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-71, 19, -63, 19, -63, 27, -71, 27)
+uv = PackedVector2Array(902, 781, 912, 781, 912, 790, 902, 790)
+use_parent_material = true
+
+[node name="Pin2" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-47, -54, -39, -54, -39, -46, -47, -46)
+uv = PackedVector2Array(902, 781, 912, 781, 912, 790, 902, 790)
+use_parent_material = true
+
+[node name="Pin3" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(21, -54, 29, -54, 29, -46, 21, -46)
+uv = PackedVector2Array(902, 781, 912, 781, 912, 790, 902, 790)
+use_parent_material = true
+
+[node name="Pin4" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(68, 33, 76, 33, 76, 41, 68, 41)
+uv = PackedVector2Array(902, 781, 912, 781, 912, 790, 902, 790)
+use_parent_material = true

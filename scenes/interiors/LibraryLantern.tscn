@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/graybook_library_interior.png" id="grey"]
+
+[sub_resource type="CanvasItemMaterial" id="Warm"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.76, 1, 1, 1, 0.19, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Pool"]
+gradient = SubResource("Fade")
+width = 256
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LibraryLantern" type="Node2D"]
+texture_filter = 2
+metadata/_edit_group_ = true
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -7
+material = SubResource("Warm")
+position = Vector2(-65, 27)
+scale = Vector2(2.8984375, 2.9375)
+modulate = Color(1, 0.59, 0.26, 0.109)
+texture = SubResource("Pool")
+
+[node name="Desk" type="Sprite2D" parent="."]
+material = SubResource("Warm")
+position = Vector2(-88, -5)
+scale = Vector2(1.0234375, 0.4010416666666667)
+modulate = Color(1, 0.60, 0.22, 0.193)
+texture = SubResource("Pool")
+
+[node name="Contact" type="Sprite2D" parent="."]
+position = Vector2(5, -1)
+scale = Vector2(0.296875, 0.14583333333333334)
+modulate = Color(0.035, 0.019, 0.012, 0.92)
+texture = SubResource("Pool")
+
+[node name="Lantern" type="Polygon2D" parent="."]
+texture = ExtResource("grey")
+polygon = PackedVector2Array(-24.64, -59.67, -15.4, -71.91, -6.16, -74.97, -4.62, -81.09, -7.7, -88.74, -6.16, -96.39, -1.54, -104.04, 4.62, -102.51, 9.24, -93.33, 7.7, -82.62, 6.16, -76.5, 20.02, -64.26, 24.64, -55.08, 21.56, -42.84, 21.56, -12.24, 15.4, -4.59, 4.62, 0, -9.24, -1.53, -20.02, -10.71, -21.56, -44.37)
+uv = PackedVector2Array(871, 1491, 877, 1483, 883, 1481, 884, 1477, 882, 1472, 883, 1467, 886, 1462, 890, 1463, 893, 1469, 892, 1476, 891, 1480, 900, 1488, 903, 1494, 901, 1502, 901, 1522, 897, 1527, 890, 1530, 881, 1529, 874, 1523, 873, 1501)
+
+[node name="Glass" type="Sprite2D" parent="."]
+material = SubResource("Warm")
+position = Vector2(0, -30)
+scale = Vector2(0.6015625, 0.7291666666666666)
+modulate = Color(1, 0.72, 0.32, 0.184)
+texture = SubResource("Pool")

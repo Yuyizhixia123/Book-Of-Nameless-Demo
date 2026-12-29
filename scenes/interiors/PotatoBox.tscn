@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="PotatoBox" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-27, -26, 27, -26, 27, 0, -27, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-32, -4, -27, -20.8, 27, -23.4, 32, -3, 24, 3, -26, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-26, -14.82, 26, -14.82, 26, 0, -26, 0)
+
+[node name="Tubers" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-28.08, -30.66, -25.2, -45.99, -14.4, -51.1, -4.32, -48.18, 5.76, -52.56, 30.24, -48.91, 29.52, -7.3, 18.72, 0, -28.08, 0)
+uv = PackedVector2Array(875, 305, 879, 284, 894, 277, 908, 281, 922, 275, 956, 280, 955, 337, 940, 347, 875, 347)

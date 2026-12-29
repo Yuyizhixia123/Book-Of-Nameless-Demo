@@ -1,0 +1,309 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/switchyard.png" id="yard"]
+
+[node name="StationBench" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-114, -34, 114, -34, 114, 0, -114, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.044,0.012,0.004,0.13)
+polygon = PackedVector2Array(-119, -4, -114, -27.2, 114, -30.6, 119, -3, 111, 3, -113, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.055,0.015,0.007,0.08)
+polygon = PackedVector2Array(-113, -19.38, 113, -19.38, 113, 0, -113, 0)
+
+[node name="Cast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(159, -8.5, 147, 1.5, 111, 10.5, 59, 15.5, -3, 17.5, -65, 15.5, -117, 10.5, -153, 1.5, -165, -8.5, -153, -18.5, -117, -27.5, -65, -32.5, -3, -34.5, 59, -32.5, 111, -27.5, 147, -18.5, -3, -8.5)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0.46)
+z_index = -4
+z_as_relative = false
+
+[node name="ShoeShadow0" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-65, -1, -67, 2, -73, 5, -82, 6, -93, 7, -104, 6, -113, 5, -119, 2, -121, -1, -119, -4, -113, -7, -104, -8, -93, -9, -82, -8, -73, -7, -67, -4, -93, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0.77)
+z_index = -4
+z_as_relative = false
+
+[node name="PostBack0" type="Polygon2D" parent="."]
+color = Color(0.094, 0.082, 0.059, 1)
+polygon = PackedVector2Array(-99, -103, -87, -103, -87, -26, -99, -26)
+
+[node name="Post0" type="Sprite2D" parent="."]
+position = Vector2(-98, -102)
+texture_filter = 1
+centered = false
+scale = Vector2(1, 0.6754385964912281)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 804, 10, 114)
+region_filter_clip_enabled = true
+
+[node name="TopStop0" type="Sprite2D" parent="."]
+position = Vector2(-101, -105)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3076923076923077, 0.4117647058823529)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 778, 52, 17)
+region_filter_clip_enabled = true
+self_modulate = Color(0.86, 0.92, 0.92, 1)
+
+[node name="LegEdge0" type="Polygon2D" parent="."]
+color = Color(0.094, 0.075, 0.055, 1)
+polygon = PackedVector2Array(-100, -46, -86, -46, -88, -10, -81, -5, -81, 0, -104, 0, -104, -5, -97, -9)
+
+[node name="TaperLeg0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-100, -42, -87, -42, -89, -7, -97, -7)
+uv = PackedVector2Array(901, 855, 913, 855, 913, 905, 901, 905)
+
+[node name="Heel0" type="Sprite2D" parent="."]
+position = Vector2(-104, -8)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4, 0.47058823529411764)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(898, 777, 55, 17)
+region_filter_clip_enabled = true
+
+[node name="ShoeShadow1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(121, -1, 119, 2, 113, 5, 104, 6, 93, 7, 82, 6, 73, 5, 67, 2, 65, -1, 67, -4, 73, -7, 82, -8, 93, -9, 104, -8, 113, -7, 119, -4, 93, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0, 0.033, 0.025, 0.014, 0.77)
+z_index = -4
+z_as_relative = false
+
+[node name="PostBack1" type="Polygon2D" parent="."]
+color = Color(0.094, 0.082, 0.059, 1)
+polygon = PackedVector2Array(87, -103, 99, -103, 99, -26, 87, -26)
+
+[node name="Post1" type="Sprite2D" parent="."]
+position = Vector2(88, -102)
+texture_filter = 1
+centered = false
+scale = Vector2(1, 0.6754385964912281)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 804, 10, 114)
+region_filter_clip_enabled = true
+
+[node name="TopStop1" type="Sprite2D" parent="."]
+position = Vector2(85, -105)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3076923076923077, 0.4117647058823529)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 778, 52, 17)
+region_filter_clip_enabled = true
+self_modulate = Color(0.86, 0.92, 0.92, 1)
+
+[node name="LegEdge1" type="Polygon2D" parent="."]
+color = Color(0.094, 0.075, 0.055, 1)
+polygon = PackedVector2Array(86, -46, 100, -46, 98, -10, 105, -5, 105, 0, 82, 0, 82, -5, 89, -9)
+
+[node name="TaperLeg1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(86, -42, 99, -42, 97, -7, 89, -7)
+uv = PackedVector2Array(901, 855, 913, 855, 913, 905, 901, 905)
+
+[node name="Heel1" type="Sprite2D" parent="."]
+position = Vector2(82, -8)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4, 0.47058823529411764)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(898, 777, 55, 17)
+region_filter_clip_enabled = true
+
+[node name="Rim0" type="Polygon2D" parent="."]
+color = Color(0.114, 0.086, 0.071, 1)
+polygon = PackedVector2Array(-121, -100, -120, -101, 120, -101, 121, -100, 121, -88, 120, -87, -120, -87, -121, -89)
+
+[node name="BackSlat0" type="Sprite2D" parent="."]
+position = Vector2(-119, -100)
+texture_filter = 1
+centered = false
+scale = Vector2(1.5973154362416107, 0.7058823529411765)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(244, 1153, 149, 17)
+region_filter_clip_enabled = true
+self_modulate = Color(0.87, 0.91, 0.88, 1)
+
+[node name="Pin00" type="Sprite2D" parent="."]
+position = Vector2(-96, -97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.75, 0.6666666666666666)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 782, 8, 9)
+region_filter_clip_enabled = true
+
+[node name="Pin01" type="Sprite2D" parent="."]
+position = Vector2(90, -97)
+texture_filter = 1
+centered = false
+scale = Vector2(0.75, 0.6666666666666666)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 782, 8, 9)
+region_filter_clip_enabled = true
+
+[node name="Rim1" type="Polygon2D" parent="."]
+color = Color(0.114, 0.086, 0.071, 1)
+polygon = PackedVector2Array(-121, -84, -120, -85, 120, -85, 121, -84, 121, -72, 120, -71, -120, -71, -121, -73)
+
+[node name="BackSlat1" type="Sprite2D" parent="."]
+position = Vector2(-119, -84)
+texture_filter = 1
+centered = false
+scale = Vector2(1.9833333333333334, 1.3333333333333333)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(165, 397, 120, 9)
+region_filter_clip_enabled = true
+self_modulate = Color(1.1, 1.11, 1.05, 1)
+
+[node name="Pin10" type="Sprite2D" parent="."]
+position = Vector2(-96, -81)
+texture_filter = 1
+centered = false
+scale = Vector2(0.75, 0.6666666666666666)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 782, 8, 9)
+region_filter_clip_enabled = true
+
+[node name="Pin11" type="Sprite2D" parent="."]
+position = Vector2(90, -81)
+texture_filter = 1
+centered = false
+scale = Vector2(0.75, 0.6666666666666666)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 782, 8, 9)
+region_filter_clip_enabled = true
+
+[node name="SeatRim" type="Polygon2D" parent="."]
+color = Color(0.11, 0.09, 0.078, 1)
+polygon = PackedVector2Array(-117, -64, 117, -64, 124, -38, 124, -28, 122, -26, -121, -26, -124, -28, -124, -38)
+
+[node name="Seat" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-116, -63, 116, -63, 122, -38, -122, -38)
+uv = PackedVector2Array(165, 389, 285, 389, 285, 415, 165, 415)
+self_modulate = Color(1.17, 1.2, 1.12, 1)
+
+[node name="SeatEdge" type="Sprite2D" parent="."]
+position = Vector2(-122, -37)
+texture_filter = 1
+centered = false
+scale = Vector2(1.90625, 0.6923076923076923)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(218, 943, 128, 13)
+region_filter_clip_enabled = true
+self_modulate = Color(0.8, 0.81, 0.76, 1)
+
+[node name="FrontCollar0" type="Sprite2D" parent="."]
+position = Vector2(-105, -38)
+texture_filter = 1
+centered = false
+scale = Vector2(0.42105263157894735, 0.6111111111111112)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 777, 57, 18)
+region_filter_clip_enabled = true
+
+[node name="ArmShade0" type="Polygon2D" parent="."]
+color = Color(0.145, 0.094, 0.071, 1)
+polygon = PackedVector2Array(-99, -73, -87, -73, -85, -48, -88, -43, -96, -43, -100, -49)
+
+[node name="ArmPost0" type="Sprite2D" parent="."]
+position = Vector2(-97, -65)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6, 0.35)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(900, 805, 15, 60)
+region_filter_clip_enabled = true
+
+[node name="ArmRail0" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-99, -77, -87, -77, -84, -58, -101, -58)
+uv = PackedVector2Array(288, 1152, 331, 1152, 331, 1170, 288, 1170)
+self_modulate = Color(0.84, 0.92, 0.9, 1)
+
+[node name="IronCap0" type="Sprite2D" parent="."]
+position = Vector2(-101, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2982456140350877, 0.3333333333333333)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 777, 57, 18)
+region_filter_clip_enabled = true
+
+[node name="FrontCollar1" type="Sprite2D" parent="."]
+position = Vector2(81, -38)
+texture_filter = 1
+centered = false
+scale = Vector2(0.42105263157894735, 0.6111111111111112)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 777, 57, 18)
+region_filter_clip_enabled = true
+
+[node name="ArmShade1" type="Polygon2D" parent="."]
+color = Color(0.145, 0.094, 0.071, 1)
+polygon = PackedVector2Array(87, -73, 99, -73, 101, -48, 98, -43, 90, -43, 86, -49)
+
+[node name="ArmPost1" type="Sprite2D" parent="."]
+position = Vector2(89, -65)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6, 0.35)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(900, 805, 15, 60)
+region_filter_clip_enabled = true
+
+[node name="ArmRail1" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(87, -77, 99, -77, 102, -58, 85, -58)
+uv = PackedVector2Array(288, 1152, 331, 1152, 331, 1170, 288, 1170)
+self_modulate = Color(0.84, 0.92, 0.9, 1)
+
+[node name="IronCap1" type="Sprite2D" parent="."]
+position = Vector2(85, -59)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2982456140350877, 0.3333333333333333)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 777, 57, 18)
+region_filter_clip_enabled = true

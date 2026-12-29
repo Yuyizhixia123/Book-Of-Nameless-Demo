@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="ReturnSlot" type="Node2D"]
+
+[node name="Foot" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(27, -1, 25, 2, 19, 5, 10, 6, 0, 7, -10, 6, -19, 5, -25, 2, -27, -1, -25, -4, -19, -7, -10, -8, 0, -9, 10, -8, 19, -7, 25, -4, 0, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0, 0.05, 0.02, 0.009, 0.53)
+
+[node name="Base" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-17, -11, 17, -11, 20, 1, -20, 1)
+uv = PackedVector2Array(368, 24, 602, 24, 602, 53, 368, 53)
+
+[node name="Slip" type="Sprite2D" parent="."]
+position = Vector2(-16, -30)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6037735849056604, 0.3898305084745763)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(497, 750, 53, 59)
+region_filter_clip_enabled = true
+
+[node name="Left" type="Sprite2D" parent="."]
+position = Vector2(-18, -31)
+texture_filter = 1
+centered = false
+scale = Vector2(0.12, 0.1320754716981132)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 75, 25, 212)
+region_filter_clip_enabled = true
+
+[node name="Right" type="Sprite2D" parent="."]
+position = Vector2(15, -31)
+texture_filter = 1
+centered = false
+scale = Vector2(0.12, 0.1320754716981132)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 75, 25, 212)
+region_filter_clip_enabled = true
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(-18, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.16901408450704225, 0.16)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(377, 29, 213, 25)
+region_filter_clip_enabled = true
+
+[node name="WaxFold" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-13, -31, -11, -32, 12, -32, 13, -31, 13, -14, -13, -14)
+uv = PackedVector2Array(562, 709, 565, 708, 619, 708, 621, 710, 626, 730, 564, 730)
+modulate = Color(0.89, 0.83, 0.77, 1)
+
+[node name="SideL" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-18, -30, -15, -30, -16, -3, -20, -1)
+uv = PackedVector2Array(1136, 68, 1168, 68, 1168, 288, 1136, 288)
+
+[node name="SideR" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(15, -30, 18, -30, 20, -1, 16, -3)
+uv = PackedVector2Array(1136, 68, 1168, 68, 1168, 288, 1136, 288)
+
+[node name="Front" type="Sprite2D" parent="."]
+position = Vector2(-19, -14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8444444444444444, 0.6086956521739131)
+texture = ExtResource("town")
+region_enabled = true
+region_rect = Rect2(325, 701, 45, 23)
+region_filter_clip_enabled = true
+
+[node name="Lip" type="Sprite2D" parent="."]
+position = Vector2(-20, -15)
+texture_filter = 1
+centered = false
+scale = Vector2(0.20725388601036268, 0.125)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(383, 33, 193, 24)
+region_filter_clip_enabled = true
+
+[node name="FootRail" type="Sprite2D" parent="."]
+position = Vector2(-20, -2)
+texture_filter = 1
+centered = false
+scale = Vector2(0.1762114537444934, 0.16666666666666666)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(381, 43, 227, 18)
+region_filter_clip_enabled = true

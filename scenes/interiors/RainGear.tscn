@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="RainGear" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-55, -25, 48, -25, 48, 0, -55, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-60, -4, -55, -20, 48, -22.5, 53, -3, 45, 3, -54, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-54, -14.25, 47, -14.25, 47, 0, -54, 0)
+
+[node name="Rail" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-60.268, -93.31, 69.654, -93.31, 69.654, -82.026, -60.268, -82.026)
+uv = PackedVector2Array(1038, 532, 1301, 532, 1301, 558, 1038, 558)
+
+[node name="Capes" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-59.28, -42.532, -50.882, -69.44, -52.364, -71.61, -40.508, -88.536, -36.556, -88.536, -28.158, -70.308, -28.652, -65.1, -25.688, -52.948, -21.736, -65.968, -25.688, -69.874, -15.314, -89.838, -11.362, -89.404, -2.47, -72.044, -4.94, -67.27, 4.94, -42.532, -3.458, -40.362, 0.494, -26.474, -14.82, -24.304, -26.676, -25.172, -25.688, -40.362, -28.158, -40.796, -25.688, -31.682, -51.87, -31.248, -50.882, -41.664)
+uv = PackedVector2Array(1040, 649, 1057, 587, 1054, 582, 1078, 543, 1086, 543, 1103, 585, 1102, 597, 1108, 625, 1116, 595, 1108, 586, 1129, 540, 1137, 541, 1155, 581, 1150, 592, 1170, 649, 1153, 654, 1161, 686, 1130, 691, 1106, 689, 1108, 654, 1103, 653, 1108, 674, 1055, 675, 1057, 651)
+
+[node name="LooseSleeve" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(31.616, -39.494, 41.002, -67.27, 38.532, -69.874, 47.918, -89.838, 52.364, -89.404, 62.244, -70.742, 59.28, -67.27, 68.666, -39.928, 63.232, -38.192, 64.22, -25.172, 37.544, -24.304, 38.532, -38.192)
+uv = PackedVector2Array(1224, 656, 1243, 592, 1238, 586, 1257, 540, 1266, 541, 1286, 584, 1280, 592, 1299, 655, 1288, 659, 1290, 689, 1236, 691, 1238, 659)
+
+[node name="FirstLantern" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(6.916, -85.064, 9.88, -85.064, 10.868, -78.988, 14.82, -76.384, 16.796, -60.326, 14.326, -55.986, 4.446, -55.986, 0.988, -61.628, 1.976, -75.95, 5.928, -78.988)
+uv = PackedVector2Array(1174, 551, 1180, 551, 1182, 565, 1190, 571, 1194, 608, 1189, 618, 1169, 618, 1162, 605, 1164, 572, 1172, 565)
+
+[node name="SecondLantern" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(26.676, -84.196, 29.146, -84.196, 29.146, -76.384, 33.592, -72.478, 35.074, -59.458, 33.098, -53.816, 22.724, -53.382, 20.254, -60.326, 20.748, -73.346, 25.194, -76.384)
+uv = PackedVector2Array(1214, 553, 1219, 553, 1219, 571, 1228, 580, 1231, 610, 1227, 623, 1206, 624, 1201, 608, 1202, 578, 1211, 571)
+
+[node name="DryingBoots" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-26.182, 0.434, -25.688, -21.266, -1.976, -21.266, -1.976, 0.434)
+uv = PackedVector2Array(1107, 748, 1108, 698, 1156, 698, 1156, 748)
+
+[node name="FieldBoots" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(7.904, 0.868, 9.88, -23.436, 33.098, -23.436, 33.592, 0.868)
+uv = PackedVector2Array(1176, 749, 1180, 693, 1227, 693, 1228, 749)
+
+[node name="LooseStitch" type="Polygon2D" parent="."]
+color = Color(0.925, 0.855, 0.706, 1)
+polygon = PackedVector2Array(37, -41, 39, -42, 40, -41, 39, -39, 38, -40)

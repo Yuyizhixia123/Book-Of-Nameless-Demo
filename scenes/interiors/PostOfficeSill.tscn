@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/stone_house_01.png" id="facade"]
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+[ext_resource type="Shader" path="res://scripts/trail.gdshader" id="trail"]
+
+[sub_resource type="GradientTexture1D" id="StreetUV"]
+width = 1
+
+[sub_resource type="ShaderMaterial" id="Flagstone"]
+shader = ExtResource("trail")
+
+[node name="PostOfficeSill" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="SouthStreet" type="Polygon2D" parent="."]
+z_index = -16
+material = SubResource("Flagstone")
+texture = SubResource("StreetUV")
+polygon = PackedVector2Array(-58, -11, 58, -11, 58, 26, -58, 26)
+uv = PackedVector2Array(0.25, 0.423, 0.75, 0.423, 0.75, 0.53, 0.25, 0.53)
+
+[node name="OakBar" type="Sprite2D" parent="."]
+modulate = Color(1.12, 1.11, 1.07, 1)
+z_index = -14
+position = Vector2(-60, -28)
+scale = Vector2(0.433212996, 0.31884058)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 640, 277, 69)
+region_filter_clip_enabled = true
+
+[node name="ThresholdShadow" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-56, -7, 56, -7, 56, 0, -56, 0)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0.67, 0.052, 0.027, 0.035, 0.67, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0)
+
+[node name="Falloff" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-58, 1, 58, 1, 58, 26, -58, 26)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.93, 0.052, 0.027, 0.035, 0.93)
+
+[node name="WestPost" type="Node2D" parent="."]
+position = Vector2(-86, -68)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="WestPost"]
+z_index = -10
+polygon = PackedVector2Array(19, 16, 37, 20, 40, 32, 37, 80, 28, 80, 21, 57)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.07, 0.052, 0.027, 0.035, 0.03, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.48, 0.052, 0.027, 0.035, 0.32)
+
+[node name="Timber" type="Sprite2D" parent="WestPost"]
+position = Vector2(2, 15)
+scale = Vector2(0.320987654, 0.345864662)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(686, 686, 81, 133)
+region_filter_clip_enabled = true
+
+[node name="Plinth" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.88, 0.88, 0.85, 1)
+position = Vector2(0, 48)
+scale = Vector2(0.267857143, 0.277777778)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(169, 702, 112, 126)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.74, 0.78, 0.72, 1)
+position = Vector2(0, 0)
+scale = Vector2(0.882352941, 0.805555556)
+texture = ExtResource("hall")
+centered = false
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint" type="Polygon2D" parent="WestPost"]
+polygon = PackedVector2Array(2, 28, 28, 28, 28, 36, 2, 36)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0)
+
+[node name="Base" type="Polygon2D" parent="WestPost"]
+polygon = PackedVector2Array(0, 72, 30, 72, 30, 83, 0, 83)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.52, 0.052, 0.027, 0.035, 0.52)
+
+[node name="EastPost" type="Node2D" parent="."]
+position = Vector2(56, -68)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="EastPost"]
+z_index = -10
+polygon = PackedVector2Array(11, 16, -7, 20, -10, 32, -7, 80, 2, 80, 9, 57)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.07, 0.052, 0.027, 0.035, 0.03, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.48, 0.052, 0.027, 0.035, 0.32)
+
+[node name="Timber" type="Sprite2D" parent="EastPost"]
+position = Vector2(2, 15)
+scale = Vector2(0.329113924, 0.343283582)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(1045, 713, 79, 134)
+region_filter_clip_enabled = true
+
+[node name="Plinth" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.88, 0.88, 0.85, 1)
+position = Vector2(0, 48)
+scale = Vector2(0.297029703, 0.307017544)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(1551, 663, 101, 114)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.74, 0.78, 0.72, 1)
+position = Vector2(0, 0)
+scale = Vector2(0.882352941, 0.805555556)
+texture = ExtResource("hall")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(419, 357, 34, 36)
+region_filter_clip_enabled = true
+
+[node name="Joint" type="Polygon2D" parent="EastPost"]
+polygon = PackedVector2Array(2, 28, 28, 28, 28, 36, 2, 36)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0)
+
+[node name="Base" type="Polygon2D" parent="EastPost"]
+polygon = PackedVector2Array(0, 72, 30, 72, 30, 83, 0, 83)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.52, 0.052, 0.027, 0.035, 0.52)

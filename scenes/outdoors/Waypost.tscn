@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/edges.png" id="edges"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/keepsakes.png" id="keeps"]
+
+[node name="Waypost" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-14, -13, 14, -13, 14, 0, -14, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-19, -4, -14, -10.4, 14, -11.7, 19, -3, 11, 3, -13, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -4
+z_as_relative = false
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-13, -7.41, 13, -7.41, 13, 0, -13, 0)
+
+[node name="Cast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(17, -3.25, 15, 0.75, 11, 3.75, 5, 5.75, -3, 6.75, -11, 5.75, -17, 3.75, -21, 0.75, -23, -3.25, -21, -7.25, -17, -10.25, -11, -12.25, -3, -13.25, 5, -12.25, 11, -10.25, 15, -7.25, -3, -3.25)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0, 0.04, 0.03, 0.015, 0.46)
+z_index = -4
+z_as_relative = false
+
+[node name="Post" type="Sprite2D" parent="."]
+position = Vector2(-13, -146)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8125, 0.7978142076502732)
+texture = ExtResource("edges")
+region_enabled = true
+region_rect = Rect2(764, 551, 32, 183)
+region_filter_clip_enabled = true
+metadata/occluder = true
+metadata/upper_body_only = true
+metadata/reveal_strength = 0.70
+metadata/reveal_radius = 17.0
+self_modulate = Color(0.83, 0.85, 0.81, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-45, -127)
+texture_filter = 1
+centered = false
+scale = Vector2(1, 1)
+texture = ExtResource("edges")
+region_enabled = true
+region_rect = Rect2(543, 592, 108, 42)
+region_filter_clip_enabled = true
+metadata/occluder = true
+metadata/reveal_strength = 0.85
+metadata/reveal_radius = 16.0
+metadata/upper_body_only = true
+self_modulate = Color(0.84, 0.85, 0.82, 1)
+
+[node name="RevealArea" type="Polygon2D" parent="Sprite2D"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-12, -33, 112, -33, 138, 15, 116, 44, -12, 44)
+
+[node name="Cut" type="Polygon2D" parent="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("edges")
+polygon = PackedVector2Array(101, 6, 108, 6, 124, 21, 108, 36, 101, 36)
+uv = PackedVector2Array(644, 598, 653, 599, 679, 610, 654, 628, 644, 628)
+self_modulate = Color(0.78, 0.85, 0.85, 1)
+use_parent_material = true
+
+[node name="Arrow" type="Polygon2D" parent="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("keeps")
+polygon = PackedVector2Array(40, 17, 82, 17, 78, 8, 100, 21, 78, 34, 82, 25, 40, 25)
+uv = PackedVector2Array(294, 811, 424, 795, 410, 764, 462, 803, 414, 853, 422, 822, 295, 839)
+use_parent_material = true
+
+[node name="Stud0" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(29, 10)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6923076923076923, 0.6923076923076923)
+texture = ExtResource("edges")
+region_enabled = true
+region_rect = Rect2(772, 608, 13, 13)
+region_filter_clip_enabled = true
+use_parent_material = true
+metadata/no_outline = true
+
+[node name="Stud1" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(29, 23)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6923076923076923, 0.6923076923076923)
+texture = ExtResource("edges")
+region_enabled = true
+region_rect = Rect2(772, 608, 13, 13)
+region_filter_clip_enabled = true
+use_parent_material = true
+metadata/no_outline = true

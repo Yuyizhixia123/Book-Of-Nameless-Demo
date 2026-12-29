@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="ChartCabinet" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-43, -28, 43, -28, 43, 0, -43, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-48, -4, -43, -22.4, 43, -25.2, 48, -3, 40, 3, -42, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-42, -15.96, 42, -15.96, 42, 0, -42, 0)
+
+[node name="Cupboard" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-46.052, -119.583, -40.891, -134.289, 38.112, -134.289, 46.449, -119.583, 46.449, 0, 40.097, 0, 39.303, -4.644, -36.127, -4.644, -36.524, 0, -42.876, 0, -42.876, -116.1, -46.052, -116.1)
+uv = PackedVector2Array(86, 105, 99, 67, 298, 67, 319, 105, 319, 414, 303, 414, 301, 402, 111, 402, 110, 414, 94, 414, 94, 114, 86, 114)

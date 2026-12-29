@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="QuenchBucket" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-15, -16, 15, -16, 15, 0, -15, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.16)
+polygon = PackedVector2Array(-20, -4, -15, -12.8, 15, -14.4, 20, -3, 12, 3, -14, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.27)
+polygon = PackedVector2Array(-14, -9.12, 14, -9.12, 14, 0, -14, 0)
+
+[node name="Handle" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-17.94, -32.43, -15.87, -37.26, -7.59, -40.71, 2.07, -41.4, 12.42, -40.02, 16.56, -36.57, 17.94, -30.36, 14.49, -26.91, 13.8, -2.07, 5.52, 0.69, -8.28, -0.69, -13.11, -3.45, -15.18, -24.15)
+uv = PackedVector2Array(125, 780, 128, 773, 140, 768, 154, 767, 169, 769, 175, 774, 177, 783, 172, 788, 171, 824, 159, 828, 139, 826, 132, 822, 129, 792)
+
+[node name="ShadeAtBase" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(25, -3, 23, 1, 18, 5, 10, 7, 0, 8, -10, 7, -18, 5, -23, 1, -25, -3, -23, -7, -18, -11, -10, -13, 0, -14, 10, -13, 18, -11, 23, -7, 0, -3)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0, 0.034, 0.013, 0.014, 0.62)
+z_index = -6

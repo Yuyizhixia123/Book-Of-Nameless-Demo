@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="ReferenceShelf" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-65, -36, 65, -36, 65, 0, -65, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-70, -4, -65, -28.8, 65, -32.4, 70, -3, 62, 3, -64, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-64, -20.52, 64, -20.52, 64, 0, -64, 0)
+
+[node name="Bound" type="Sprite2D" parent="."]
+position = Vector2(-64, -130)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6736842105263158, 0.7196969696969697)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1407, 17, 190, 132)
+region_filter_clip_enabled = true
+
+[node name="Lower" type="Sprite2D" parent="."]
+position = Vector2(-64, -39)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6736842105263158, 0.5483870967741935)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1407, 154, 190, 62)
+region_filter_clip_enabled = true
+
+[node name="Cap" type="Sprite2D" parent="."]
+position = Vector2(-69, -136)
+texture_filter = 1
+centered = false
+scale = Vector2(0.563265306122449, 0.42857142857142855)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(-66, -8)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5387755102040817, 0.3333333333333333)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+
+[node name="SideA" type="Sprite2D" parent="."]
+position = Vector2(-68, -132)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.4925373134328358)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="SideB" type="Sprite2D" parent="."]
+position = Vector2(60, -132)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.4925373134328358)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true

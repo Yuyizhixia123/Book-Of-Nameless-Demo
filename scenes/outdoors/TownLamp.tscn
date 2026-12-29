@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/town_lamp_iron.png" id="iron"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/town_lamp_glass.png" id="glass"]
+
+[sub_resource type="RectangleShape2D" id="Base"]
+size = Vector2(39.095684, 22.351)
+
+[sub_resource type="Gradient" id="Falloff"]
+offsets = PackedFloat32Array(0, 0.35, 0.74, 1)
+colors = PackedColorArray(1, 0.87, 0.52, 1, 1, 0.68, 0.25, 0.53, 1, 0.55, 0.15, 0.11, 1, 0.55, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="Halo"]
+gradient = SubResource("Falloff")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="TownLamp" type="StaticBody2D"]
+
+[node name="Shadow" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.07, 0.068, 0.052, 0.34)
+polygon = PackedVector2Array(-36, -10, -30, -18, -16, -22, 11, -23, 27, -18, 34, -12, 34, -6, 24, 1, 11, 4, -13, 4, -27, 0)
+
+[node name="Glow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.32)
+position = Vector2(0, -278)
+scale = Vector2(3.2, 3.2)
+texture = SubResource("Halo")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -120)
+scale = Vector2(2, 2)
+texture = ExtResource("iron")
+metadata/occluder = true
+metadata/early_reveal = true
+metadata/upper_body_only = true
+metadata/reveal_radius = 26.0
+
+[node name="RevealArea" type="Polygon2D" parent="Art"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-10, -86, 10, -86, 10, -8, 12, -4, 12, 18, -12, 18, -12, -4, -10, -8)
+
+[node name="Housing" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -286)
+scale = Vector2(2, 2)
+texture = ExtResource("glass")
+metadata/occluder = true
+metadata/early_reveal = true
+metadata/upper_body_only = true
+metadata/reveal_strength = 0.72
+metadata/reveal_radius = 24.0
+
+[node name="RevealArea" type="Polygon2D" parent="Housing"]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-13, -42, 13, -42, 20, -17, 20, 18, 11, 39, -11, 39, -20, 18, -20, -17)
+
+[node name="Footprint" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11.1755)
+shape = SubResource("Base")

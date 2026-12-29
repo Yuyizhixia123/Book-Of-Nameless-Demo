@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="wicket"]
+[ext_resource type="Texture2D" path="res://assets/old_station/platforms/platform.png" id="edge"]
+
+[node name="StationSill" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="InsideBoard" type="Sprite2D" parent="."]
+z_index = -14
+modulate = Color(0.76, 0.83, 0.94, 1)
+position = Vector2(-60, -43)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(373, 835, 120, 14)
+region_filter_clip_enabled = true
+
+[node name="WearBoard" type="Sprite2D" parent="."]
+z_index = -14
+modulate = Color(0.8, 0.865, 0.94, 1)
+position = Vector2(-60, -29)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(492, 849, 120, 14)
+region_filter_clip_enabled = true
+
+[node name="PlatformEdge" type="Sprite2D" parent="."]
+z_index = -14
+modulate = Color(0.72, 0.71, 0.81, 1)
+position = Vector2(-60, -16)
+texture = ExtResource("edge")
+centered = false
+region_enabled = true
+region_rect = Rect2(1686, 377, 120, 30)
+region_filter_clip_enabled = true
+
+[node name="OakSill" type="Sprite2D" parent="."]
+z_index = -13
+modulate = Color(1.16, 1.1, 1.15, 1)
+position = Vector2(-60, -21)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(386, 566, 120, 11)
+region_filter_clip_enabled = true
+
+[node name="WallCut" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-58, 2, 58, 2, 58, 14, -58, 14)
+vertex_colors = PackedColorArray(0.029, 0.02, 0.04, 0, 0.029, 0.02, 0.04, 0, 0.029, 0.02, 0.04, 0.83, 0.029, 0.02, 0.04, 0.83)
+
+[node name="SillShadow" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-59, -11, 59, -11, 59, -4, -59, -4)
+vertex_colors = PackedColorArray(0.029, 0.02, 0.04, 0.42, 0.029, 0.02, 0.04, 0.42, 0.029, 0.02, 0.04, 0, 0.029, 0.02, 0.04, 0)
+
+[node name="WestPost" type="Node2D" parent="."]
+position = Vector2(-83, -67)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="WestPost"]
+z_index = -12
+polygon = PackedVector2Array(-4, 15, 9, 12, 27, 15, 35, 23, 35, 76, 28, 76, -2, 34)
+vertex_colors = PackedColorArray(0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0.27, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0)
+
+[node name="Outline" type="Polygon2D" parent="WestPost"]
+polygon = PackedVector2Array(0, 1, 1, 0, 27, 0, 28, 1, 28, 80, 27, 82, 1, 82, 0, 80)
+color = Color(0.087, 0.057, 0.069, 1)
+
+[node name="Timber" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.79, 0.75, 0.77, 1)
+position = Vector2(0, 14)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(246, 549, 27, 52)
+region_filter_clip_enabled = true
+
+[node name="Foot" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.83, 0.82, 0.83, 1)
+position = Vector2(0, 62)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(245, 757, 28, 19)
+region_filter_clip_enabled = true
+
+[node name="Patina" type="Polygon2D" parent="WestPost"]
+z_index = 0
+polygon = PackedVector2Array(0, 71, 28, 71, 28, 81, 0, 81)
+vertex_colors = PackedColorArray(0.067, 0.043, 0.06, 0, 0.067, 0.043, 0.06, 0, 0.067, 0.043, 0.06, 0.73, 0.067, 0.043, 0.06, 0.73)
+
+[node name="Cap" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.87, 0.86, 0.94, 1)
+position = Vector2(1, 1)
+texture = ExtResource("wicket")
+centered = false
+region_enabled = true
+region_rect = Rect2(364, 691, 26, 15)
+region_filter_clip_enabled = true
+
+[node name="EastPost" type="Node2D" parent="."]
+position = Vector2(55, -67)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="EastPost"]
+z_index = -12
+polygon = PackedVector2Array(-7, 23, 6, 11, 27, 12, 31, 16, 30, 39, 0, 76, -7, 76)
+vertex_colors = PackedColorArray(0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.27, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0, 0.062, 0.032, 0.044, 0.22, 0.062, 0.032, 0.044, 0)
+
+[node name="Outline" type="Polygon2D" parent="EastPost"]
+polygon = PackedVector2Array(0, 1, 1, 0, 27, 0, 28, 1, 28, 80, 27, 82, 1, 82, 0, 80)
+color = Color(0.087, 0.057, 0.069, 1)
+
+[node name="Timber" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.79, 0.75, 0.77, 1)
+position = Vector2(0, 14)
+texture = ExtResource("wicket")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(246, 598, 27, 52)
+region_filter_clip_enabled = true
+
+[node name="Foot" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.83, 0.82, 0.83, 1)
+position = Vector2(0, 62)
+texture = ExtResource("wicket")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(245, 757, 28, 19)
+region_filter_clip_enabled = true
+
+[node name="Patina" type="Polygon2D" parent="EastPost"]
+z_index = 0
+polygon = PackedVector2Array(0, 71, 28, 71, 28, 81, 0, 81)
+vertex_colors = PackedColorArray(0.067, 0.043, 0.06, 0, 0.067, 0.043, 0.06, 0, 0.067, 0.043, 0.06, 0.73, 0.067, 0.043, 0.06, 0.73)
+
+[node name="Cap" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.87, 0.86, 0.94, 1)
+position = Vector2(1, 1)
+texture = ExtResource("wicket")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(393, 691, 26, 15)
+region_filter_clip_enabled = true

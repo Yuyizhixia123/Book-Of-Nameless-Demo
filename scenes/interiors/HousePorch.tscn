@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="original"]
+[ext_resource type="Texture2D" path="res://assets/town/abandoned_manor_01.png" id="stone"]
+
+[node name="HousePorch" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="Threshold" type="Sprite2D" parent="."]
+z_index = -14
+position = Vector2(-59, -30)
+scale = Vector2(0.641304348, 0.627118644)
+texture = ExtResource("original")
+centered = false
+region_enabled = true
+region_rect = Rect2(695, 837, 184, 59)
+region_filter_clip_enabled = true
+
+[node name="Stone1" type="Sprite2D" parent="."]
+modulate = Color(0.94, 0.9306, 0.8836, 1)
+z_index = -15
+position = Vector2(-61, 6)
+scale = Vector2(0.5, 0.487804878)
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+region_rect = Rect2(734, 1318, 244, 41)
+region_filter_clip_enabled = true
+
+[node name="Stone2" type="Sprite2D" parent="."]
+modulate = Color(0.85, 0.8415, 0.799, 1)
+z_index = -16
+position = Vector2(-64, 25)
+scale = Vector2(0.496124031, 0.5)
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+region_rect = Rect2(729, 1358, 258, 36)
+region_filter_clip_enabled = true
+
+[node name="Stone3" type="Sprite2D" parent="."]
+modulate = Color(0.72, 0.7128, 0.6768, 1)
+z_index = -17
+position = Vector2(-66, 42)
+scale = Vector2(0.498113208, 0.486486486)
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+region_rect = Rect2(724, 1393, 265, 37)
+region_filter_clip_enabled = true
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-60, 6, 60, 6, 60, 14, -60, 14)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0.55, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0)
+
+[node name="Bottom" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-66, 36, 66, 36, 66, 60, -66, 60)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.62, 0.052, 0.027, 0.035, 0.62)
+
+[node name="WestPost" type="Node2D" parent="."]
+position = Vector2(-80, -65)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="WestPost"]
+z_index = -10
+polygon = PackedVector2Array(13, 12, 31, 16, 34, 28, 31, 76, 22, 76, 15, 53)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.07, 0.052, 0.027, 0.035, 0.03, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.48, 0.052, 0.027, 0.035, 0.32)
+
+[node name="Oak" type="Sprite2D" parent="WestPost"]
+position = Vector2(0, 0)
+scale = Vector2(0.648648649, 0.647540984)
+texture = ExtResource("original")
+centered = false
+region_enabled = true
+region_rect = Rect2(657, 786, 37, 122)
+region_filter_clip_enabled = true
+
+[node name="Foot" type="Sprite2D" parent="WestPost"]
+modulate = Color(0.96, 0.93, 0.9, 1)
+position = Vector2(0, 54)
+scale = Vector2(0.571428571, 0.595744681)
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+region_rect = Rect2(659, 1283, 42, 47)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Polygon2D" parent="WestPost"]
+polygon = PackedVector2Array(0, 70, 24, 70, 24, 82, 0, 82)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.42, 0.052, 0.027, 0.035, 0.42)
+
+[node name="EastPost" type="Node2D" parent="."]
+position = Vector2(56, -65)
+metadata/_edit_group_ = true
+
+[node name="Contact" type="Polygon2D" parent="EastPost"]
+z_index = -10
+polygon = PackedVector2Array(11, 12, -7, 16, -10, 28, -7, 76, 2, 76, 9, 53)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.07, 0.052, 0.027, 0.035, 0.03, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.48, 0.052, 0.027, 0.035, 0.32)
+
+[node name="Oak" type="Sprite2D" parent="EastPost"]
+position = Vector2(0, 0)
+scale = Vector2(0.648648649, 0.647540984)
+texture = ExtResource("original")
+centered = false
+region_enabled = true
+region_rect = Rect2(881, 786, 37, 122)
+region_filter_clip_enabled = true
+
+[node name="Foot" type="Sprite2D" parent="EastPost"]
+modulate = Color(0.96, 0.93, 0.9, 1)
+position = Vector2(0, 54)
+scale = Vector2(0.571428571, 0.595744681)
+texture = ExtResource("stone")
+centered = false
+region_enabled = true
+region_rect = Rect2(1010, 1283, 42, 47)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Polygon2D" parent="EastPost"]
+polygon = PackedVector2Array(0, 70, 24, 70, 24, 82, 0, 82)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.42, 0.052, 0.027, 0.035, 0.42)

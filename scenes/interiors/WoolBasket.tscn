@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="WoolBasket" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-19, -16, 19, -16, 19, 0, -19, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-24, -4, -19, -12.8, 19, -14.4, 24, -3, 16, 3, -18, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-18, -9.12, 18, -9.12, 18, 0, -18, 0)
+
+[node name="Basket" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-22.005, -29.832, -19.071, -35.256, -13.692, -36.16, -9.291, -38.872, -0.489, -38.42, 3.423, -35.256, 10.269, -36.16, 16.626, -32.092, 21.027, -28.476, 21.516, -23.052, 17.115, -3.164, -0.489, 0.904, -17.604, -2.26)
+uv = PackedVector2Array(869, 790, 875, 778, 886, 776, 895, 770, 913, 771, 921, 778, 935, 776, 948, 785, 957, 793, 958, 805, 949, 849, 913, 858, 878, 851)

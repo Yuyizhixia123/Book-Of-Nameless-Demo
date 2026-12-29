@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+
+[node name="KindlingBlock" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="BlockFoot" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-70, -50, 19, -50, 19, -3, -70, -3)
+
+[node name="BundleFoot" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(24, -37, 84, -37, 84, 0, 24, 0)
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(111, -13, 102, 2, 76, 15, 38, 23, -8, 26, -54, 23, -92, 15, -118, 2, -127, -13, -118, -28, -92, -41, -54, -49, -8, -52, 38, -49, 76, -41, 102, -28, -8, -13)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0.56)
+z_index = -16
+z_as_relative = false
+
+[node name="RootShadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(38, -11, 33, -3, 19, 3, -2, 7, -26, 9, -50, 7, -71, 3, -85, -3, -90, -11, -85, -19, -71, -25, -50, -29, -26, -31, -2, -29, 19, -25, 33, -19, -26, -11)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0.79)
+z_index = -16
+z_as_relative = false
+
+[node name="FibreShadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(101, -6, 97, 1, 87, 7, 72, 11, 54, 12, 36, 11, 21, 7, 11, 1, 7, -6, 11, -13, 21, -19, 36, -23, 54, -24, 72, -23, 87, -19, 97, -13, 54, -6)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0, 0.026, 0.027, 0.018, 0.8)
+z_index = -16
+z_as_relative = false
+
+[node name="Stump" type="Node2D" parent="."]
+position = Vector2(-25, -6)
+
+[node name="Ring" type="Polygon2D" parent="Stump"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-41.6, -10, -38.48, -48, -34.32, -54, -14.56, -60, -6.24, -61, 13.52, -60, 39.52, -56, 44.72, -51, 40.56, -24, 36.4, -23, 37.44, -3, 15.6, 2, -11.44, 2, -29.12, -1, -44.72, -6)
+uv = PackedVector2Array(1297, 628, 1300, 590, 1304, 584, 1323, 578, 1331, 577, 1350, 578, 1375, 582, 1380, 587, 1376, 614, 1372, 615, 1373, 635, 1352, 640, 1326, 640, 1309, 637, 1294, 632)
+self_modulate = Color(0.78, 0.81, 0.85, 1)
+
+[node name="Axe" type="Node2D" parent="Stump"]
+position = Vector2(1, -48)
+
+[node name="Handle" type="Polygon2D" parent="Stump/Axe"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(11.44, -43, 21.84, -45, 49.92, -64, 67.6, -72, 72.8, -70, 76.96, -64, 75.92, -56, 69.68, -54, 58.24, -48, 17.68, -27)
+uv = PackedVector2Array(1349, 547, 1359, 545, 1386, 526, 1403, 518, 1408, 520, 1412, 526, 1411, 534, 1405, 536, 1394, 542, 1355, 563)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
+
+[node name="Blade" type="Polygon2D" parent="Stump/Axe"]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-11.44, -37, 10.4, -41, 15.6, -39, 18.72, -15, 23.92, -11, 22.88, -5, 17.68, -2, -5.2, 1, -13.52, -2, -6.24, -6, -6.24, -25, -10.4, -25)
+uv = PackedVector2Array(1327, 553, 1348, 549, 1353, 551, 1356, 575, 1361, 579, 1360, 585, 1355, 588, 1333, 591, 1325, 588, 1332, 584, 1332, 565, 1328, 565)
+self_modulate = Color(0.91, 0.93, 0.96, 1)
+
+[node name="SplitWood" type="Node2D" parent="."]
+position = Vector2(53, -6)
+
+[node name="Billet1" type="Polygon2D" parent="SplitWood"]
+position = Vector2(-5, -29)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-27.28, -3.72, -26.04, -7.44, -4.96, -9.3, 9.92, -13.95, 21.08, -13.02, 26.04, -9.3, 24.8, 3.72, -11.16, 10.23, -27.28, 6.51)
+uv = PackedVector2Array(1390, 631, 1391, 627, 1408, 625, 1420, 620, 1429, 621, 1433, 625, 1432, 639, 1403, 646, 1390, 642)
+self_modulate = Color(0.626, 0.662, 0.72, 1)
+
+[node name="Billet2" type="Polygon2D" parent="SplitWood"]
+position = Vector2(8, -19)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-24.86, -3.6, -23.73, -7.2, -4.52, -9, 9.04, -13.5, 19.21, -12.6, 23.73, -9, 22.6, 3.6, -10.17, 9.9, -24.86, 6.3)
+uv = PackedVector2Array(1390, 631, 1391, 627, 1408, 625, 1420, 620, 1429, 621, 1433, 625, 1432, 639, 1403, 646, 1390, 642)
+self_modulate = Color(0.696, 0.736, 0.8, 1)
+
+[node name="Billet3" type="Polygon2D" parent="SplitWood"]
+position = Vector2(-9, -12)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-27.28, -4, -26.04, -8, -4.96, -10, 9.92, -15, 21.08, -14, 26.04, -10, 24.8, 4, -11.16, 11, -27.28, 7)
+uv = PackedVector2Array(1390, 631, 1391, 627, 1408, 625, 1420, 620, 1429, 621, 1433, 625, 1432, 639, 1403, 646, 1390, 642)
+self_modulate = Color(0.757, 0.8, 0.87, 1)
+
+[node name="Billet4" type="Polygon2D" parent="SplitWood"]
+position = Vector2(-1, -40)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-22.66, -3.36, -21.63, -6.72, -4.12, -8.4, 8.24, -12.6, 17.51, -11.76, 21.63, -8.4, 20.6, 3.36, -9.27, 9.24, -22.66, 5.88)
+uv = PackedVector2Array(1390, 631, 1391, 627, 1408, 625, 1420, 620, 1429, 621, 1433, 625, 1432, 639, 1403, 646, 1390, 642)
+self_modulate = Color(0.757, 0.8, 0.87, 1)
+
+[node name="Billet5" type="Polygon2D" parent="SplitWood"]
+position = Vector2(9, -33)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-20.02, -3.28, -19.11, -6.56, -3.64, -8.2, 7.28, -12.3, 15.47, -11.48, 19.11, -8.2, 18.2, 3.28, -8.19, 9.02, -20.02, 5.74)
+uv = PackedVector2Array(1390, 631, 1391, 627, 1408, 625, 1420, 620, 1429, 621, 1433, 625, 1432, 639, 1403, 646, 1390, 642)
+self_modulate = Color(0.705, 0.745, 0.81, 1)
+
+[node name="CordEdge" type="Polygon2D" parent="SplitWood"]
+color = Color(0.212, 0.184, 0.114, 1)
+polygon = PackedVector2Array(-8, -43, -1, -44, 4, -39, 1, -33, 4, -27, 3, -13, 0, -1, -6, -1, -5, -17, -7, -27, -4, -38)
+
+[node name="Twine" type="Polygon2D" parent="SplitWood"]
+color = Color(0.584, 0.51, 0.325, 1)
+polygon = PackedVector2Array(-6, -43, -3, -44, 1, -38, 0, -26, 2, -19, 0, -6, -3, -6, -2, -18, -4, -24, -3, -37)
+
+[node name="Chip1" type="Polygon2D" parent="."]
+color = Color(0.733, 0.576, 0.349, 1)
+polygon = PackedVector2Array(-74, -34, -68, -37, -64, -35, -71, -33)
+self_modulate = Color(0.82, 0.82, 0.82, 1)
+
+[node name="Chip2" type="Polygon2D" parent="."]
+color = Color(0.733, 0.576, 0.349, 1)
+polygon = PackedVector2Array(-47, -3, -41, -6, -37, -4, -44, -2)
+self_modulate = Color(0.69, 0.69, 0.69, 1)
+
+[node name="Chip3" type="Polygon2D" parent="."]
+color = Color(0.733, 0.576, 0.349, 1)
+polygon = PackedVector2Array(4, -6, 10, -9, 14, -7, 7, -5)
+self_modulate = Color(0.94, 0.94, 0.94, 1)
+
+[node name="Chip4" type="Polygon2D" parent="."]
+color = Color(0.733, 0.576, 0.349, 1)
+polygon = PackedVector2Array(13, 1, 19, -2, 23, 0, 16, 2)
+self_modulate = Color(0.7, 0.7, 0.7, 1)
+
+[node name="Chip5" type="Polygon2D" parent="."]
+color = Color(0.733, 0.576, 0.349, 1)
+polygon = PackedVector2Array(32, -20, 38, -23, 42, -21, 35, -19)
+self_modulate = Color(0.77, 0.77, 0.77, 1)

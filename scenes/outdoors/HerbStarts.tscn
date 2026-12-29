@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="work"]
+
+[ext_resource type="PackedScene" path="res://scenes/outdoors/HerbTrough.tscn" id="box"]
+
+[node name="HerbStarts" type="Node2D"]
+
+[node name="Timber" parent="." instance=ExtResource("box")]
+
+[node name="WestShoots" type="Polygon2D" parent="."]
+position = Vector2(-47, -58)
+modulate = Color(0.84, 0.89, 0.84, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-27.39, -11.88, -20.13, -11.88, -15.51, -17.16, -10.23, -15.18, -6.27, -20.46, 0.33, -17.16, 6.27, -20.46, 11.55, -16.5, 16.83, -17.82, 18.81, -13.86, 27.39, -12.54, 24.09, -6.6, 24.75, 0, -18.81, 0, -21.45, -5.94)
+uv = PackedVector2Array(81, 568, 92, 568, 99, 560, 107, 563, 113, 555, 123, 560, 132, 555, 140, 561, 148, 559, 151, 565, 164, 567, 159, 576, 160, 586, 94, 586, 90, 577)
+
+[node name="EastShoot" type="Polygon2D" parent="."]
+position = Vector2(53, -58)
+modulate = Color(0.84, 0.89, 0.84, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-19.85, -7.29, -17.42, -18.63, -6.89, -14.58, -3.65, -25.11, 2.83, -25.11, 6.89, -14.58, 13.37, -17.82, 17.42, -15.39, 16.61, -9.72, 19.85, -8.91, 16.61, -1.62, 10.94, 0, -10.13, 0, -15.8, -2.43)
+uv = PackedVector2Array(256, 568, 259, 554, 272, 559, 276, 546, 284, 546, 289, 559, 297, 555, 302, 558, 301, 565, 305, 566, 301, 575, 294, 577, 268, 577, 261, 574)
+
+[node name="Mint" type="Polygon2D" parent="."]
+position = Vector2(6, -53)
+modulate = Color(0.89, 0.95, 0.85, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(24.01, -8.82, 21.07, -22.54, 8.33, -17.64, 4.41, -30.38, -3.43, -30.38, -8.33, -17.64, -16.17, -21.56, -21.07, -18.62, -20.09, -11.76, -24.01, -10.78, -20.09, -1.96, -13.23, 0, 12.25, 0, 19.11, -2.94)
+uv = PackedVector2Array(256, 568, 259, 554, 272, 559, 276, 546, 284, 546, 289, 559, 297, 555, 302, 558, 301, 565, 305, 566, 301, 575, 294, 577, 268, 577, 261, 574)
+
+[node name="NewLeaves" type="Polygon2D" parent="."]
+position = Vector2(-56, -50)
+modulate = Color(0.84, 0.97, 0.92, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-17.78, -17.55, -6.98, -16.2, -4.28, -13.95, -5.17, -27.9, -2.02, -30.15, 1.57, -27, 4.73, -23.4, 5.17, -17.55, 9.68, -20.7, 11.93, -20.7, 11.93, -16.65, 9.68, -11.25, 14.18, -11.7, 17.78, -8.1, 11.47, -3.15, 6.53, -4.05, 5.17, 0, -10.58, -0.45, -9.68, -4.95, -5.17, -8.1, -13.72, -8.55, -15.97, -10.8, -9.22, -13.05, -11.47, -14.85)
+uv = PackedVector2Array(426, 503, 450, 506, 456, 511, 454, 480, 461, 475, 469, 482, 476, 490, 477, 503, 487, 496, 492, 496, 492, 505, 487, 517, 497, 516, 505, 524, 491, 535, 480, 533, 477, 542, 442, 541, 444, 531, 454, 524, 435, 523, 430, 518, 445, 513, 440, 509)
+
+[node name="SmallSprig" type="Polygon2D" parent="."]
+position = Vector2(47, -50)
+modulate = Color(0.84, 0.9, 0.83, 1)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(19.09, -8.28, 14.03, -8.28, 10.81, -11.96, 7.13, -10.58, 4.37, -14.26, -0.23, -11.96, -4.37, -14.26, -8.05, -11.5, -11.73, -12.42, -13.11, -9.66, -19.09, -8.74, -16.79, -4.6, -17.25, 0, 13.11, 0, 14.95, -4.14)
+uv = PackedVector2Array(81, 568, 92, 568, 99, 560, 107, 563, 113, 555, 123, 560, 132, 555, 140, 561, 148, 559, 151, 565, 164, 567, 159, 576, 160, 586, 94, 586, 90, 577)

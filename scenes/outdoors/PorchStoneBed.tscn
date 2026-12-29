@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/abandoned_manor_01.png" id="manor"]
+[ext_resource type="Texture2D" path="res://assets/town/district/edges.png" id="edges"]
+
+[node name="PorchStoneBed" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Shadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(117, -10, 108, 1, 83, 11, 45, 17, 0, 19, -45, 17, -83, 11, -108, 1, -117, -10, -108, -21, -83, -31, -45, -37, 0, -39, 45, -37, 83, -31, 108, -21, 0, -10)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0, 0.042, 0.041, 0.012, 0.77)
+z_index = -16
+z_as_relative = false
+
+[node name="MossyFoot" type="Polygon2D" parent="."]
+color = Color(0.153, 0.149, 0.09, 1)
+polygon = PackedVector2Array(-85, -16, 76, -19, 89, -9, 82, -1, 58, 2, 15, -2, -26, 3, -74, 2, -90, -3)
+self_modulate = Color(1, 1, 1, 0.75)
+z_index = -16
+z_as_relative = false
+
+[node name="Edge" type="Polygon2D" parent="."]
+color = Color(0.231, 0.2, 0.122, 1)
+polygon = PackedVector2Array(-74, -54, 48, -54, 62, -46, 83, -18, 30, -1, -82, -2, -85, -16)
+
+[node name="FarStones" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-72, -52, 48, -52, 52, -36, -76, -36)
+uv = PackedVector2Array(332, 1356, 498, 1356, 498, 1397, 332, 1397)
+
+[node name="Rim" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-72, -54, 49, -54, 53, -47, -74, -47)
+uv = PackedVector2Array(426, 1319, 588, 1319, 588, 1339, 426, 1339)
+self_modulate = Color(0.86, 0.88, 0.84, 1)
+
+[node name="Loam" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-71, -37, 48, -36, 66, -17, -75, -18)
+uv = PackedVector2Array(942, 1457, 985, 1457, 985, 1476, 942, 1476)
+self_modulate = Color(0.82, 0.78, 0.7, 1)
+
+[node name="Side" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-72, -50, -63, -45, -74, -5, -84, -11)
+uv = PackedVector2Array(1521, 1258, 1643, 1258, 1643, 1311, 1521, 1311)
+self_modulate = Color(0.9, 0.97, 0.94, 1)
+
+[node name="Stubble" type="Polygon2D" parent="."]
+position = Vector2(-37, -21)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-25, -14.5, -27.5, -24.36, -21.5, -23.2, -15.5, -16.24, -15, -27.26, -7.5, -27.26, -1.5, -21.46, -4, -37.12, -3, -46.98, 3, -42.92, 10, -29, 18, -45.24, 24, -47.56, 14.5, -26.68, 23, -28.42, 24.5, -23.2, 30, -26.68, 33.5, -21.46, 28, -8.7, 25.5, 6.96, 0.5, 12.18, -26.5, 5.22)
+uv = PackedVector2Array(559, 1399, 554, 1382, 566, 1384, 578, 1396, 579, 1377, 594, 1377, 606, 1387, 601, 1360, 603, 1343, 615, 1350, 629, 1374, 645, 1346, 657, 1342, 638, 1378, 655, 1375, 658, 1384, 669, 1378, 676, 1387, 665, 1409, 660, 1436, 610, 1445, 556, 1433)
+
+[node name="SunlitEnd" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(44, -50, 55, -50, 83, -13, 67, -15)
+uv = PackedVector2Array(1529, 1267, 1641, 1267, 1641, 1308, 1529, 1308)
+
+[node name="RightCap" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(40, -53, 53, -53, 80, -23, 67, -22)
+uv = PackedVector2Array(427, 1317, 483, 1317, 483, 1339, 427, 1339)
+self_modulate = Color(1.05, 1.02, 0.99, 1)
+
+[node name="OpenFrond" type="Polygon2D" parent="."]
+position = Vector2(27, -18)
+texture_filter = 1
+texture = ExtResource("edges")
+polygon = PackedVector2Array(-17.205, 1.44, -24.645, -2.88, -25.11, -7.2, -17.67, -9.6, -10.695, -8.16, -15.81, -17.76, -21.39, -22.56, -27.9, -25.92, -23.25, -26.88, -28.83, -33.12, -18.6, -31.68, -8.835, -25.92, -9.3, -36.96, -1.86, -38.88, 1.86, -48.96, 24.18, -50.4, 28.365, -40.32, 19.065, -36, 12.555, -26.88, 21.39, -32.16, 39.99, -38.88, 39.525, -27.36, 25.11, -23.04, 16.275, -15.36, 12.555, -4.32, 5.58, 5.76, -5.115, 9.12)
+uv = PackedVector2Array(633, 304, 617, 295, 616, 286, 632, 281, 647, 284, 636, 264, 624, 254, 610, 247, 620, 245, 608, 232, 630, 235, 651, 247, 650, 224, 666, 220, 674, 199, 722, 196, 731, 217, 711, 226, 697, 245, 716, 234, 756, 220, 755, 244, 724, 253, 705, 269, 697, 292, 682, 313, 659, 320)
+self_modulate = Color(0.98, 1, 1.1, 1)
+
+[node name="Grout" type="Polygon2D" parent="."]
+color = Color(0.137, 0.118, 0.075, 1)
+polygon = PackedVector2Array(-85, -19, -78, -26, 9, -24, 12, -4, 2, 0, -83, 0)
+
+[node name="Front" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-84, -19, 10, -18, 8, -1, -82, -1)
+uv = PackedVector2Array(330, 1348, 509, 1348, 509, 1399, 330, 1399)
+
+[node name="Cap" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-79, -26, 6, -25, 11, -16, -83, -16)
+uv = PackedVector2Array(328, 1318, 510, 1318, 510, 1356, 328, 1356)
+
+[node name="Fall" type="Polygon2D" parent="."]
+position = Vector2(10, -3)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-15.48, -16.64, 12.6, -18.24, 16.92, -11.84, 12.24, -4.48, -2.52, 0.32, -16.56, 0.96)
+uv = PackedVector2Array(332, 1342, 410, 1337, 422, 1357, 409, 1380, 368, 1395, 329, 1397)
+
+[node name="Breach" type="Polygon2D" parent="."]
+position = Vector2(56, 0)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-27, -13.23, -19.2, -14.7, -19.8, -25.97, -7.2, -29.89, 13.8, -30.87, 27, -31.85, 31.8, -22.54, 29.4, -12.74, 24.6, 1.47, 7.8, 1.96, -26.4, -0.98)
+uv = PackedVector2Array(234, 1309, 247, 1306, 246, 1283, 267, 1275, 302, 1273, 324, 1271, 332, 1290, 328, 1310, 320, 1339, 292, 1340, 235, 1334)
+
+[node name="Chips" type="Polygon2D" parent="."]
+position = Vector2(20, -1)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-12.6, -7.8, 2.8, -7.8, 11.2, 6.6, -13.3, 4.8)
+uv = PackedVector2Array(223, 1334, 245, 1334, 257, 1358, 222, 1355)
+
+[node name="Sprouts" type="Polygon2D" parent="."]
+position = Vector2(-72, -1)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(11.04, -4.27, 6.9, -8.54, -2.76, -12.2, -11.04, -14.64, -7.59, -4.27, -12.42, 2.44, 8.28, 7.93, 16.56, -0.61)
+uv = PackedVector2Array(508, 1395, 502, 1388, 488, 1382, 476, 1378, 481, 1395, 474, 1406, 504, 1415, 516, 1401)
+
+[node name="Spill" type="Polygon2D" parent="."]
+position = Vector2(5, 0)
+texture_filter = 1
+texture = ExtResource("edges")
+polygon = PackedVector2Array(-21.2, -8.5, -11.13, -6, 3.18, -13, 11.13, -10.5, 16.96, -0.5, 6.89, 6.5, -1.59, 4, -10.07, 6.5, -18.55, -1)
+uv = PackedVector2Array(294, 705, 313, 710, 340, 696, 355, 701, 366, 721, 347, 735, 331, 730, 315, 735, 299, 720)
+
+[node name="Gleam" type="Polygon2D" parent="."]
+position = Vector2(-95, 5)
+texture_filter = 1
+texture = ExtResource("manor")
+polygon = PackedVector2Array(-7.04, -3.6, 3.84, -4.8, 10.24, -1.8, 6.4, 3.6, -10.24, 3.6)
+uv = PackedVector2Array(186, 1342, 203, 1340, 213, 1345, 207, 1354, 181, 1354)
+
+[node name="Footprint" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-84, -26, 81, -26, 81, 0, -84, 0)

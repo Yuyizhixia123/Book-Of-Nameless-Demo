@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[ext_resource type="PackedScene" path="res://scenes/interiors/FoldedLinen.tscn" id="Linen"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="LinenChest" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-37, -25, 37, -25, 37, 0, -37, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-42, -4, -37, -20, 37, -22.5, 42, -3, 34, 3, -36, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-36, -14.25, 36, -14.25, 36, 0, -36, 0)
+
+[node name="Trunk" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-38.656, -36.672, -36.844, -42.975, 28.992, -44.121, 35.636, -41.829, 38.656, -34.953, 38.656, 0, -35.636, 0)
+uv = PackedVector2Array(629, 162, 632, 151, 741, 149, 752, 153, 757, 165, 757, 226, 634, 226)
+
+[node name="CleanLinen" parent="." instance=ExtResource("Linen")]
+position = Vector2(-10, -38)
+
+[node name="ClothTicket" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(7, -46, 14, -47, 17, -45, 17, -43, 16, -38, 7, -38)
+uv = PackedVector2Array(506, 285, 535, 283, 540, 288, 550, 295, 567, 326, 503, 326)
+
+[node name="Pin" type="Sprite2D" parent="."]
+position = Vector2(8, -47)
+texture_filter = 1
+centered = false
+scale = Vector2(0.2857142857142857, 0.23529411764705882)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(405, 86, 14, 17)
+region_filter_clip_enabled = true
+
+[node name="Thread" type="Line2D" parent="."]
+points = PackedVector2Array(9, -41, 12, -42, 15, -42)
+width = 0.83
+default_color = Color(0.459, 0.275, 0.176, 1)

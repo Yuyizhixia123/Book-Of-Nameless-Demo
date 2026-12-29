@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/switchyard.png" id="yard"]
+
+[node name="WestStairRail" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="BackEdge" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-11, -28, 121, 11, 254, 11, 254, 139, 241, 154, -11, -9)
+
+[node name="Edge0" type="Polygon2D" parent="."]
+color = Color(0.086, 0.071, 0.059, 1)
+polygon = PackedVector2Array(-5, -71, 5, -71, 5, 0, -5, 0)
+
+[node name="Stem0" type="Sprite2D" parent="."]
+position = Vector2(-4, -69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5714285714285714, 0.723404255319149)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(901, 804, 14, 94)
+region_filter_clip_enabled = true
+self_modulate = Color(0.72, 0.82, 0.78, 1)
+
+[node name="Anchor0" type="Sprite2D" parent="."]
+position = Vector2(-10, -7)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3508771929824561, 0.4)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 776, 57, 20)
+region_filter_clip_enabled = true
+
+[node name="Edge1" type="Polygon2D" parent="."]
+color = Color(0.086, 0.071, 0.059, 1)
+polygon = PackedVector2Array(54, -34, 64, -34, 64, 37, 54, 37)
+
+[node name="Stem1" type="Sprite2D" parent="."]
+position = Vector2(55, -32)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5714285714285714, 0.723404255319149)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(901, 804, 14, 94)
+region_filter_clip_enabled = true
+self_modulate = Color(0.72, 0.82, 0.78, 1)
+
+[node name="Anchor1" type="Sprite2D" parent="."]
+position = Vector2(49, 30)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3508771929824561, 0.4)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 776, 57, 20)
+region_filter_clip_enabled = true
+
+[node name="Edge2" type="Polygon2D" parent="."]
+color = Color(0.086, 0.071, 0.059, 1)
+polygon = PackedVector2Array(113, 3, 123, 3, 123, 74, 113, 74)
+
+[node name="Stem2" type="Sprite2D" parent="."]
+position = Vector2(114, 5)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5714285714285714, 0.723404255319149)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(901, 804, 14, 94)
+region_filter_clip_enabled = true
+self_modulate = Color(0.72, 0.82, 0.78, 1)
+
+[node name="Anchor2" type="Sprite2D" parent="."]
+position = Vector2(108, 67)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3508771929824561, 0.4)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 776, 57, 20)
+region_filter_clip_enabled = true
+
+[node name="Edge3" type="Polygon2D" parent="."]
+color = Color(0.086, 0.071, 0.059, 1)
+polygon = PackedVector2Array(172, 40, 182, 40, 182, 111, 172, 111)
+
+[node name="Stem3" type="Sprite2D" parent="."]
+position = Vector2(173, 42)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5714285714285714, 0.723404255319149)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(901, 804, 14, 94)
+region_filter_clip_enabled = true
+self_modulate = Color(0.72, 0.82, 0.78, 1)
+
+[node name="Anchor3" type="Sprite2D" parent="."]
+position = Vector2(167, 104)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3508771929824561, 0.4)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 776, 57, 20)
+region_filter_clip_enabled = true
+
+[node name="Edge4" type="Polygon2D" parent="."]
+color = Color(0.086, 0.071, 0.059, 1)
+polygon = PackedVector2Array(231, 77, 241, 77, 241, 148, 231, 148)
+
+[node name="Stem4" type="Sprite2D" parent="."]
+position = Vector2(232, 79)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5714285714285714, 0.723404255319149)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(901, 804, 14, 94)
+region_filter_clip_enabled = true
+self_modulate = Color(0.72, 0.82, 0.78, 1)
+
+[node name="Anchor4" type="Sprite2D" parent="."]
+position = Vector2(226, 141)
+texture_filter = 1
+centered = false
+scale = Vector2(0.3508771929824561, 0.4)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(897, 776, 57, 20)
+region_filter_clip_enabled = true
+
+[node name="HandrailBevel" type="Polygon2D" parent="."]
+color = Color(0.106, 0.086, 0.078, 1)
+polygon = PackedVector2Array(-10, -73, 245, 87, 245, 100, -10, -60)
+
+[node name="Handrail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-8, -72, 244, 87, 244, 98, -8, -61)
+uv = PackedVector2Array(239, 1153, 391, 1153, 391, 1172, 239, 1172)
+self_modulate = Color(0.84, 0.73, 0.64, 1)
+
+[node name="LowerBevel" type="Polygon2D" parent="."]
+color = Color(0.106, 0.086, 0.078, 1)
+polygon = PackedVector2Array(-10, -29, 245, 131, 245, 139, -10, -21)
+
+[node name="Lower" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("yard")
+polygon = PackedVector2Array(-8, -28, 244, 131, 244, 137, -8, -22)
+uv = PackedVector2Array(239, 1153, 391, 1153, 391, 1172, 239, 1172)
+self_modulate = Color(0.84, 0.73, 0.64, 1)
+
+[node name="Rivet0" type="Sprite2D" parent="."]
+position = Vector2(-3, -65)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.7)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 780, 9, 10)
+region_filter_clip_enabled = true
+
+[node name="Rivet1" type="Sprite2D" parent="."]
+position = Vector2(56, -28)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.7)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 780, 9, 10)
+region_filter_clip_enabled = true
+
+[node name="Rivet2" type="Sprite2D" parent="."]
+position = Vector2(115, 9)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.7)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 780, 9, 10)
+region_filter_clip_enabled = true
+
+[node name="Rivet3" type="Sprite2D" parent="."]
+position = Vector2(174, 46)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.7)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 780, 9, 10)
+region_filter_clip_enabled = true
+
+[node name="Rivet4" type="Sprite2D" parent="."]
+position = Vector2(233, 83)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.7)
+texture = ExtResource("yard")
+region_enabled = true
+region_rect = Rect2(903, 780, 9, 10)
+region_filter_clip_enabled = true

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="BedsideLocker" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-17, -17, 17, -17, 17, 0, -17, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-22, -4, -17, -13.6, 17, -15.3, 22, -3, 14, 3, -16, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-16, -9.69, 16, -9.69, 16, 0, -16, 0)
+
+[node name="BedsideChest" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-17.307, -35.028, -13.461, -45.592, -12.179, -48.372, -7.692, -48.928, -10.256, -58.38, -5.769, -67.832, -5.769, -75.616, 1.923, -76.172, 3.205, -67.832, 6.41, -61.16, 11.538, -58.936, 13.461, -51.708, 17.948, -46.704, 15.384, -4.448, 12.179, -3.892, 10.897, -6.116, -12.179, -6.116, -12.179, 0, -17.307, 0)
+uv = PackedVector2Array(868, 320, 874, 301, 876, 296, 883, 295, 879, 278, 886, 261, 886, 247, 898, 246, 900, 261, 905, 273, 913, 277, 916, 290, 923, 299, 919, 375, 914, 376, 912, 372, 876, 372, 876, 383, 868, 383)

@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/npcs/norwen/norwen_sprite_frames.tres" id="1_norwen_sprite_frames"]
+[ext_resource type="Script" path="res://scripts/npc_patrol.gd" id="2_npc_patrol"]
+[ext_resource type="Script" path="res://scripts/story/norwen.gd" id="3_interactable"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_norwen_body"]
+radius = 32.0
+height = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_norwen_interaction"]
+radius = 64.0
+
+[node name="Norwen" type="CharacterBody2D"]
+script = ExtResource("2_npc_patrol")
+patrol_offsets = PackedVector2Array(0, 0)
+attentive = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+offset = Vector2(0, -23)
+sprite_frames = ExtResource("1_norwen_sprite_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_norwen_body")
+
+[node name="Interactable" type="Area2D" parent="."]
+collision_mask = 0
+script = ExtResource("3_interactable")
+interaction_id = &"norwen"
+interaction_action = &"talk"
+highlight_color = Color(0.949, 0.8, 0.514, 0.71)
+highlight_outline_size = 1.0
+dialogue_speaker = "？？？"
+dialogue_lines = PackedStringArray("？？？：笔在左手边。请在今天的日期下面签名。")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, 20)
+shape = SubResource("CircleShape2D_norwen_interaction")

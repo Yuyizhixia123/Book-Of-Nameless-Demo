@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="CheckedBags" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-66, -34, 66, -34, 66, 0, -66, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-71, -4, -66, -27.2, 66, -30.6, 71, -3, 63, 3, -65, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-65, -19.38, 65, -19.38, 65, 0, -65, 0)
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(-62, -101)
+texture_filter = 1
+centered = false
+scale = Vector2(1.430232558139535, 1.7272727272727273)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(398, 711, 86, 55)
+region_filter_clip_enabled = true
+modulate = Color(0.54,0.63,0.75,1)
+
+[node name="Frame0" type="Sprite2D" parent="."]
+position = Vector2(-68, -104)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5263157894736842, 0.6842105263157895)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(249, 523, 19, 152)
+region_filter_clip_enabled = true
+
+[node name="Frame127" type="Sprite2D" parent="."]
+position = Vector2(59, -104)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5263157894736842, 0.6842105263157895)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(249, 523, 19, 152)
+region_filter_clip_enabled = true
+
+[node name="Shelf0" type="Sprite2D" parent="."]
+position = Vector2(-70, -7)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0071942446043165, 0.6153846153846154)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(318, 694, 139, 13)
+region_filter_clip_enabled = true
+
+[node name="Shelf1" type="Sprite2D" parent="."]
+position = Vector2(-70, -54)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0071942446043165, 0.6153846153846154)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(318, 694, 139, 13)
+region_filter_clip_enabled = true
+
+[node name="Shade1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-58, -46, 58, -46, 58, -22, -58, -22)
+vertex_colors = PackedColorArray(0.028, 0.026, 0.023, 0.68, 0.028, 0.026, 0.023, 0.68, 0.028, 0.026, 0.023, 0, 0.028, 0.026, 0.023, 0)
+
+[node name="Shelf2" type="Sprite2D" parent="."]
+position = Vector2(-70, -103)
+texture_filter = 1
+centered = false
+scale = Vector2(1.0071942446043165, 0.6153846153846154)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(318, 694, 139, 13)
+region_filter_clip_enabled = true
+
+[node name="Shade2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-58, -95, 58, -95, 58, -71, -58, -71)
+vertex_colors = PackedColorArray(0.028, 0.026, 0.023, 0.68, 0.028, 0.026, 0.023, 0.68, 0.028, 0.026, 0.023, 0, 0.028, 0.026, 0.023, 0)
+
+[node name="CaseTop" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-52, -41, -45, -45, -8, -45, -3, -41)
+uv = PackedVector2Array(953, 716, 967, 707, 1022, 707, 1005, 716)
+
+[node name="CaseFront" type="Sprite2D" parent="."]
+position = Vector2(-52, -41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8166666666666667, 0.625)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(949, 716, 60, 24)
+region_filter_clip_enabled = true
+
+[node name="CaseLower" type="Sprite2D" parent="."]
+position = Vector2(-52, -27)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8333333333333334, 0.7096774193548387)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(979, 739, 30, 31)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="CaseLowerR" type="Sprite2D" parent="."]
+position = Vector2(-27, -27)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8, 0.7096774193548387)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(979, 739, 30, 31)
+region_filter_clip_enabled = true
+
+[node name="ReceiptBundle" type="Sprite2D" parent="."]
+position = Vector2(24, -71)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7777777777777778, 0.8181818181818182)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(281, 675, 27, 22)
+region_filter_clip_enabled = true

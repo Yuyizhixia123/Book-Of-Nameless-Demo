@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_sleepers.png" id="sleepers"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_gouges.png" id="gouges"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_curve.png" id="curve"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_curl.png" id="curl"]
+[ext_resource type="Texture2D" path="res://assets/outdoors/station_railshade.png" id="railshade"]
+[ext_resource type="Script" uid="uid://csvds458milc" path="res://scripts/interaction/interactable.gd" id="32_interactable"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_old_station_bent_rail_interaction"]
+radius = 86.0
+
+[node name="StationBend" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="Bed" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Sleeper01" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(-9, 36)
+rotation = 0
+scale = Vector2(2, 2)
+texture = ExtResource("gouges")
+hframes = 3
+frame = 0
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper02" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(41, 38)
+rotation = 0.10123
+scale = Vector2(2, 2)
+texture = ExtResource("gouges")
+hframes = 3
+frame = 1
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper03" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(90, 46)
+rotation = 0.22469
+scale = Vector2(2, 2)
+texture = ExtResource("gouges")
+hframes = 3
+frame = 2
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper04" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(138, 60)
+rotation = 0.34815
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 16
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper05" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(184, 80)
+rotation = 0.4716
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 11
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper06" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(227, 106)
+rotation = 0.59506
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 2
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper07" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(267, 136)
+rotation = 0.71852
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 14
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper08" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(302, 171)
+rotation = 0.84198
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 13
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper09" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(333, 211)
+rotation = 0.96543
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 3
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper10" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(359, 253)
+rotation = 1.08889
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 8
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper11" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(379, 299)
+rotation = 1.21235
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 23
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper12" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(394, 347)
+rotation = 1.3358
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 1
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper13" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(402, 396)
+rotation = 1.45926
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 4
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper14" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(405, 446)
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 15
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Sleeper15" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(405, 496)
+rotation = 1.5708
+scale = Vector2(2, 2)
+texture = ExtResource("sleepers")
+hframes = 24
+frame = 20
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="InnerRail" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(216, 266)
+scale = Vector2(2, 2)
+texture = ExtResource("curve")
+hframes = 2
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="OuterRail" type="Sprite2D" parent="Bed" groups=["footing"]]
+position = Vector2(216, 266)
+scale = Vector2(2, 2)
+texture = ExtResource("curve")
+hframes = 2
+frame = 1
+metadata/surface = &"wood"
+metadata/priority = 18
+metadata/footprint = &"pixels"
+
+[node name="Shadow" type="Sprite2D" parent="Bed"]
+position = Vector2(30, 3)
+scale = Vector2(2, 2)
+texture = ExtResource("railshade")
+metadata/no_outline = true
+
+[node name="LiftedEnd" type="Sprite2D" parent="."]
+position = Vector2(27, -28)
+scale = Vector2(2, 2)
+texture = ExtResource("curl")
+
+[node name="BentRailDebrisInteractable" type="Area2D" parent="."]
+position = Vector2(49, 40)
+collision_mask = 0
+script = ExtResource("32_interactable")
+interaction_id = &"old_station_bent_rail_optional"
+interaction_action = &"inspect"
+highlight_target_path = NodePath("../LiftedEnd")
+highlight_outline_size = 1.0
+dialogue_speaker = "断裂铁轨"
+dialogue_lines = PackedStringArray("调查：外侧的铁轨向上卷起，枕木上有两道很深的拖痕。", "玩家：拖到拐弯这儿，印子就断了。")
+story_event_on_dialogue_finished = true
+metadata/prompt_half_width = 147.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BentRailDebrisInteractable"]
+shape = SubResource("CircleShape2D_old_station_bent_rail_interaction")

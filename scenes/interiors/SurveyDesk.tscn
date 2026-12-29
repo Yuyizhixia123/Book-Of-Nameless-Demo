@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="SurveyDesk" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-63, -37, 63, -37, 63, 0, -63, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-68, -4, -63, -29.6, 63, -33.3, 68, -3, 60, 3, -62, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-62, -21.09, 62, -21.09, 62, 0, -62, 0)
+
+[node name="Desk" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-69.368, -38.76, -61.074, -72.96, 16.965, -72.96, 23.751, -82.46, 27.898, -86.64, 28.275, -82.08, 23.751, -72.96, 53.911, -72.96, 65.975, -66.88, 70.122, -39.52, 70.122, -32.68, 65.975, -32.3, 65.975, 0.38, 59.189, 0.38, 59.189, -4.56, 23.751, -4.56, 23.751, 0.38, 16.965, 0.38, 16.965, -32.68, -56.55, -32.68, -56.55, 0.38, -64.844, 0.38, -64.844, -32.68, -69.368, -32.68)
+uv = PackedVector2Array(333, 334, 355, 244, 562, 244, 580, 219, 591, 208, 592, 220, 580, 244, 660, 244, 692, 260, 703, 332, 703, 350, 692, 351, 692, 437, 674, 437, 674, 424, 580, 424, 580, 437, 562, 437, 562, 350, 367, 350, 367, 437, 345, 437, 345, 350, 333, 350)
+
+[node name="Books" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(25.636, -57.76, 26.013, -69.54, 29.783, -72.96, 29.406, -77.9, 50.141, -85.5, 69.368, -76.38, 68.614, -69.54, 65.598, -65.74, 66.729, -60.42, 69.745, -58.9, 68.237, -49.4, 51.649, -42.94, 27.521, -50.54)
+uv = PackedVector2Array(585, 284, 586, 253, 596, 244, 595, 231, 650, 211, 701, 235, 699, 253, 691, 263, 694, 277, 702, 281, 698, 306, 654, 323, 590, 303)
+
+[node name="Quill" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(10.179, -54.34, 10.556, -64.6, 12.818, -64.98, 15.08, -73.72, 20.358, -81.32, 27.521, -87.02, 28.652, -85.5, 26.39, -79.42, 19.227, -70.3, 17.719, -65.36, 20.735, -64.6, 21.112, -54.34)
+uv = PackedVector2Array(544, 293, 545, 266, 551, 265, 557, 242, 571, 222, 590, 207, 593, 211, 587, 227, 568, 251, 564, 264, 572, 266, 573, 293)
+
+[node name="UnderMap" type="Polygon2D" parent="."]
+position = Vector2(-12, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-3.44, -57.76, 10.75, -58.52, 11.18, -53.58, 18.06, -52.44, 20.64, -42.18, -5.16, -41.8)
+uv = PackedVector2Array(509, 284, 542, 282, 543, 295, 559, 298, 565, 325, 505, 326)
+
+[node name="SurveyMap" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-62.582, -45.22, -48.256, -71.44, -5.655, -63.46, -14.703, -36.48)
+uv = PackedVector2Array(351, 317, 389, 248, 502, 269, 478, 340)

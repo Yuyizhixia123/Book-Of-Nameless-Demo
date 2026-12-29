@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interiors/ReferenceShelf.tscn" id="Shelf"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+[ext_resource type="Texture2D" path="res://assets/town/district/trades.png" id="goods"]
+
+[node name="DocketShelf" instance=ExtResource("Shelf")]
+
+[node name="Bound" parent="." index="3"]
+visible = false
+
+[node name="Recess" type="Sprite2D" parent="."]
+position = Vector2(-61, -128)
+texture_filter = 1
+centered = false
+scale = Vector2(0.625641, 1.6851852)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(208, 498, 195, 54)
+region_filter_clip_enabled = true
+modulate = Color(0.51, 0.44, 0.44, 1)
+
+[node name="Inside" type="Polygon2D" parent="."]
+color = Color(0.105, 0.059, 0.048, 0.71)
+polygon = PackedVector2Array(-61, -128, 61, -128, 61, -37, -61, -37)
+
+[node name="Register" type="Sprite2D" parent="."]
+position = Vector2(-61, -128)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6421053, 0.7380952)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1408, 63, 190, 42)
+region_filter_clip_enabled = true
+modulate = Color(0.86, 0.91, 0.97, 1)
+
+[node name="MiddleRail" type="Sprite2D" parent="."]
+position = Vector2(-61, -70)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4979592, 0.2380952)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+modulate = Color(0.92, 0.84, 0.76, 1)
+
+[node name="BottomRail" type="Sprite2D" parent="."]
+position = Vector2(-61, -40)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4979592, 0.2380952)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(365, 30, 245, 21)
+region_filter_clip_enabled = true
+modulate = Color(0.92, 0.84, 0.76, 1)
+
+[node name="Divider" type="Sprite2D" parent="."]
+position = Vector2(-2, -98)
+texture_filter = 1
+centered = false
+scale = Vector2(0.1851852, 0.2201493)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+modulate = Color(0.81, 0.81, 0.86, 1)
+
+[node name="SmallFiles" type="Polygon2D" parent="."]
+position = Vector2(-46, -70)
+modulate = Color(0.84, 0.84, 0.82, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-12.42, -16.2, -9.18, -17.28, 7.56, -17.82, 10.8, -17.82, 10.8, -3.24, 8.1, 0, -12.42, 0)
+uv = PackedVector2Array(324, 506, 330, 504, 361, 503, 367, 503, 367, 530, 362, 536, 324, 536)
+
+[node name="TiedFiles" type="Polygon2D" parent="."]
+position = Vector2(-18, -70)
+modulate = Color(0.76, 0.77, 0.77, 1)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-14.1, -18.94, -8.93, -20.99, 11.28, -21.5, 13.63, -20.48, 13.63, -4.1, 10.34, 0, -14.1, 0)
+uv = PackedVector2Array(375, 500, 386, 496, 429, 495, 434, 497, 434, 529, 427, 537, 375, 537)
+
+[node name="LedgersOnSide" type="Polygon2D" parent="."]
+position = Vector2(29, -70)
+modulate = Color(0.73, 0.72, 0.79, 1)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-16.79, -1.32, -16.79, -9.24, -13.87, -10.56, -14.6, -17.16, -12.41, -19.14, 13.87, -19.14, 16.06, -17.82, 14.6, -9.9, 17.52, -9.24, 17.52, -1.32, 16.06, 0, -14.6, 0)
+uv = PackedVector2Array(531, 755, 531, 743, 535, 741, 534, 731, 537, 728, 573, 728, 576, 730, 574, 742, 578, 743, 578, 755, 576, 757, 534, 757)
+
+[node name="Ledgers" type="Sprite2D" parent="."]
+position = Vector2(-59, -65)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7297297, 0.6756757)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1515, 109, 74, 37)
+region_filter_clip_enabled = true
+modulate = Color(0.92, 0.87, 0.87, 1)
+
+[node name="Receipts" type="Polygon2D" parent="."]
+position = Vector2(30, -40)
+modulate = Color(0.8, 0.73, 0.72, 1)
+texture_filter = 1
+texture = ExtResource("goods")
+polygon = PackedVector2Array(-21.02, -2.36, -21.02, -8.26, -19.31, -10.62, -15.9, -10.62, -14.77, -17.7, -12.5, -20.65, 13.06, -19.47, 15.9, -16.52, 15.9, -10.62, 19.31, -9.44, 19.31, -0.59, 2.84, 0, 0.57, 2.95, -5.68, 2.95, -7.38, 0, -18.74, 0)
+uv = PackedVector2Array(608, 884, 608, 874, 611, 870, 617, 870, 619, 858, 623, 853, 668, 855, 673, 860, 673, 870, 679, 872, 679, 887, 650, 888, 646, 893, 635, 893, 632, 888, 612, 888)

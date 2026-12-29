@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/claim_chest.png" id="chest"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="library_read"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 47.33333
+
+[node name="ClaimChest" type="Node2D"]
+texture_filter = 2
+metadata/_edit_group_ = true
+
+[node name="Shade" type="Polygon2D" parent="."]
+color = Color(0.025, 0.009, 0.005, 0.44)
+polygon = PackedVector2Array(-62, -45, 55, -46, 63, -39, 62, -2, 55, 3, -57, 4, -67, 0, -67, -38)
+
+[node name="Foot" type="Polygon2D" parent="."]
+color = Color(0.021, 0.009, 0.012, 0.57)
+polygon = PackedVector2Array(-60, -6, 60, -6, 58, 1, -54, 2, -61, -1)
+
+[node name="Timber" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(0, 0, 62, 24)
+region_filter_clip_enabled = true
+
+[node name="Lid" type="Node2D" parent="."]
+position = Vector2(0, -62)
+
+[node name="Top" type="Sprite2D" parent="Lid"]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(0, 24, 62, 21)
+region_filter_clip_enabled = true
+
+[node name="Hasp" type="Sprite2D" parent="Lid"]
+position = Vector2(0, 24)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(65, 0, 9, 10)
+region_filter_clip_enabled = true
+
+[node name="Receipt" type="Node2D" parent="Lid"]
+position = Vector2(6, -3)
+
+[node name="Shade" type="Sprite2D" parent="Lid/Receipt"]
+position = Vector2(-2, 2)
+scale = Vector2(2, 2)
+modulate = Color(0.07, 0.06, 0.04, 0.68)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(64, 13, 23, 15)
+region_filter_clip_enabled = true
+
+[node name="Paper" type="Sprite2D" parent="Lid/Receipt"]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(64, 13, 23, 15)
+region_filter_clip_enabled = true
+
+[node name="LeftMitten" type="Node2D" parent="Lid"]
+position = Vector2(-15, -2)
+
+[node name="Shade" type="Sprite2D" parent="Lid/LeftMitten"]
+position = Vector2(-1, 2)
+scale = Vector2(2, 2)
+modulate = Color(0.07, 0.03, 0.04, 0.72)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(65, 30, 12, 16)
+region_filter_clip_enabled = true
+
+[node name="Wool" type="Sprite2D" parent="Lid/LeftMitten"]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(65, 30, 12, 16)
+region_filter_clip_enabled = true
+
+[node name="Tack" type="Sprite2D" parent="Lid/LeftMitten"]
+position = Vector2(-1, 12)
+scale = Vector2(2, 2)
+texture = ExtResource("chest")
+region_enabled = true
+region_rect = Rect2(81, 32, 3, 3)
+region_filter_clip_enabled = true
+
+[node name="UnclaimedBox" type="Area2D" parent="."]
+position = Vector2(-16, -49)
+script = ExtResource("library_read")
+interaction_id = &"library_crate"
+interaction_action = &"read"
+prompt_text = "F  查看遗物箱"
+highlight_enabled = false
+dialogue_lines = PackedStringArray("调查：箱盖上钉着一只小小的左手套，下面压着张认领单。", "调查：「右手那只已经领走。左手这只，她说要等弟弟自己来拿。」")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnclaimedBox"]
+position = Vector2(0, 20)
+shape = SubResource("Reach")

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+
+[node name="ExpeditionCrates" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-27, -37, 27, -37, 27, 0, -27, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-32, -4, -27, -29.6, 27, -33.3, 32, -3, 24, 3, -26, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-26, -21.09, 26, -21.09, 26, 0, -26, 0)
+
+[node name="Boxes" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-26.784, -38.874, -23.328, -61.38, -23.328, -70.246, -19.008, -82.863, 16.848, -82.863, 14.688, -60.357, 24.192, -60.698, 28.512, -48.763, 25.056, 0, -27.648, 0)
+uv = PackedVector2Array(58, 581, 66, 515, 66, 489, 76, 452, 159, 452, 154, 518, 176, 517, 186, 552, 178, 695, 56, 695)

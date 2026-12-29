@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+
+[node name="WallLantern" type="RemoteTransform2D"]
+update_rotation = false
+update_scale = false
+metadata/_edit_group_ = true
+
+[node name="Cast" type="Polygon2D" parent="."]
+color = Color(0.105, 0.039, 0.023, 0.56)
+polygon = PackedVector2Array(-6, -9, 7, -8, 8, 4, 6, 8, 2, 11, -2, 11, -7, 8, -8, 3)
+
+[node name="Brass" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-1, -24, 2, -24, 2, -22, 4, -20, 3, -16, 10, -11, 11, -8, 9, -6, 8, 6, 3, 9, 2, 10, -2, 10, -3, 9, -8, 6, -9, -6, -11, -8, -10, -11, -3, -17, -3, -20, -1, -22)
+uv = PackedVector2Array(785, 173, 789, 173, 789, 175, 791, 177, 790, 183, 799, 190, 800, 193, 798, 196, 796, 211, 790, 215, 789, 217, 784, 217, 783, 215, 777, 211, 775, 196, 773, 193, 774, 190, 782, 182, 782, 177, 785, 175)

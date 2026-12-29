@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://k7rd8pbhvips"]
+
+[ext_resource type="Script" uid="uid://bpqb5hkogg3ec" path="res://scripts/player.gd" id="1_player_script"]
+[ext_resource type="SpriteFrames" uid="uid://g1dqxltwxuq8" path="res://assets/player/male/player_male_sprite_frames.tres" id="2_player_sprite_frames"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_detector.gd" id="3_interaction_detector"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(18, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction_detector"]
+radius = 48.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1799328134]
+platform_floor_layers = 0
+script = ExtResource("1_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1835055035]
+texture_filter = 1
+scale = Vector2(1.34, 1.34)
+offset = Vector2(0, -23)
+sprite_frames = ExtResource("2_player_sprite_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1496779868]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1423188168]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="InteractionDetector" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("3_interaction_detector")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector"]
+shape = SubResource("CircleShape2D_interaction_detector")

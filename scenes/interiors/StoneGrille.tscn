@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="StoneGrille" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-98, -43, 98, -43, 98, 0, -98, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-103, -4, -98, -34.4, 98, -38.7, 103, -3, 95, 3, -97, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-97, -24.51, 97, -24.51, 97, 0, -97, 0)
+
+[node name="StoneArch" type="Sprite2D" parent="."]
+position = Vector2(-101, -183)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7739463601532567, 0.7796610169491526)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1136, 7, 261, 236)
+region_filter_clip_enabled = true
+
+[node name="Threshold" type="Sprite2D" parent="."]
+position = Vector2(-67, -2)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8023952095808383, 0.75)
+texture = ExtResource("land")
+region_enabled = true
+region_rect = Rect2(1182, 233, 167, 8)
+region_filter_clip_enabled = true
+
+[node name="Scuff0" type="Line2D" parent="."]
+points = PackedVector2Array(-20.306, 23, -22.027, 24, -23.875, 26, -25.843, 28, -27.926, 29, -30.116, 31, -32.406, 32, -34.789, 33, -37.257, 34, -39.803, 35, -42.417, 36, -45.092, 37, -47.818, 38, -50.587, 38, -53.39, 39, -56.218, 39)
+width = 2.4
+default_color = Color(0.216, 0.114, 0.086, 1)
+
+[node name="Rim0" type="Line2D" parent="."]
+points = PackedVector2Array(-20.306, 24, -22.027, 25, -23.875, 27, -25.843, 29, -27.926, 30, -30.116, 32, -32.406, 33, -34.789, 34, -37.257, 35, -39.803, 36, -42.417, 37, -45.092, 38, -47.818, 39, -50.587, 39, -53.39, 40, -56.218, 40)
+width = 1
+default_color = Color(0.557, 0.361, 0.216, 1)
+
+[node name="Scuff2" type="Line2D" parent="."]
+points = PackedVector2Array(20.306, 23, 22.027, 24, 23.875, 26, 25.843, 28, 27.926, 29, 30.116, 31, 32.406, 32, 34.789, 33, 37.257, 34, 39.803, 35, 42.417, 36, 45.092, 37, 47.818, 38, 50.587, 38, 53.39, 39, 56.218, 39)
+width = 2.4
+default_color = Color(0.216, 0.114, 0.086, 1)
+
+[node name="Rim2" type="Line2D" parent="."]
+points = PackedVector2Array(20.306, 24, 22.027, 25, 23.875, 27, 25.843, 29, 27.926, 30, 30.116, 32, 32.406, 33, 34.789, 34, 37.257, 35, 39.803, 36, 42.417, 37, 45.092, 38, 47.818, 39, 50.587, 39, 53.39, 40, 56.218, 40)
+width = 1
+default_color = Color(0.557, 0.361, 0.216, 1)

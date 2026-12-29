@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/town/streets.png" id="town"]
+
+[node name="WatchStove" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-42, -42, 39, -42, 39, 0, -42, 0)
+
+[node name="Shade" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-47, -4, -42, -33.6, 39, -37.8, 44, -3, 36, 3, -41, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-41, -23.94, 38, -23.94, 38, 0, -41, 0)
+
+[node name="Hearth" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-66.548, -9.913, -64.976, -20.688, -45.064, -21.55, -42.968, -28.877, 23.056, -30.17, 24.104, -0.431, -43.492, -0.431, -44.54, -9.482)
+uv = PackedVector2Array(1433, 771, 1436, 746, 1474, 744, 1478, 727, 1604, 724, 1606, 793, 1477, 793, 1475, 772)
+
+[node name="Pipe" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(1.572, -62.495, 2.096, -116.37, 7.336, -122.835, 18.864, -126.714, 26.2, -124.128, 25.152, -119.818, 16.244, -117.232, 14.672, -113.784, 15.196, -63.357)
+uv = PackedVector2Array(1563, 649, 1564, 524, 1574, 509, 1596, 500, 1610, 506, 1608, 516, 1591, 522, 1588, 530, 1589, 647)
+
+[node name="IronStove" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-27.772, -12.068, -24.104, -24.136, -22.008, -27.153, -21.484, -53.444, -25.152, -59.478, -24.104, -63.357, -14.148, -68.098, 12.576, -69.391, 23.056, -62.064, 22.532, -57.754, 18.864, -54.737, 19.912, -27.584, 21.484, -23.274, 18.864, -19.826, 13.624, -19.826, 13.1, -7.758, 6.812, -7.758, 4.716, -19.395, -19.388, -21.55, -22.532, -11.637)
+uv = PackedVector2Array(1507, 766, 1514, 738, 1518, 731, 1519, 670, 1512, 656, 1514, 647, 1533, 636, 1584, 633, 1604, 650, 1603, 660, 1596, 667, 1598, 730, 1601, 740, 1596, 748, 1586, 748, 1585, 776, 1573, 776, 1569, 749, 1523, 744, 1517, 767)
+
+[node name="Kettle" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(-19.912, -71.977, -17.292, -72.408, -12.052, -68.96, -12.576, -77.58, -8.384, -82.321, -2.096, -82.321, 2.62, -78.873, 3.144, -73.27, 6.288, -71.546, 4.716, -63.357, -6.288, -62.064, -13.624, -65.081)
+uv = PackedVector2Array(1522, 627, 1527, 626, 1537, 634, 1536, 614, 1544, 603, 1556, 603, 1565, 611, 1566, 624, 1572, 628, 1569, 647, 1548, 650, 1534, 643)
+
+[node name="Kindling" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+texture_filter = 1
+texture = ExtResource("town")
+polygon = PackedVector2Array(21.484, -0.862, 21.484, -18.533, 25.152, -28.446, 30.392, -30.17, 31.964, -34.049, 37.728, -34.48, 46.112, -18.964, 46.112, -0.431)
+uv = PackedVector2Array(1601, 792, 1601, 751, 1608, 728, 1618, 724, 1621, 715, 1632, 714, 1648, 750, 1648, 793)

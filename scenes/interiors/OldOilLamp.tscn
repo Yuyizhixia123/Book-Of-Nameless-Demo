@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interiors/oil_lamp.gd" id="1_lamp"]
+
+[node name="OldOilLamp" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_lamp")
+
+[node name="Bail" type="Polygon2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(5, 5)
+color = Color(0.1725, 0.098, 0.0745, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 1, 3, 1, 3, 5, 2, 5, 2, 1.1, -2, 1.1, -2, 5, -3, 5, -3, 1, -2, 1)
+
+[node name="Glass" type="Polygon2D" parent="."]
+position = Vector2(0, 44)
+scale = Vector2(5, 5)
+color = Color(0.1569, 0.0902, 0.0941, 1)
+polygon = PackedVector2Array(-2, -11, 2, -11, 2, -9, 3, -9, 3, -8, 4, -8, 4, -4, 3, -4, 3, -3, 4, -3, 4, -1, 3, -1, 3, 0, -3, 0, -3, -1, -4, -1, -4, -3, -3, -3, -3, -4, -4, -4, -4, -8, -3, -8, -3, -9, -2, -9)
+
+[node name="Hood" type="Polygon2D" parent="Glass"]
+color = Color(0.5765, 0.3137, 0.1686, 1)
+polygon = PackedVector2Array(-2, -11, 2, -11, 2, -10, 1, -10, 1, -9, -1, -9, -1, -10, -2, -10)
+
+[node name="HoodRim" type="Polygon2D" parent="Glass"]
+color = Color(0.8902, 0.6392, 0.3098, 1)
+polygon = PackedVector2Array(-2, -11, 0, -11, 0, -10, -2, -10)
+
+[node name="Copper" type="Polygon2D" parent="Glass"]
+color = Color(0.5765, 0.3137, 0.1686, 1)
+polygon = PackedVector2Array(-3, -8, -2, -8, -2, -9, 2, -9, 2, -8, 3, -8, 3, -4, 2, -4, 2, -3, -2, -3, -2, -4, -3, -4)
+
+[node name="GlassEdge" type="Polygon2D" parent="Glass"]
+color = Color(1, 0.7765, 0.3882, 1)
+polygon = PackedVector2Array(-3, -7, -2, -7, -2, -5, -3, -5)
+
+[node name="Chamber" type="Polygon2D" parent="Glass"]
+color = Color(0.9255, 0.4784, 0.102, 1)
+polygon = PackedVector2Array(-1, -9, 1, -9, 1, -8, 2, -8, 2, -4, -2, -4, -2, -8, -1, -8)
+
+[node name="Light" type="Polygon2D" parent="Glass"]
+color = Color(1, 0.7333, 0.1882, 1)
+polygon = PackedVector2Array(0, -8, 1, -8, 1, -6, 2, -6, 2, -4, -2, -4, -2, -6, -1, -6, -1, -7, 0, -7)
+
+[node name="Flame" type="Polygon2D" parent="Glass"]
+color = Color(1, 0.9647, 0.7373, 1)
+polygon = PackedVector2Array(0, -7, 1, -7, 1, -4, -1, -4, -1, -6, 0, -6)
+
+[node name="Base" type="Polygon2D" parent="Glass"]
+color = Color(0.5961, 0.3333, 0.1647, 1)
+polygon = PackedVector2Array(-3, -3, 2, -3, 2, -2, 3, -2, 3, -1, -3, -1)
+
+[node name="HammerMark" type="Polygon2D" parent="Glass"]
+color = Color(0.8667, 0.6392, 0.3294, 1)
+polygon = PackedVector2Array(-3, -2, 1, -2, 1, -1, -3, -1)
+
+[node name="Cold" type="Node2D" parent="Glass"]
+visible = false
+
+[node name="Pane" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.3059, 0.4275, 0.4627, 1)
+polygon = PackedVector2Array(-1, -9, 1, -9, 1, -8, 2, -8, 2, -4, -2, -4, -2, -8, -1, -8)
+
+[node name="Reflection" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.5333, 0.6588, 0.6588, 1)
+polygon = PackedVector2Array(-2, -8, 0, -8, 0, -7, -1, -7, -1, -5, -2, -5)
+
+[node name="Edge" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.7725, 0.8353, 0.7608, 1)
+polygon = PackedVector2Array(-2, -8, -1, -8, -1, -7, -2, -7)
+
+[node name="Wick" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.1686, 0.1255, 0.1294, 1)
+polygon = PackedVector2Array(0, -6, 1, -6, 1, -5, 2, -5, 2, -4, -1, -4, -1, -5, 0, -5)
+
+[node name="Chip" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.1569, 0.0902, 0.0941, 1)
+polygon = PackedVector2Array(1, -3, 3, -3, 3, -2, 4, -2, 4, -1, 1, -1)
+
+[node name="BentLip" type="Polygon2D" parent="Glass/Cold"]
+color = Color(0.7333, 0.4902, 0.2627, 1)
+polygon = PackedVector2Array(-3, -2, -1, -2, -1, -3, 1, -3, 1, -2, 0, -2, 0, -1, -3, -1)
+
+[node name="Ticket" type="Polygon2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(5,5)
+color = Color(0.2078, 0.1294, 0.1059, 1)
+polygon = PackedVector2Array(2, 1, 4, 1, 4, 2, 6, 2, 6, 6, 3, 6, 3, 4, 2, 4)
+
+[node name="String" type="Polygon2D" parent="Ticket"]
+color = Color(0.6784, 0.4627, 0.3137, 1)
+polygon = PackedVector2Array(2, 2, 4, 2, 4, 3, 2, 3)
+
+[node name="Fold" type="Polygon2D" parent="Ticket"]
+color = Color(0.8824, 0.7686, 0.5725, 1)
+polygon = PackedVector2Array(4, 2, 5, 2, 5, 3, 6, 3, 6, 5, 3, 5, 3, 3, 4, 3)
+
+[node name="Ink" type="Polygon2D" parent="Ticket"]
+color = Color(0.5098, 0.3137, 0.1843, 1)
+polygon = PackedVector2Array(4, 3, 5, 3, 5, 4, 4, 4)

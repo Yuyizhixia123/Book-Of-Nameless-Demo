@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/landmarks.png" id="land"]
+
+[node name="WatchDesk" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-56, -43, 56, -43, 56, 0, -56, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.16)
+polygon = PackedVector2Array(-61, -4, -56, -34.4, 56, -38.7, 61, -3, 53, 3, -55, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.16)
+polygon = PackedVector2Array(-55, -24.51, 55, -24.51, 55, 0, -55, 0)
+
+[node name="FootCast" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(85, -14, 78, -1, 60, 11, 31, 18, -2, 21, -35, 18, -64, 11, -82, -1, -89, -14, -82, -27, -64, -39, -35, -46, -2, -49, 31, -46, 60, -39, 78, -27, -2, -14)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.45)
+z_index = -6
+
+[node name="FootLeft" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-28, -1, -30, 2, -35, 5, -42, 6, -51, 7, -60, 6, -67, 5, -72, 2, -74, -1, -72, -4, -67, -7, -60, -8, -51, -9, -42, -8, -35, -7, -30, -4, -51, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="FootRight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(74, -1, 72, 2, 67, 5, 60, 6, 51, 7, 42, 6, 35, 5, 30, 2, 28, -1, 30, -4, 35, -7, 42, -8, 51, -9, 60, -8, 67, -7, 72, -4, 51, -1)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0, 0.038, 0.009, 0.016, 0.69)
+z_index = -6
+
+[node name="BoundEdge" type="Line2D" parent="."]
+points = PackedVector2Array(-62, -39, -53, -70, 54, -70, 62, -39)
+width = 2.5
+default_color = Color(0.145, 0.086, 0.102, 1)
+
+[node name="Top" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(-53, -70, 54, -70, 62, -39, -62, -39)
+uv = PackedVector2Array(106, 65, 299, 65, 313, 106, 90, 106)
+
+[node name="WornEdge" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-53, -70, 54, -70, 62, -39, -62, -39)
+vertex_colors = PackedColorArray(0.47, 0.23, 0.079, 0, 0.47, 0.23, 0.079, 0, 0.47, 0.23, 0.079, 0.23, 0.47, 0.23, 0.079, 0.2)
+
+[node name="Leg0" type="Sprite2D" parent="."]
+position = Vector2(-56, -39)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4, 0.4431818181818182)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(344, 351, 25, 88)
+region_filter_clip_enabled = true
+
+[node name="Leg2" type="Sprite2D" parent="."]
+position = Vector2(46, -39)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4, 0.4431818181818182)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(344, 351, 25, 88)
+region_filter_clip_enabled = true
+flip_h = true
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(-46, -39)
+texture_filter = 1
+centered = false
+scale = Vector2(0.968421052631579, 0.8)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(387, 351, 95, 15)
+region_filter_clip_enabled = true
+
+[node name="Drawer0" type="Sprite2D" parent="."]
+position = Vector2(-45, -38)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5, 0.4375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(583, 353, 88, 32)
+region_filter_clip_enabled = true
+
+[node name="Drawer1" type="Sprite2D" parent="."]
+position = Vector2(1, -38)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5, 0.4375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(583, 353, 88, 32)
+region_filter_clip_enabled = true
+
+[node name="Lip" type="Sprite2D" parent="."]
+position = Vector2(-62, -41)
+texture_filter = 1
+centered = false
+scale = Vector2(0.8493150684931506, 0.375)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(536, 334, 146, 16)
+region_filter_clip_enabled = true
+
+[node name="LampFoot" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(56, -53, 55, -51, 51, -49, 46, -48, 39, -48, 32, -48, 27, -49, 23, -51, 22, -53, 23, -55, 27, -57, 32, -58, 39, -58, 46, -58, 51, -57, 55, -55, 39, -53)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0, 0.074, 0.011, 0.005, 0.73)
+
+[node name="Lamp" type="Polygon2D" parent="."]
+position = Vector2(39, -54)
+texture_filter = 1
+texture = ExtResource("work")
+polygon = PackedVector2Array(-7.572, -1.262, -7.572, -6.31, -3.786, -9.465, -6.941, -14.513, -5.679, -23.978, -3.155, -28.395, -1.893, -36.598, 2.524, -36.598, 3.786, -28.395, 6.941, -23.347, 7.572, -14.513, 5.048, -9.465, 8.834, -3.786, 8.834, -1.262, 0.631, 0.631)
+uv = PackedVector2Array(1085, 185, 1085, 177, 1091, 172, 1086, 164, 1088, 149, 1092, 142, 1094, 129, 1101, 129, 1103, 142, 1108, 150, 1109, 164, 1105, 172, 1111, 181, 1111, 185, 1098, 188)
+
+[node name="BookShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(27, -51, 25, -47, 19, -44, 10, -42, 0, -41, -10, -42, -19, -44, -25, -47, -27, -51, -25, -55, -19, -58, -10, -60, 0, -61, 10, -60, 19, -58, 25, -55, 0, -51)
+internal_vertex_count = 1
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 16), PackedInt32Array(1, 2, 16), PackedInt32Array(2, 3, 16), PackedInt32Array(3, 4, 16), PackedInt32Array(4, 5, 16), PackedInt32Array(5, 6, 16), PackedInt32Array(6, 7, 16), PackedInt32Array(7, 8, 16), PackedInt32Array(8, 9, 16), PackedInt32Array(9, 10, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(11, 12, 16), PackedInt32Array(12, 13, 16), PackedInt32Array(13, 14, 16), PackedInt32Array(14, 15, 16), PackedInt32Array(15, 0, 16)])
+vertex_colors = PackedColorArray(0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0, 0.036, 0.014, 0.008, 0.84)
+
+[node name="OpenLedger" type="Polygon2D" parent="."]
+position = Vector2(0, -45)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-18.603, -1.986, -17.914, -17.874, -14.469, -17.874, -13.78, -19.198, -4.134, -19.198, -0.689, -17.874, 2.756, -19.198, 13.091, -18.536, 13.78, -17.212, 17.914, -16.55, 19.292, -1.324, 4.134, -1.324, 0.689, 0, -3.445, -1.324)
+uv = PackedVector2Array(863, 299, 864, 275, 869, 275, 870, 273, 884, 273, 889, 275, 894, 273, 909, 274, 910, 276, 916, 277, 918, 300, 896, 300, 891, 302, 885, 300)
+
+[node name="Ledgers" type="Polygon2D" parent="."]
+position = Vector2(-36, -47)
+texture_filter = 1
+texture = ExtResource("land")
+polygon = PackedVector2Array(-14.124, -4.968, -14.124, -13.041, -14.124, -20.493, 0, -24.84, 13.482, -21.114, 13.482, -14.283, 14.766, -10.557, 14.124, -1.242, -1.926, 0)
+uv = PackedVector2Array(162, 187, 162, 174, 162, 162, 184, 155, 205, 161, 205, 172, 207, 178, 206, 193, 181, 195)

@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/interiors/town/trades.png" id="work"]
+
+[node name="FlowerLoom" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-66, -57, 69, -57, 69, 0, -66, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.044,0.012,0.004,0.35)
+polygon = PackedVector2Array(-71, -4, -66, -45.6, 69, -51.3, 74, -3, 66, 3, -65, 3)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.055,0.015,0.007,0.44)
+polygon = PackedVector2Array(-65, -32.49, 68, -32.49, 68, 0, -65, 0)
+
+[node name="LeftPost" type="Sprite2D" parent="."]
+position = Vector2(-67, -129)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4074074074074074, 0.4701492537313433)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="RightPost" type="Sprite2D" parent="."]
+position = Vector2(55, -130)
+texture_filter = 1
+centered = false
+scale = Vector2(0.4074074074074074, 0.47388059701492535)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="RearPost" type="Sprite2D" parent="."]
+position = Vector2(62, -116)
+texture_filter = 1
+centered = false
+scale = Vector2(0.25925925925925924, 0.3582089552238806)
+texture = ExtResource("home")
+region_enabled = true
+region_rect = Rect2(703, 61, 27, 268)
+region_filter_clip_enabled = true
+
+[node name="Shed" type="Sprite2D" parent="."]
+position = Vector2(-49, -124)
+texture_filter = 1
+centered = false
+scale = Vector2(0.9444444444444444, 0.6407766990291263)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(944, 555, 108, 103)
+region_filter_clip_enabled = true
+
+[node name="Heddle" type="Sprite2D" parent="."]
+position = Vector2(-58, -89)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6890243902439024, 0.6206896551724138)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(917, 619, 164, 29)
+region_filter_clip_enabled = true
+
+[node name="TopBeam" type="Sprite2D" parent="."]
+position = Vector2(-56, -143)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5894736842105263, 0.6)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(918, 526, 190, 25)
+region_filter_clip_enabled = true
+
+[node name="Crossbar" type="Sprite2D" parent="."]
+position = Vector2(-66, -128)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5443548387096774, 0.5909090909090909)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(897, 550, 248, 22)
+region_filter_clip_enabled = true
+
+[node name="Bar" type="Sprite2D" parent="."]
+position = Vector2(-66, -69)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6164383561643836, 0.6363636363636364)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(910, 661, 219, 22)
+region_filter_clip_enabled = true
+
+[node name="Lower" type="Sprite2D" parent="."]
+position = Vector2(-53, -37)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6484848484848484, 0.675)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(923, 729, 165, 40)
+region_filter_clip_enabled = true
+
+[node name="Spool" type="Sprite2D" parent="."]
+position = Vector2(-60, -45)
+texture_filter = 1
+centered = false
+scale = Vector2(0.6134020618556701, 0.6153846153846154)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(904, 709, 194, 26)
+region_filter_clip_enabled = true
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(-60, -14)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7333333333333333, 0.7142857142857143)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(925, 762, 165, 14)
+region_filter_clip_enabled = true
+
+[node name="Blue" type="Sprite2D" parent="."]
+position = Vector2(-41, -78)
+texture_filter = 1
+centered = false
+scale = Vector2(0.7545454545454545, 0.6)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(943, 653, 110, 80)
+region_filter_clip_enabled = true
+
+[node name="Shuttle" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("home")
+polygon = PackedVector2Array(1, -61, 9, -64, 24, -64, 31, -62, 24, -59, 9, -59)
+uv = PackedVector2Array(585, 285, 603, 272, 677, 273, 689, 286, 666, 298, 620, 298)
+
+[node name="Thread" type="Line2D" parent="."]
+points = PackedVector2Array(3, -60, 10, -62, 23, -62)
+width = 1.2
+default_color = Color(0.847, 0.682, 0.475, 1)
+
+[node name="Towel" type="Sprite2D" parent="."]
+position = Vector2(-66, -128)
+texture_filter = 1
+centered = false
+scale = Vector2(0.5806451612903226, 0.6)
+texture = ExtResource("work")
+region_enabled = true
+region_rect = Rect2(867, 604, 31, 105)
+region_filter_clip_enabled = true

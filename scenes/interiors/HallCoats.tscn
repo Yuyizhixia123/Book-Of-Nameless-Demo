@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/inn_sample/aligned.png" id="hall"]
+
+[node name="HallCoats" type="StaticBody2D"]
+metadata/_edit_group_ = true
+
+[node name="Feet" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-56, -53, 36, -53, 36, 0, -56, 0)
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.057, 0.012, 0.009, 0.29)
+polygon = PackedVector2Array(-41, -16, 69, -16, 73, -11, 65, -8, 45, -8, 25, -7, -12, -7, -30, -8, -43, -9)
+
+[node name="FootShadow" type="Polygon2D" parent="."]
+z_index = -6
+color = Color(0.057, 0.012, 0.009, 0.26)
+polygon = PackedVector2Array(-38, -14, 68, -14, 69, -11, 62, -9, -36, -9, -39, -11)
+
+[node name="FrameShadow" type="Polygon2D" parent="."]
+color = Color(0.057, 0.012, 0.009, 0.24)
+polygon = PackedVector2Array(-43, -108, 73, -108, 74, -94, 69, -92, 69, -11, -40, -11, -40, -93, -43, -94)
+
+[node name="OakBacking" type="Polygon2D" parent="."]
+modulate = Color(0.96, 0.93, 0.92, 1)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-36, -99, 64, -99, 64, -14, -36, -14)
+uv = PackedVector2Array(237, 343, 315, 343, 315, 375, 237, 375)
+
+[node name="FootRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-38, -26, 67, -26, 67, -13, -38, -13)
+uv = PackedVector2Array(569, 814, 597, 814, 597, 827, 569, 827)
+
+[node name="LeftPost" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-38, -96, -29, -96, -29, -14, -31, -12, -38, -12)
+uv = PackedVector2Array(501, 744, 510, 744, 510, 826, 508, 828, 501, 828)
+
+[node name="RightPost" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(58, -97, 68, -97, 68, -13, 60, -12, 58, -14)
+uv = PackedVector2Array(597, 743, 607, 743, 607, 827, 599, 828, 597, 826)
+
+[node name="PegRail" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-43, -109, -41, -111, 33, -111, 33, -96, -42, -96)
+uv = PackedVector2Array(496, 731, 498, 729, 572, 729, 572, 744, 497, 744)
+
+[node name="ThirdPeg" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(33, -111, 57, -111, 57, -96, 33, -96)
+uv = PackedVector2Array(514, 729, 538, 729, 538, 744, 514, 744)
+
+[node name="PineEnd" type="Polygon2D" parent="."]
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(57, -111, 71, -111, 74, -109, 74, -96, 57, -96)
+uv = PackedVector2Array(596, 729, 610, 729, 613, 731, 613, 744, 596, 744)
+
+[node name="MossCoat" type="Polygon2D" parent="."]
+position = Vector2(-15, -100)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-4, 4, 5, 4, 8, 11, 10, 19, 12, 23, 14, 36, 15, 44, 13, 52, 13, 65, 5, 68, -6, 67, -12, 64, -10, 53, -13, 51, -13, 41, -10, 27, -8, 18, -6, 10)
+uv = PackedVector2Array(520, 744, 529, 744, 532, 751, 534, 759, 536, 763, 538, 776, 539, 784, 537, 792, 537, 805, 529, 808, 518, 807, 512, 804, 514, 793, 511, 791, 511, 781, 514, 767, 516, 758, 518, 750)
+
+[node name="Cast" type="Polygon2D" parent="MossCoat"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.36)
+polygon = PackedVector2Array(-3, 6, 6, 6, 9, 13, 11, 21, 13, 25, 15, 38, 16, 46, 14, 54, 14, 67, 6, 70, -5, 69, -11, 66, -9, 55, -12, 53, -12, 43, -9, 29, -7, 20, -5, 12)
+
+[node name="OchreCoat" type="Polygon2D" parent="."]
+position = Vector2(14, -100)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-3, 4, 5, 4, 9, 8, 10, 15, 9, 22, 13, 32, 16, 50, 14, 53, 12, 53, 14, 64, 7, 67, -4, 68, -13, 65, -11, 53, -14, 52, -14, 45, -12, 33, -9, 23, -9, 15, -7, 9)
+uv = PackedVector2Array(550, 744, 558, 744, 562, 748, 563, 755, 562, 762, 566, 772, 569, 790, 567, 793, 565, 793, 567, 804, 560, 807, 549, 808, 540, 805, 542, 793, 539, 792, 539, 785, 541, 773, 544, 763, 544, 755, 546, 749)
+
+[node name="Cast" type="Polygon2D" parent="OchreCoat"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.33)
+polygon = PackedVector2Array(-2, 6, 6, 6, 10, 10, 11, 17, 10, 24, 14, 34, 17, 52, 15, 55, 13, 55, 15, 66, 8, 69, -3, 70, -12, 67, -10, 55, -13, 54, -13, 47, -11, 35, -8, 25, -8, 17, -6, 11)
+
+[node name="Hat" type="Polygon2D" parent="."]
+position = Vector2(44, -103)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-5, 1, -2, -1, 1, -1, 3, 2, 7, 3, 11, 8, 13, 13, 13, 19, 10, 24, 5, 27, -3, 28, -11, 26, -15, 21, -15, 12, -13, 7, -9, 4)
+uv = PackedVector2Array(578, 738, 581, 736, 584, 736, 586, 739, 590, 740, 594, 745, 596, 750, 596, 756, 593, 761, 588, 764, 580, 765, 572, 763, 568, 758, 568, 749, 570, 744, 574, 741)
+
+[node name="Cast" type="Polygon2D" parent="Hat"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.31)
+polygon = PackedVector2Array(-4, 3, -1, 1, 2, 1, 4, 4, 8, 5, 12, 10, 14, 15, 14, 21, 11, 26, 6, 29, -2, 30, -10, 28, -14, 23, -14, 14, -12, 9, -8, 6)
+
+[node name="BagHook" type="Polygon2D" parent="."]
+modulate = Color(0.86, 0.84, 0.86, 1)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(40, -73, 47, -73, 47, -66, 40, -66)
+uv = PackedVector2Array(551, 735, 558, 735, 558, 742, 551, 742)
+
+[node name="Pouch" type="Polygon2D" parent="."]
+position = Vector2(43, -71)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-4, 0, -1, -1, 2, -1, 4, 5, 8, 11, 7, 17, 3, 19, -4, 19, -8, 16, -8, 10, -4, 5)
+uv = PackedVector2Array(578, 769, 581, 768, 584, 768, 586, 774, 590, 780, 589, 786, 585, 788, 578, 788, 574, 785, 574, 779, 578, 774)
+
+[node name="Cast" type="Polygon2D" parent="Pouch"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.4)
+polygon = PackedVector2Array(-4, 3, -1, 2, 2, 2, 4, 8, 8, 14, 7, 20, 3, 22, -4, 22, -8, 19, -8, 13, -4, 8)
+
+[node name="ChestnutLeft" type="Polygon2D" parent="."]
+position = Vector2(-21, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-4, -22, 2, -22, 5, -20, 5, -2, 4, 1, 1, 2, -4, 1, -6, -2, -6, -11, -4, -14, -4, -16, -5, -20)
+uv = PackedVector2Array(514, 818, 520, 818, 523, 820, 523, 838, 522, 841, 519, 842, 514, 841, 512, 838, 512, 829, 514, 826, 514, 824, 513, 820)
+
+[node name="Cast" type="Polygon2D" parent="ChestnutLeft"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.42)
+polygon = PackedVector2Array(-4, -20, 2, -20, 5, -18, 5, 0, 4, 3, 1, 4, -4, 3, -6, 0, -6, -9, -4, -12, -4, -14, -5, -18)
+
+[node name="ChestnutRight" type="Polygon2D" parent="."]
+position = Vector2(-8, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-4, -22, 1, -23, 4, -22, 5, -19, 4, -15, 5, -9, 6, -4, 4, 1, -2, 2, -4, 0, -5, -4, -4, -13, -5, -16, -5, -20)
+uv = PackedVector2Array(527, 818, 532, 817, 535, 818, 536, 821, 535, 825, 536, 831, 537, 836, 535, 841, 529, 842, 527, 840, 526, 836, 527, 827, 526, 824, 526, 820)
+
+[node name="Cast" type="Polygon2D" parent="ChestnutRight"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.42)
+polygon = PackedVector2Array(-4, -20, 1, -21, 4, -20, 5, -17, 4, -13, 5, -7, 6, -2, 4, 3, -2, 4, -4, 2, -5, -2, -4, -11, -5, -14, -5, -18)
+
+[node name="DarkLeft" type="Polygon2D" parent="."]
+position = Vector2(8, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-3, -22, 3, -23, 5, -21, 5, -2, 4, 1, 1, 2, -3, 2, -5, -1, -5, -7, -3, -15, -4, -19)
+uv = PackedVector2Array(544, 818, 550, 817, 552, 819, 552, 838, 551, 841, 548, 842, 544, 842, 542, 839, 542, 833, 544, 825, 543, 821)
+
+[node name="Cast" type="Polygon2D" parent="DarkLeft"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.42)
+polygon = PackedVector2Array(-3, -20, 3, -21, 5, -19, 5, 0, 4, 3, 1, 4, -3, 4, -5, 1, -5, -5, -3, -13, -4, -17)
+
+[node name="DarkRight" type="Polygon2D" parent="."]
+position = Vector2(21, 0)
+texture_filter = 1
+texture = ExtResource("hall")
+polygon = PackedVector2Array(-3, -22, 2, -23, 5, -21, 5, -16, 4, -13, 6, -8, 6, -1, 3, 2, -2, 2, -5, 0, -5, -9, -4, -12, -5, -20)
+uv = PackedVector2Array(557, 818, 562, 817, 565, 819, 565, 824, 564, 827, 566, 832, 566, 839, 563, 842, 558, 842, 555, 840, 555, 831, 556, 828, 555, 820)
+
+[node name="Cast" type="Polygon2D" parent="DarkRight"]
+show_behind_parent = true
+color = Color(0.057, 0.012, 0.009, 0.42)
+polygon = PackedVector2Array(-3, -20, 2, -21, 5, -19, 5, -14, 4, -11, 6, -6, 6, 1, 3, 4, -2, 4, -5, 2, -5, -7, -4, -10, -5, -18)

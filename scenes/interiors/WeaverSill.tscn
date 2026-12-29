@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/town/district/shops.png" id="facade"]
+[ext_resource type="Texture2D" path="res://assets/interiors/field_house/workroom.png" id="wall"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/StoneFootPost.tscn" id="post"]
+
+[node name="WeaverSill" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="OakBar" type="Sprite2D" parent="."]
+modulate = Color(0.91, 0.82, 0.8, 1)
+z_index = -14
+position = Vector2(-60, -22)
+scale = Vector2(0.638297872, 0.608695652)
+texture = ExtResource("wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(693, 904, 188, 23)
+region_filter_clip_enabled = true
+
+[node name="TopStep" type="Sprite2D" parent="."]
+modulate = Color(0.7, 0.7, 0.74, 1)
+z_index = -15
+position = Vector2(-60, -10)
+scale = Vector2(0.705882353, 0.59375)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(1387, 719, 170, 32)
+region_filter_clip_enabled = true
+
+[node name="OuterStep" type="Sprite2D" parent="."]
+modulate = Color(0.62, 0.64, 0.7, 1)
+z_index = -16
+position = Vector2(-70, 8)
+scale = Vector2(0.651162791, 0.607142857)
+texture = ExtResource("facade")
+centered = false
+region_enabled = true
+region_rect = Rect2(1364, 750, 215, 28)
+region_filter_clip_enabled = true
+
+[node name="ThresholdShadow" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-57, -11, 57, -11, 57, -4, -57, -4)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0.56, 0.052, 0.027, 0.035, 0.56, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0)
+
+[node name="Falloff" type="Polygon2D" parent="."]
+z_index = -11
+polygon = PackedVector2Array(-68, 12, 68, 12, 68, 25, -68, 25)
+vertex_colors = PackedColorArray(0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0, 0.052, 0.027, 0.035, 0.52, 0.052, 0.027, 0.035, 0.52)
+
+[node name="WestPost" parent="." instance=ExtResource("post")]
+modulate = Color(0.94, 0.84, 0.78, 1)
+position = Vector2(-84, -67)
+
+[node name="EastPost" parent="." instance=ExtResource("post")]
+modulate = Color(1, 0.91, 0.88, 1)
+position = Vector2(84, -67)
+scale = Vector2(-1, 1)

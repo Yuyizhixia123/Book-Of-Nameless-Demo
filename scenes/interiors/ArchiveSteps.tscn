@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/graybook_library_interior.png" id="wood"]
+
+[ext_resource type="Texture2D" path="res://assets/interiors/graybook_library/archive_newel.png" id="newel"]
+
+[node name="ArchiveSteps" type="Node2D"]
+texture_filter = 1
+metadata/_edit_group_ = true
+
+[node name="Back" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(-59, -47, 59, -47, 59, 46, -59, 46)
+color = Color(0.047, 0.03, 0.021, 1)
+
+[node name="Tread1" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(-60, -47, 60, -47, 60, -23, -60, -23)
+texture = ExtResource("wood")
+uv = PackedVector2Array(1022, 1473, 1232, 1473, 1232, 1516, 1022, 1516)
+modulate = Color(1.04, 1.028, 1.03, 1)
+
+[node name="Tread2" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(-60, -23, 60, -23, 60, 0, -60, 0)
+texture = ExtResource("wood")
+uv = PackedVector2Array(1045, 1513, 1255, 1513, 1255, 1554, 1045, 1554)
+modulate = Color(0.98, 0.968, 0.97, 1)
+
+[node name="Tread3" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(-60, 0, 60, 0, 60, 21, -60, 21)
+texture = ExtResource("wood")
+uv = PackedVector2Array(990, 1553, 1200, 1553, 1200, 1589, 990, 1589)
+modulate = Color(0.92, 0.909, 0.911, 1)
+
+[node name="Tread4" type="Polygon2D" parent="."]
+z_index = -10
+polygon = PackedVector2Array(-60, 21, 60, 21, 60, 45, -60, 45)
+texture = ExtResource("wood")
+uv = PackedVector2Array(1084, 1512, 1294, 1512, 1294, 1553, 1084, 1553)
+modulate = Color(0.8, 0.79, 0.792, 1)
+
+[node name="WestEdge" type="Polygon2D" parent="."]
+z_index = -9
+polygon = PackedVector2Array(-56, -53, -64, -53, -64, 44, -56, 44)
+texture = ExtResource("wood")
+uv = PackedVector2Array(972, 1462, 958, 1462, 958, 1589, 972, 1589)
+modulate = Color(0.93, 0.94, 0.98, 1)
+
+[node name="EastEdge" type="Polygon2D" parent="."]
+z_index = -9
+polygon = PackedVector2Array(56, -53, 64, -53, 64, 44, 56, 44)
+texture = ExtResource("wood")
+uv = PackedVector2Array(1290, 1462, 1304, 1462, 1304, 1589, 1290, 1589)
+modulate = Color(0.93, 0.94, 0.98, 1)
+
+[node name="WestNewel" type="Sprite2D" parent="."]
+position = Vector2(-70, -10)
+texture = ExtResource("newel")
+
+[node name="EastNewel" type="Sprite2D" parent="."]
+position = Vector2(70, -10)
+texture = ExtResource("newel")
+flip_h = true
